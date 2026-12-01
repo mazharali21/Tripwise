@@ -1,1 +1,9 @@
-<Solution />
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="TripWise.Application/TripWise.Application.csproj" />
+  <Project Path="TripWise.Domain/TripWise.Domain.csproj" />
+  <Project Path="TripWise.Infrastructure/TripWise.Infrastructure.csproj" />
+  <Project Path="TripWise.Web/TripWise.Web.csproj" />
+</Solution>

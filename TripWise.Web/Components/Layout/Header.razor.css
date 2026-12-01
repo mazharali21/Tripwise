@@ -1,0 +1,30 @@
+.tw-header {
+    z-index: 1030;
+}
+
+    /* ::deep is needed because NavLink renders inside a child component */
+    .tw-header ::deep .nav-link {
+        color: #555;
+        font-weight: 500;
+        border-radius: 999px;
+        padding: .5rem 1rem;
+        transition: color .2s ease, background-color .2s ease;
+    }
+
+        .tw-header ::deep .nav-link:hover {
+            color: #111;
+            background-color: #f3f4f6;
+        }
+
+        .tw-header ::deep .nav-link.active {
+            color: #111;
+            font-weight: 600;
+            background-color: #f3f4f6;
+        }
+
+@media (max-width: 991.98px) {
+    .tw-header ::deep .nav-link {
+        border-radius: 8px;
+        padding: .7rem .75rem;
+    }
+}

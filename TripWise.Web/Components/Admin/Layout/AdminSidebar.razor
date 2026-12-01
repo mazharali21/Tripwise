@@ -1,0 +1,110 @@
+﻿@inject NavigationManager Navigation
+
+<div class="admin-sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-brand">
+        <div class="brand-icon">T</div>
+
+        <div>
+            <h5>TripWise</h5>
+            <span>ADMIN PANEL</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="sidebar-menu">
+
+        <span class="menu-label">MAIN MENU</span>
+
+        <div class="sidebar-link @(IsActive("/admin/dashboard") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/dashboard")'>
+            <span>▦</span>
+            Dashboard
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/destinations") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/destinations")'>
+            <span>⌖</span>
+            Destinations
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/hotels") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/hotels")'>
+            <span>⌂</span>
+            Hotels
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/restaurants") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/restaurants")'>
+            <span>♨</span>
+            Restaurants
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/attractions") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/attractions")'>
+            <span>◎</span>
+            Attractions
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/services") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/services")'>
+            <span>✚</span>
+            Essential Services
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/networks") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/networks")'>
+            <span>⌁</span>
+            Network Info
+        </div>
+
+        <span class="menu-label">MANAGEMENT</span>
+
+        <div class="sidebar-link @(IsActive("/admin/users") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/users")'>
+            <span>♙</span>
+            Users
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/reports") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/reports")'>
+            <span>▤</span>
+            Reports
+        </div>
+
+        <div class="sidebar-link @(IsActive("/admin/settings") ? "active" : "")"
+             @onclick='() => NavigateToPage("/admin/settings")'>
+            <span>⚙</span>
+            Settings
+        </div>
+
+    </div>
+
+    <!-- Sidebar bottom -->
+    <div class="sidebar-bottom">
+        <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+                <strong>Administrator</strong>
+                <span>System Manager</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@code {
+
+    private void NavigateToPage(string url)
+    {
+        Navigation.NavigateTo(url);
+    }
+
+    private bool IsActive(string url)
+    {
+        return Navigation.Uri.EndsWith(url, StringComparison.OrdinalIgnoreCase);
+    }
+
+}

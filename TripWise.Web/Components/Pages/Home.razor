@@ -1,240 +1,271 @@
 ﻿@page "/"
 @rendermode InteractiveServer
-@inject NavigationManager Nav
 
 <PageTitle>TripWise - Smart Travel & Destination Planner</PageTitle>
 
-<div class="tw-home">
-    <!-- Hero Section -->
-    <section class="tw-hero">
-        <div class="tw-hero-overlay">
-            <span class="tw-badge">✈️ Explore Pakistan & Beyond</span>
-            <h1>Discover Your Next <span class="tw-accent">Unforgettable</span> Journey</h1>
-            <p>Plan smart trips, explore breathtaking destinations, find top-rated hotels, and experience authentic local cuisine—all in one place.</p>
+<div class="tw-home container pb-5">
 
-            <div class="tw-search-bar">
-                <input type="text" @bind="searchQuery" @bind:event="oninput" placeholder="Where do you want to go? (e.g., Hunza, Skardu, Swat)" />
-                <button class="tw-btn-primary" @onclick="SearchDestinations">Explore Now</button>
-            </div>
+    <!-- ================= HERO ================= -->
+    <section class="tw-hero position-relative overflow-hidden mt-2">
 
-            <div class="tw-stats">
-                <div><strong>50+</strong><span>Curated Destinations</span></div>
-                <div><strong>200+</strong><span>Verified Hotels</span></div>
-                <div><strong>4.9★</strong><span>Traveler Rating</span></div>
+        <div class="tw-hero-content d-flex align-items-center h-100">
+
+            <!-- vertical stepper -->
+            <ol class="tw-steps list-unstyled d-none d-md-flex flex-column m-0">
+                <li class="active">1</li>
+                <li>2</li>
+                <li>3</li>
+            </ol>
+
+            <div class="ps-md-5 ms-md-4">
+                <p class="tw-hero-kicker mb-3">Elevate your travel journey</p>
+
+                <h1 class="tw-hero-title mb-4">
+                    Experience<br />
+                    The Magic Of<br />
+                    Travel!
+                </h1>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="/budget-planner" class="btn tw-btn-blue rounded-pill px-4">
+                        Book A Trip Now
+                    </a>
+                    <a href="/destinations" class="tw-circle-btn" aria-label="Watch video">
+                        <i class="bi bi-play-fill"></i>
+                    </a>
+                </div>
             </div>
         </div>
+
+        <!-- Know more card -->
+        <a href="/destinations" class="tw-know text-decoration-none">
+            <div class="d-flex justify-content-between align-items-center mb-3 gap-4">
+                <span class="fw-semibold text-dark">Know More</span>
+                <i class="bi bi-arrow-right text-dark"></i>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="tw-avatars d-flex">
+                    @foreach (var img in AvatarImages)
+                    {
+                        <img src="@img" alt="" />
+                    }
+                </div>
+                <div class="d-none d-sm-block">
+                    <div class="small fw-semibold text-dark">Awesome Places</div>
+                    <div class="tw-tiny text-secondary">Discover the world one<br />adventure at a time!</div>
+                </div>
+            </div>
+        </a>
     </section>
 
-    <!-- Featured Destinations -->
-    <section class="tw-section">
-        <div class="tw-section-header">
-            <div>
-                <h2>Popular Destinations</h2>
-                <p>Handpicked places loved by travelers this season</p>
-            </div>
-            <a href="/destinations" class="tw-link-btn">View All Destinations →</a>
+
+    <!-- ================= PARTNERS ================= -->
+    <section class="tw-partners d-flex flex-wrap align-items-center justify-content-center justify-content-lg-between gap-4 py-5">
+
+        <div class="tw-follow d-flex align-items-center gap-3">
+            <span class="small text-secondary">Follow</span>
+            <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="tw-social-active" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
         </div>
 
-        <div class="tw-grid">
-            @foreach (var dest in FeaturedDestinations)
+        <span class="tw-logo"><i class="bi bi-airplane me-1"></i>airbnb</span>
+        <span class="tw-logo">Booking.com</span>
+        <span class="tw-logo"><i class="bi bi-circle me-1"></i>trivago</span>
+        <span class="tw-logo"><i class="bi bi-x-circle-fill me-1"></i>Expedia</span>
+    </section>
+
+
+    <!-- ================= POPULAR DESTINATIONS ================= -->
+    <section class="py-4">
+
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="tw-section-title mb-1">Popular Destination</h2>
+                <p class="tw-tiny text-secondary mb-0">Unleash your wanderlust with TripWise</p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button class="tw-circle-btn tw-circle-light" @onclick="Previous" aria-label="Previous">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="tw-circle-btn tw-circle-dark" @onclick="Next" aria-label="Next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var dest in VisibleDestinations)
             {
-                <div class="tw-card" @onclick="@(() => GoToDetails(dest.Id))">
-                    <div class="tw-card-img" style="background-image: url('@dest.ImageUrl')">
-                        <span class="tw-tag">@dest.Category</span>
-                        <span class="tw-rating">★ @dest.Rating</span>
-                    </div>
-                    <div class="tw-card-body">
-                        <div class="tw-location">📍 @dest.Region</div>
-                        <h3>@dest.Name</h3>
-                        <p>@dest.ShortDesc</p>
-                        <div class="tw-card-footer">
-                            <span class="tw-price">From <strong>PKR @dest.StartingPrice</strong> / trip</span>
-                            <span class="tw-view-link">Details →</span>
+                <div class="col-12 col-md-6 col-lg-4" @key="dest.Id">
+                    <a href="/destinations/@dest.Id" class="tw-dest text-decoration-none d-block">
+
+                        <div class="tw-dest-img">
+                            <img src="@dest.ImageUrl" alt="@dest.Name" />
                         </div>
-                    </div>
+
+                        <div class="d-flex justify-content-between align-items-center px-2 pt-3">
+                            <div>
+                                <h3 class="tw-dest-name mb-1">@dest.Name</h3>
+                                <span class="tw-tiny text-secondary">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>@dest.Region
+                                </span>
+                            </div>
+                            <span class="tw-rating">
+                                <i class="bi bi-star-fill me-1"></i>@dest.Rating.ToString("0.0")
+                            </span>
+                        </div>
+
+                    </a>
                 </div>
             }
         </div>
     </section>
 
-    <!-- Why TripWise -->
-    <section class="tw-features-section">
-        <h2>Why Plan With TripWise?</h2>
-        <div class="tw-features-grid">
-            <div class="tw-feature-box">
-                <div class="tw-icon">🗺️</div>
-                <h3>Curated Itineraries</h3>
-                <p>Day-by-day travel guides tailored to your budget, season, and travel style.</p>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="py-5 my-lg-4">
+
+        <div class="text-center mx-auto mb-5 tw-narrow">
+            <h2 class="tw-section-title mb-2">Journey To The Skies Made Simple!</h2>
+            <p class="tw-tiny text-secondary mb-0">
+                Everything you need to plan your perfect adventure. Explore destinations,
+                discover experiences and travel with confidence.
+            </p>
+        </div>
+
+        <div class="row g-3 g-md-0 align-items-end">
+
+            <div class="col-12 col-md-4">
+                <div class="tw-side tw-side-left">
+                    <span class="tw-icon-circle"><i class="bi bi-geo-alt"></i></span>
+                    <h3 class="tw-side-title mb-0">Find Your<br />Destination</h3>
+                </div>
             </div>
-            <div class="tw-feature-box">
-                <div class="tw-icon">🏨</div>
-                <h3>Verified Stays</h3>
-                <p>Handpicked hotels and resorts with transparent pricing and real reviews.</p>
+
+            <div class="col-12 col-md-4">
+                <div class="tw-center">
+                    <div class="tw-center-img">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80"
+                             alt="Mountain landscape" />
+                    </div>
+
+                    <span class="tw-icon-circle tw-icon-outline"><i class="bi bi-ticket-perforated"></i></span>
+
+                    <div>
+                        <h3 class="tw-side-title text-white mb-2">Book<br />A Ticket</h3>
+                        <p class="tw-tiny text-white-50 mb-3">
+                            Traveling is a wonderful way to explore new places, learn about
+                            different cultures and gain unique experiences.
+                        </p>
+                        <a href="/destinations" class="tw-learn text-decoration-none">
+                            Learn more <i class="bi bi-chevron-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="tw-feature-box">
-                <div class="tw-icon">🍽️</div>
-                <h3>Local Food Spots</h3>
-                <p>Never miss iconic local dishes and top-rated restaurants at every stop.</p>
+
+            <div class="col-12 col-md-4">
+                <div class="tw-side tw-side-right">
+                    <span class="tw-icon-circle"><i class="bi bi-wallet2"></i></span>
+                    <h3 class="tw-side-title mb-0">Pay &amp;<br />Start Journey</h3>
+                </div>
             </div>
+
         </div>
     </section>
+
+
+    <!-- ================= PROMO ================= -->
+    <section class="pt-4">
+
+        <div class="row g-3 align-items-center">
+
+            <!-- image -->
+            <div class="col-12 col-md-5 col-lg-4">
+                <div class="tw-promo-img">
+                    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85"
+                         alt="Travel adventure" />
+                </div>
+            </div>
+
+            <!-- headline -->
+            <div class="col-12 col-md-7 col-lg-8">
+                <div class="tw-promo-headline">
+                    <div class="tw-promo-row">
+                        <h2 class="tw-promo-title">Unleash</h2>
+                        <p class="tw-tiny text-secondary tw-promo-note mb-0">
+                            Traveling is a wonderful way to explore new places,
+                            learn about different cultures and gain unique experiences.
+                        </p>
+                    </div>
+                    <div class="tw-promo-row">
+                        <p class="tw-tiny text-secondary tw-promo-note mb-0 d-none d-lg-block">
+                            Traveling is a wonderful way to explore new places.
+                        </p>
+                        <h2 class="tw-promo-title">Wanderlust with</h2>
+                    </div>
+                    <h2 class="tw-promo-title text-lg-end">TripWise</h2>
+                </div>
+            </div>
+
+            <!-- discount -->
+            <div class="col-12 col-md-5 col-lg-4">
+                <div class="tw-discount d-flex align-items-center gap-3">
+                    <span class="tw-discount-value">20% OFF</span>
+                    <span class="tw-tiny text-secondary">On your first<br />travel booking</span>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="col-12 col-md-7 col-lg-8">
+                <a href="/budget-planner" class="tw-cta text-decoration-none">
+                    Book A Trip Now <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
 </div>
 
-<style>
-    .tw-home { font-family: 'Segoe UI', system-ui, sans-serif; color: #1e293b; }
-    .tw-hero {
-        background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)),
-                    url('https://unsplash.com') center/cover no-repeat;
-        border-radius: 18px;
-        padding: 4.5rem 2rem;
-        text-align: center;
-        color: #fff;
-        margin-bottom: 3rem;
-    }
-    .tw-hero-overlay { max-width: 760px; margin: 0 auto; }
-    .tw-badge {
-        background: rgba(255,255,255,0.18);
-        backdrop-filter: blur(6px);
-        padding: 6px 16px;
-        border-radius: 999px;
-        font-size: 0.88rem;
-        font-weight: 600;
-    }
-    .tw-hero h1 { font-size: 2.75rem; font-weight: 800; margin: 1rem 0; line-height: 1.2; }
-    .tw-accent { color: #38bdf8; }
-    .tw-hero p { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 2rem; }
-    .tw-search-bar {
-        display: flex;
-        gap: 10px;
-        background: #fff;
-        padding: 8px;
-        border-radius: 12px;
-        max-width: 600px;
-        margin: 0 auto 2.5rem;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-    .tw-search-bar input {
-        flex: 1;
-        border: none;
-        outline: none;
-        padding: 10px 14px;
-        font-size: 1rem;
-        color: #0f172a;
-    }
-    .tw-btn-primary {
-        background: #0284c7;
-        color: #fff;
-        border: none;
-        padding: 12px 24px;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-    .tw-btn-primary:hover { background: #0369a1; }
-    .tw-stats {
-        display: flex;
-        justify-content: center;
-        gap: 3rem;
-        flex-wrap: wrap;
-    }
-    .tw-stats strong { display: block; font-size: 1.5rem; color: #38bdf8; }
-    .tw-stats span { font-size: 0.85rem; color: #cbd5e1; }
-    .tw-section { margin-bottom: 3.5rem; }
-    .tw-section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 1.5rem;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-    .tw-section-header h2 { font-size: 1.8rem; font-weight: 700; margin: 0; }
-    .tw-section-header p { color: #64748b; margin: 4px 0 0; }
-    .tw-link-btn { color: #0284c7; font-weight: 600; text-decoration: none; }
-    .tw-link-btn:hover { text-decoration: underline; }
-    .tw-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-        gap: 1.5rem;
-    }
-    .tw-card {
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-        cursor: pointer;
-        transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .tw-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
-    .tw-card-img {
-        height: 200px;
-        background-size: cover;
-        background-position: center;
-        position: relative;
-        padding: 12px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-    }
-    .tw-tag { background: #0f172a; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
-    .tw-rating { background: #fff; color: #0f172a; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
-    .tw-card-body { padding: 1.25rem; }
-    .tw-location { font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-bottom: 4px; }
-    .tw-card-body h3 { font-size: 1.25rem; margin: 0 0 8px; font-weight: 700; }
-    .tw-card-body p { font-size: 0.92rem; color: #64748b; margin: 0 0 1rem; line-height: 1.5; }
-    .tw-card-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 12px;
-        border-top: 1px solid #f1f5f9;
-        font-size: 0.9rem;
-    }
-    .tw-view-link { color: #0284c7; font-weight: 600; }
-    .tw-features-section {
-        background: #f8fafc;
-        padding: 3rem 2rem;
-        border-radius: 16px;
-        text-align: center;
-    }
-    .tw-features-section h2 { font-size: 1.75rem; margin-bottom: 2rem; }
-    .tw-features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1.5rem;
-    }
-    .tw-feature-box {
-        background: #fff;
-        padding: 1.75rem;
-        border-radius: 12px;
-        border: 1px solid #e2e8f0;
-    }
-    .tw-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-    .tw-feature-box h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-    .tw-feature-box p { color: #64748b; font-size: 0.92rem; margin: 0; }
-</style>
 
 @code {
-    private string searchQuery = "";
 
-    private void SearchDestinations()
+    private record DestCard(int Id, string Name, string Region, double Rating, string ImageUrl);
+
+    private readonly string[] AvatarImages =
     {
-        if (!string.IsNullOrWhiteSpace(searchQuery))
-            Nav.NavigateTo($"/destinations?q={Uri.EscapeDataString(searchQuery)}");
-        else
-            Nav.NavigateTo("/destinations");
-    }
-
-    private void GoToDetails(int id) => Nav.NavigateTo($"/destinations/{id}");
-
-    private record DestCard(int Id, string Name, string Region, string Category, double Rating, string StartingPrice, string ShortDesc, string ImageUrl);
-
-    private List<DestCard> FeaturedDestinations = new()
-    {
-        new(1, "Hunza Valley", "Gilgit-Baltistan", "Mountains", 4.9, "28,000", "Snow-capped peaks, Karimabad forts, Attabad Lake, and autumn apricot blossoms.", "https://unsplash.com"),
-        new(2, "Skardu & Shangrila", "Gilgit-Baltistan", "Adventure", 4.9, "32,000", "Gateway to K2, Upper Kachura Lake, Deosai Plains, and cold desert dunes.", "https://unsplash.com"),
-        new(3, "Swat & Kalam", "Khyber Pakhtunkhwa", "Nature", 4.8, "18,500", "Lush green meadows, Mahodand Lake, pine forests, and crystal river valleys.", "https://unsplash.com")
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=120&q=80",
+        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=120&q=80",
+        "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=120&q=80"
     };
+
+    private readonly List<DestCard> Destinations = new()
+    {
+        new(1, "Hunza Valley", "Gilgit-Baltistan", 4.9,
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"),
+        new(2, "Skardu & Shangrila", "Gilgit-Baltistan", 4.9,
+            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85"),
+        new(3, "Swat & Kalam", "Khyber Pakhtunkhwa", 4.8,
+            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85"),
+        new(4, "Naran & Kaghan", "Khyber Pakhtunkhwa", 4.7,
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85"),
+        new(5, "Fairy Meadows", "Gilgit-Baltistan", 4.9,
+            "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"),
+        new(6, "Neelum Valley", "Azad Kashmir", 4.8,
+            "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=85")
+    };
+
+    private const int PageSize = 3;
+    private int start;
+
+    private IEnumerable<DestCard> VisibleDestinations =>
+        Enumerable.Range(0, PageSize).Select(i => Destinations[(start + i) % Destinations.Count]);
+
+    private void Next() => start = (start + 1) % Destinations.Count;
+
+    private void Previous() => start = (start - 1 + Destinations.Count) % Destinations.Count;
 }

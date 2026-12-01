@@ -1,0 +1,106 @@
+.tw-footer {
+    --tw-blue: #2f80ed;
+    --tw-ink: #111;
+    --tw-muted: #6b7280;
+    --tw-surface: #f7f7f9;
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    margin-top: 3rem;
+}
+
+.tw-footer-card {
+    background: var(--tw-surface);
+    border-radius: 32px;
+    padding: 3rem 1.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .tw-footer-card {
+        padding: 3.5rem 3.5rem 1.75rem;
+    }
+}
+
+/* Brand */
+.tw-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--tw-ink);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    display: inline-grid;
+    place-items: center;
+}
+
+.tw-brand-text {
+    color: var(--tw-ink);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* Text */
+.tw-footer-text {
+    color: var(--tw-muted);
+    font-size: .85rem;
+    line-height: 1.7;
+    max-width: 360px;
+}
+
+.tw-tiny {
+    color: var(--tw-muted);
+    font-size: .75rem;
+}
+
+.tw-footer-heading {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--tw-ink);
+    margin-bottom: 1rem;
+}
+
+/* Link lists */
+.tw-footer li {
+    margin-bottom: .6rem;
+}
+
+    .tw-footer li a {
+        color: var(--tw-muted);
+        font-size: .85rem;
+        text-decoration: none;
+        transition: color .2s;
+    }
+
+        .tw-footer li a:hover {
+            color: var(--tw-blue);
+        }
+
+/* Social */
+.tw-social {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--tw-ink);
+    font-size: .85rem;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+
+    .tw-social:hover {
+        background: var(--tw-blue);
+        color: #fff;
+    }
+
+/* Bottom bar */
+.tw-divider {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    opacity: 1;
+    margin: 2.5rem 0 1.25rem;
+}
+
+.tw-top:hover {
+    color: var(--tw-blue);
+}

@@ -1,0 +1,309 @@
+.tw-details {
+    --tw-blue: #2f80ed;
+    --tw-blue-dark: #1f6fdb;
+    --tw-ink: #111;
+    --tw-muted: #6b7280;
+    --tw-surface: #f7f7f9;
+    --tw-radius-lg: 32px;
+    --tw-radius-md: 24px;
+    color: var(--tw-ink);
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.tw-tiny {
+    color: var(--tw-muted);
+    font-size: .75rem;
+}
+
+.tw-text {
+    color: var(--tw-muted);
+    font-size: .88rem;
+    line-height: 1.75;
+}
+
+.tw-h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+.tw-back {
+    color: var(--tw-ink);
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+    .tw-back:hover {
+        color: var(--tw-blue);
+    }
+
+/* ---------- Hero ---------- */
+.tw-hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: var(--tw-radius-lg);
+    overflow: hidden;
+    background: linear-gradient(to top, rgba(17, 24, 39, .7), rgba(17, 24, 39, 0) 60%), var(--hero-img) center / cover no-repeat;
+}
+
+.tw-hero-text {
+    padding: 2rem 1.5rem;
+    color: #fff;
+}
+
+@media (min-width: 768px) {
+    .tw-hero {
+        min-height: 440px;
+    }
+
+    .tw-hero-text {
+        padding: 2.5rem 3rem;
+    }
+}
+
+.tw-hero-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.tw-hero-meta {
+    font-size: .85rem;
+    opacity: .9;
+}
+
+.tw-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, .92);
+    color: var(--tw-ink);
+    font-size: .7rem;
+    font-weight: 500;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+}
+
+.tw-rating {
+    background: var(--tw-blue);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 500;
+    padding: .4rem .85rem;
+    border-radius: 999px;
+}
+
+/* ---------- Facts ---------- */
+.tw-fact {
+    background: var(--tw-surface);
+    border-radius: 20px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    height: 100%;
+}
+
+    .tw-fact i {
+        color: var(--tw-blue);
+        margin-bottom: .4rem;
+    }
+
+    .tw-fact strong {
+        font-size: .88rem;
+        font-weight: 600;
+    }
+
+/* ---------- Attractions ---------- */
+.tw-spot {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--tw-surface);
+    border-radius: 20px;
+    padding: .9rem 1.1rem;
+    font-size: .85rem;
+    font-weight: 500;
+    height: 100%;
+}
+
+.tw-check {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--tw-blue);
+    display: grid;
+    place-items: center;
+    font-size: .8rem;
+}
+
+/* ---------- Timeline ---------- */
+.tw-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+    .tw-timeline::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        bottom: 16px;
+        width: 1px;
+        background: #dfe3e8;
+    }
+
+    .tw-timeline li {
+        position: relative;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+.tw-day {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--tw-ink);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 500;
+    display: grid;
+    place-items: center;
+}
+
+.tw-timeline strong {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* ---------- Booking card ---------- */
+.tw-booking {
+    position: sticky;
+    top: 96px;
+    background: var(--tw-surface);
+    border-radius: var(--tw-radius-md);
+    padding: 1.75rem;
+}
+
+.tw-price {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+    .tw-price small {
+        color: var(--tw-muted);
+        font-size: .8rem;
+        font-weight: 400;
+    }
+
+.tw-label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 500;
+    margin-bottom: .4rem;
+}
+
+.tw-input {
+    width: 100%;
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: .7rem 1rem;
+    font-size: .85rem;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+    .tw-input:focus {
+        border-color: var(--tw-blue);
+        box-shadow: 0 0 0 4px rgba(47, 128, 237, .12);
+    }
+
+.tw-total {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+}
+
+    .tw-total strong {
+        font-size: .95rem;
+        font-weight: 600;
+    }
+
+.tw-btn-blue {
+    background: var(--tw-blue);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    border: 0;
+    padding-block: .8rem;
+}
+
+    .tw-btn-blue:hover {
+        background: var(--tw-blue-dark);
+        color: #fff;
+    }
+
+.tw-success {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 1rem;
+    background: #e8f6ee;
+    color: #1d6b3f;
+    border-radius: 14px;
+    padding: .8rem 1rem;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+    .tw-success i {
+        margin-top: .1rem;
+    }
+
+.tw-links {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+    .tw-links a {
+        display: flex;
+        align-items: center;
+        padding: .55rem 0;
+        color: var(--tw-ink);
+        font-size: .82rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .tw-links a:hover {
+            color: var(--tw-blue);
+        }
+
+/* ---------- Empty ---------- */
+.tw-empty {
+    background: var(--tw-surface);
+    border-radius: var(--tw-radius-md);
+    padding: 4rem 1.5rem;
+}
+
+    .tw-empty > i {
+        font-size: 2rem;
+        color: var(--tw-blue);
+    }
+
+@media (max-width: 991.98px) {
+    .tw-booking {
+        position: static;
+    }
+}

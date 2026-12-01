@@ -1,0 +1,452 @@
+/* ============================================================
+   TripWise - Home page (scoped to Home.razor)
+   ============================================================ */
+
+.tw-home {
+    --tw-blue: #2f80ed;
+    --tw-blue-dark: #1f6fdb;
+    --tw-ink: #111111;
+    --tw-muted: #6b7280;
+    --tw-surface: #f7f7f9;
+    --tw-radius-lg: 32px;
+    --tw-radius-md: 24px;
+    color: var(--tw-ink);
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.tw-tiny {
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+.tw-narrow {
+    max-width: 520px;
+}
+
+.tw-section-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+/* ---------- Shared buttons ---------- */
+.tw-btn-blue {
+    background: var(--tw-blue);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    padding-block: .75rem;
+    border: 0;
+}
+
+    .tw-btn-blue:hover {
+        background: var(--tw-blue-dark);
+        color: #fff;
+    }
+
+.tw-circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    display: inline-grid;
+    place-items: center;
+    background: #fff;
+    color: var(--tw-blue);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background-color .2s, color .2s;
+}
+
+.tw-circle-light {
+    background: var(--tw-surface);
+    color: var(--tw-ink);
+}
+
+.tw-circle-dark {
+    background: var(--tw-ink);
+    color: #fff;
+}
+
+.tw-circle-light:hover {
+    background: #ececf0;
+}
+
+.tw-circle-dark:hover {
+    background: #333;
+}
+
+/* ---------- Hero ---------- */
+.tw-hero {
+    min-height: 420px;
+    border-radius: var(--tw-radius-lg);
+    background: linear-gradient(90deg, rgba(232, 243, 251, .88) 0%, rgba(232, 243, 251, .55) 45%, rgba(232, 243, 251, 0) 80%), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=90') center / cover no-repeat;
+}
+
+.tw-hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 1.5rem 7rem;
+}
+
+@media (min-width: 768px) {
+    .tw-hero-content {
+        padding: 3rem 3rem 3rem 2.5rem;
+    }
+}
+
+.tw-hero-kicker {
+    font-size: .75rem;
+    color: #3b4a5a;
+}
+
+.tw-hero-title {
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+}
+
+/* Stepper */
+.tw-steps {
+    position: relative;
+    gap: 2.25rem;
+}
+
+    .tw-steps::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        bottom: 14px;
+        left: 50%;
+        width: 1px;
+        background: #fff;
+        transform: translateX(-50%);
+    }
+
+    .tw-steps li {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid #fff;
+        color: #fff;
+        font-size: .65rem;
+        display: grid;
+        place-items: center;
+        background: transparent;
+    }
+
+        .tw-steps li.active {
+            background: #fff;
+            color: var(--tw-ink);
+        }
+
+/* Know more card (notched corner) */
+.tw-know {
+    --notch: 28px;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    background: #fff;
+    padding: 1.1rem 1.4rem;
+    border-top-left-radius: var(--notch);
+}
+
+    .tw-know::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: calc(var(--notch) * -1);
+        width: var(--notch);
+        height: var(--notch);
+        background: radial-gradient(circle at 0 0, transparent var(--notch), #fff calc(var(--notch) + .5px));
+    }
+
+    .tw-know::after {
+        content: "";
+        position: absolute;
+        left: calc(var(--notch) * -1);
+        bottom: 0;
+        width: var(--notch);
+        height: var(--notch);
+        background: radial-gradient(circle at 0 0, transparent var(--notch), #fff calc(var(--notch) + .5px));
+    }
+
+.tw-avatars img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+}
+
+    .tw-avatars img + img {
+        margin-left: -10px;
+    }
+
+/* ---------- Partners ---------- */
+.tw-follow {
+    border: 1px solid #eceef1;
+    border-radius: 999px;
+    padding: .55rem 1.1rem;
+    font-size: .8rem;
+}
+
+    .tw-follow a {
+        color: var(--tw-ink);
+        font-size: .75rem;
+        text-decoration: none;
+    }
+
+    .tw-follow .tw-social-active {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--tw-blue);
+        color: #fff;
+        display: grid;
+        place-items: center;
+    }
+
+.tw-logo {
+    color: #b6bcc6;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -.01em;
+}
+
+/* ---------- Destination cards ---------- */
+.tw-dest-img {
+    height: 210px;
+    border-radius: var(--tw-radius-md);
+    overflow: hidden;
+    background: #e8f0f7;
+}
+
+    .tw-dest-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+.tw-dest:hover .tw-dest-img img {
+    transform: scale(1.05);
+}
+
+.tw-dest-name {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--tw-ink);
+}
+
+.tw-rating {
+    background: var(--tw-blue);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 500;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+}
+
+/* ---------- Journey ---------- */
+.tw-side {
+    background: var(--tw-surface);
+    min-height: 210px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: var(--tw-radius-md);
+}
+
+.tw-side-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.tw-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--tw-blue);
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+}
+
+.tw-icon-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .7);
+}
+
+.tw-center {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: var(--tw-blue);
+    border-radius: var(--tw-radius-md);
+}
+
+.tw-center-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46%;
+    aspect-ratio: 1;
+    border-bottom-left-radius: 100%;
+    overflow: hidden;
+}
+
+    .tw-center-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.tw-learn {
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+@media (min-width: 768px) {
+    .tw-side-left {
+        border-radius: var(--tw-radius-md) 0 0 var(--tw-radius-md);
+    }
+
+    .tw-side-right {
+        border-radius: 0 var(--tw-radius-md) var(--tw-radius-md) 0;
+    }
+
+    .tw-side {
+        padding-top: 1.5rem;
+        min-height: 220px;
+    }
+
+    .tw-center {
+        border-radius: var(--tw-radius-md);
+        min-height: 300px;
+    }
+
+    .tw-side-right .tw-icon-circle {
+        align-self: flex-end;
+    }
+}
+
+/* ---------- Promo ---------- */
+.tw-promo-img {
+    height: 340px;
+    border-radius: var(--tw-radius-md);
+    overflow: hidden;
+}
+
+    .tw-promo-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.tw-promo-title {
+    font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.tw-promo-headline {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.tw-promo-row {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.tw-promo-note {
+    max-width: 260px;
+}
+
+@media (min-width: 992px) {
+    .tw-promo-headline {
+        gap: .75rem;
+        padding-left: 1rem;
+    }
+
+    .tw-promo-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+        .tw-promo-row:first-child .tw-promo-note {
+            text-align: right;
+        }
+}
+
+.tw-discount {
+    background: var(--tw-surface);
+    border-radius: var(--tw-radius-md);
+    padding: 1.25rem 1.5rem;
+    min-height: 84px;
+}
+
+.tw-discount-value {
+    color: var(--tw-blue);
+    font-size: 1.6rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tw-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 84px;
+    border-radius: var(--tw-radius-md);
+    color: var(--tw-ink);
+    font-size: 1.05rem;
+    font-weight: 500;
+    background: linear-gradient(rgba(232, 243, 251, .65), rgba(232, 243, 251, .65)), url('https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?auto=format&fit=crop&w=1200&q=70') center / cover;
+    transition: filter .2s;
+}
+
+    .tw-cta:hover {
+        filter: brightness(.97);
+        color: var(--tw-ink);
+    }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767.98px) {
+    .tw-hero {
+        min-height: 460px;
+    }
+
+    .tw-dest-img {
+        height: 190px;
+    }
+
+    .tw-promo-img {
+        height: 280px;
+    }
+
+    .tw-partners {
+        gap: 1.5rem !important;
+    }
+}

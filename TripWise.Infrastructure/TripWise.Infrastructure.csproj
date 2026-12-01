@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TripWise.Application\TripWise.Application.csproj" />
+    <ProjectReference Include="..\TripWise.Domain\TripWise.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
