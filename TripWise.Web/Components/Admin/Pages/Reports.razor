@@ -1,0 +1,35 @@
+@page "/reports"
+@using TripWise.Web.Components.Admin.Layout
+@layout AdminLayout
+@inject AdminCatalogService Admin
+
+<PageTitle>Reports | TripWise Admin</PageTitle>
+
+<h1 class="mb-1">Reports</h1>
+<p class="tw-small mb-4">Totals from the TripWise database.</p>
+<div class="row g-4">
+    <div class="col-xl-7">
+        <section class="tw-panel">
+            <h2 class="h6 fw-semibold mb-3">Content by type</h2>
+            <CountBars Items="@Select("destinations", "hotels", "restaurants", "attractions", "transportation", "activities")" />
+        </section>
+    </div>
+    <div class="col-xl-5">
+        <section class="tw-panel">
+            <h2 class="h6 fw-semibold mb-3">Planning data</h2>
+            @foreach (var item in Select("pricing", "categories", "recommendations", "users"))
+            {
+                <div class="d-flex justify-content-between py-2 border-bottom small"><span>@item.Name</span><strong>@item.Count</strong></div>
+            }
+        </section>
+    </div>
+</div>
+
+@code {
+    private Dictionary<string, int> counts = [];
+
+    protected override async Task OnInitializedAsync() => counts = await Admin.GetCountsAsync();
+
+    private List<(string Name, int Count)> Select(params string[] modules) => modules
+        .Select(module => (char.ToUpperInvariant(module[0]) + module[1..], counts.GetValueOrDefault(module))).ToList();
+}

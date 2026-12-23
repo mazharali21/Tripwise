@@ -1,0 +1,29 @@
+@inject AreaMaps Maps
+@inject IJSRuntime JS
+
+@if (markup is not null)
+{
+    @* The markup is built by AreaMaps, which encodes every name and phone number. *@
+    <div @key="Area.Destination.Id">@((MarkupString)markup)</div>
+}
+
+@code {
+    [Parameter, EditorRequired] public AreaInfo Area { get; set; } = default!;
+
+    private AreaInfo? drawn;
+    private string? markup;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(drawn, Area))
+            return;
+        drawn = Area;
+        markup = Maps.Render(Area.Destination.MapKey, Maps.Pins(Area).Select(p => p.Pin));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (markup is not null)
+            await JS.InvokeVoidAsync("tripWiseMaps");
+    }
+}

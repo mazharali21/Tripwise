@@ -1,0 +1,42 @@
+<div class="tw-dialog-backdrop" @onclick="OnClose">
+    <div class="tw-dialog" role="dialog" aria-modal="true" aria-label="@Item.Name" tabindex="-1" @ref="dialog"
+         @onclick:stopPropagation @onkeydown="HandleKey">
+        <button type="button" class="tw-circle-btn tw-dialog-close" @onclick="OnClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        <PlaceImage Url="@Item.ImageUrl" Alt="@Item.Name" Icon="@Icon"><span class="tw-tag">@Item.Label</span></PlaceImage>
+        <div class="p-4">
+            <h2 class="h4 fw-semibold mb-1">@Item.Name</h2>
+            <p class="tw-small mb-3"><i class="bi bi-geo-alt me-1"></i>@Item.Location, @Item.Region</p>
+            <p>@Item.Description</p>
+            <dl class="row small mb-3">
+                @foreach (var fact in Item.Facts)
+                {
+                    <dt class="col-sm-4 fw-semibold"><i class="bi @fact.Icon text-primary me-2"></i>@fact.Label</dt>
+                    <dd class="col-sm-8 mb-2">@fact.Value</dd>
+                }
+            </dl>
+            <div class="tw-place-footer flex-wrap">
+                <PlacePrice Item="Item" />
+                <div class="d-flex gap-2">
+                    <SaveButton CatalogItemId="Item.Id" />
+                    <a href="/destinations/@Item.DestinationId" class="btn tw-primary-btn px-3">View @Item.Location</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PlaceItem Item { get; set; } = default!;
+    [Parameter] public string Icon { get; set; } = "bi-image";
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private ElementReference dialog;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await dialog.FocusAsync();
+    }
+
+    private Task HandleKey(KeyboardEventArgs args) => args.Key == "Escape" ? OnClose.InvokeAsync() : Task.CompletedTask;
+}

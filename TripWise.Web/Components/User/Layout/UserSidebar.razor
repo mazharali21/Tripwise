@@ -1,0 +1,24 @@
+@namespace TripWise.Web.Components.User.Layout
+
+<aside class="tw-shell-sidebar">
+    <a href="/" class="tw-shell-brand" aria-label="TripWise home"><Brand /></a>
+
+    <nav class="tw-shell-nav" aria-label="User navigation">
+        <div class="tw-shell-label">My TripWise</div>
+        <NavLink href="/user/dashboard" class="tw-shell-link" title="Dashboard"><i class="bi bi-grid"></i><span>Dashboard</span></NavLink>
+        <NavLink href="/user/profile" class="tw-shell-link" title="Profile"><i class="bi bi-person"></i><span>Profile</span></NavLink>
+        <NavLink href="/user/my-trips" class="tw-shell-link" title="My Trips"><i class="bi bi-map"></i><span>My Trips</span></NavLink>
+        <NavLink href="/user/saved-places" class="tw-shell-link" title="Saved Places"><i class="bi bi-heart"></i><span>Saved Places</span></NavLink>
+
+        <div class="tw-shell-label">Planning</div>
+        <NavLink href="/plan" class="tw-shell-link" title="Plan a Trip"><i class="bi bi-stars"></i><span>Plan a Trip</span></NavLink>
+        <NavLink href="/user/budget-planner" class="tw-shell-link" title="Budget Planner"><i class="bi bi-wallet2"></i><span>Budget Planner</span></NavLink>
+        <NavLink href="/user/itinerary" class="tw-shell-link" title="Itinerary"><i class="bi bi-calendar3"></i><span>Itinerary</span></NavLink>
+        <NavLink href="/user/travel-guide" class="tw-shell-link" title="Travel Guide"><i class="bi bi-book"></i><span>Travel Guide</span></NavLink>
+    </nav>
+
+    <form method="post" action="/account/logout" class="tw-shell-logout">
+        <AntiforgeryToken />
+        <button type="submit" class="tw-shell-link" title="Log out"><i class="bi bi-box-arrow-right"></i><span>Log out</span></button>
+    </form>
+</aside>

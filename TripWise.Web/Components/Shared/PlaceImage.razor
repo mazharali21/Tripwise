@@ -1,0 +1,17 @@
+@* Shows a photo, or an icon tile when a record has no photo or it fails to load. *@
+<div class="tw-image @Class">
+    <i class="bi @Icon" aria-hidden="true"></i>
+    @if (!string.IsNullOrWhiteSpace(Url))
+    {
+        <img src="@Url" alt="@Alt" loading="lazy" onerror="this.style.display='none'" />
+    }
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string? Url { get; set; }
+    [Parameter] public string Alt { get; set; } = "";
+    [Parameter] public string Icon { get; set; } = "bi-image";
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

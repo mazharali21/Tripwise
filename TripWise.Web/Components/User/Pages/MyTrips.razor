@@ -1,0 +1,152 @@
+@page "/user/my-trips"
+@rendermode InteractiveServer
+@using TripWise.Domain
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject TripService Trips
+
+<PageTitle>My Trips - TripWise</PageTitle>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><h1 class="mb-1">My trips</h1><p class="tw-small mb-0">Manage your planned, completed and cancelled journeys.</p></div>
+    <a href="/plan" class="btn tw-primary-btn px-3 py-2"><i class="bi bi-plus-lg me-2"></i>New trip</a>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    @foreach (var status in Tabs)
+    {
+        <button type="button" class="tw-pill @(activeTab == status ? "active" : "bg-white")" @onclick="() => activeTab = status">@status (@trips.Count(t => t.Status == status))</button>
+    }
+</div>
+
+@if (error is not null)
+{
+    <div class="alert alert-danger small" role="alert">@error</div>
+}
+
+@if (loading)
+{
+    <p class="tw-small text-center py-5" role="status">Loading your trips...</p>
+}
+else if (!Visible.Any())
+{
+    <EmptyState Icon="bi-map" Title="@($"No {activeTab.ToString().ToLowerInvariant()} trips")">
+        <a href="/destinations" class="btn tw-primary-btn px-4">Explore destinations</a>
+    </EmptyState>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var trip in Visible)
+        {
+            <div class="col-12 col-xl-6" @key="trip.Id">
+                <article class="tw-content-card h-100">
+                    <PlaceImage Url="@trip.Destination.ImageUrl" Alt="@trip.Destination.Name" Icon="bi-geo-alt"><span class="tw-tag">@trip.Status</span></PlaceImage>
+                    <div class="tw-place-body">
+                        <h2 class="tw-place-title">@trip.Name</h2>
+                        <p class="tw-small mb-3">@trip.StartDate.ToString("dd MMM yyyy") to @trip.StartDate.AddDays(trip.DurationDays - 1).ToString("dd MMM yyyy"), @trip.TravelerCount traveler(s)</p>
+
+                        @if (editingId == trip.Id)
+                        {
+                            <div class="row g-3 mb-3">
+                                <div class="col-6"><label class="form-label" for="tripDate">Start date</label><input id="tripDate" type="date" class="form-control" @bind="date" /></div>
+                                <div class="col-6"><label class="form-label" for="tripDays">Days</label><input id="tripDays" type="number" min="1" max="365" class="form-control" @bind="days" /></div>
+                                <div class="col-6"><label class="form-label" for="tripTravelers">Travelers</label><input id="tripTravelers" type="number" min="1" max="100" class="form-control" @bind="travelers" /></div>
+                                <div class="col-6"><label class="form-label" for="tripBudget">Budget (PKR)</label><input id="tripBudget" type="number" min="1" class="form-control" @bind="budget" /></div>
+                                <div class="col-12"><label class="form-label" for="tripStatus">Status</label><select id="tripStatus" class="form-select" @bind="editStatus">@foreach (var status in Tabs) { <option value="@status">@status</option> }</select></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn tw-primary-btn px-3" @onclick="() => Save(trip)">Save changes</button>
+                                <button type="button" class="btn tw-secondary-btn px-3" @onclick="() => editingId = null">Cancel</button>
+                            </div>
+                        }
+                        else if (deletingId == trip.Id)
+                        {
+                            <div class="tw-place-footer">
+                                <span>Delete this trip?</span>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-danger btn-sm rounded-pill px-3" @onclick="() => Delete(trip)">Delete</button>
+                                    <button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="() => deletingId = null">Keep</button>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="tw-place-footer">
+                                <span><span class="tw-small">Budget</span> <strong>PKR @trip.Budget.ToString("N0")</strong></span>
+                                <div class="d-flex gap-1">
+                                    <a href="/user/trips/@trip.Id" class="btn btn-light border btn-sm text-nowrap">@(trip.Itinerary is null ? "Open trip" : "View plan")</a>
+                                    <button type="button" class="btn btn-light border btn-sm" aria-label="Edit @trip.Name" @onclick="() => Edit(trip)"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn btn-light border btn-sm text-danger" aria-label="Delete @trip.Name" @onclick="() => deletingId = trip.Id"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private static readonly TripStatus[] Tabs = [TripStatus.Planned, TripStatus.Completed, TripStatus.Cancelled];
+
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private Guid userId;
+    private List<Trip> trips = [];
+    private TripStatus activeTab = TripStatus.Planned;
+    private bool loading = true;
+    private string? error;
+    private int? editingId;
+    private int? deletingId;
+    private DateOnly date;
+    private int days;
+    private int travelers;
+    private decimal budget;
+    private TripStatus editStatus;
+
+    private IEnumerable<Trip> Visible => trips.Where(trip => trip.Status == activeTab);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if ((await AuthState).User.UserId() is { } id)
+        {
+            userId = id;
+            trips = await Trips.GetTripsAsync(userId);
+        }
+
+        loading = false;
+    }
+
+    private void Edit(Trip trip)
+    {
+        error = null;
+        deletingId = null;
+        editingId = trip.Id;
+        (date, days, travelers, budget, editStatus) =
+            (trip.StartDate, trip.DurationDays, trip.TravelerCount, trip.Budget, trip.Status);
+    }
+
+    private async Task Save(Trip trip)
+    {
+        error = null;
+        try
+        {
+            await Trips.UpdateTripAsync(userId, trip.Id, date, days, travelers, budget, editStatus);
+            editingId = null;
+            trips = await Trips.GetTripsAsync(userId);
+        }
+        catch (InvalidOperationException exception)
+        {
+            error = exception.Message;
+        }
+    }
+
+    private async Task Delete(Trip trip)
+    {
+        await Trips.DeleteTripAsync(userId, trip.Id);
+        deletingId = null;
+        trips = await Trips.GetTripsAsync(userId);
+    }
+}

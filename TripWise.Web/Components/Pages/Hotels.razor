@@ -1,0 +1,17 @@
+@page "/hotels"
+@rendermode InteractiveServer
+@inject CatalogQueries Catalog
+
+<PageTitle>Hotels - TripWise</PageTitle>
+
+<div class="tw-public-page container pb-5">
+    <PageBanner Title="Find your perfect stay" Subtitle="Compare hotels and resorts across Pakistan." Image="hotel-pc-bhurban" />
+    <PlaceListing Items="Items" Noun="hotels" Icon="bi-building" PriceSteps="[35000, 45000, 60000]" InitialSearch="@Query" />
+</div>
+
+@code {
+    [PersistentState] public IReadOnlyList<PlaceItem>? Items { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] private string? Query { get; set; }
+
+    protected override async Task OnInitializedAsync() => Items ??= await Catalog.GetHotelsAsync();
+}

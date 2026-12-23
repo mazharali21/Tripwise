@@ -1,0 +1,117 @@
+@* Sign-in form for one site. Only accounts with the given role can sign in through it. *@
+@using TripWise.Domain
+@using TripWise.Web.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject NavigationManager Navigation
+
+<div class="tw-auth-card">
+    <div class="text-center mb-4">
+        <Brand Tagline="@Tagline" />
+        <h1 class="h3 fw-semibold mt-4 mb-2">@Title</h1>
+        <p class="tw-small mb-0">@Subtitle</p>
+    </div>
+
+    @if (errorMessage is not null)
+    {
+        <div class="alert alert-danger small" role="alert">@errorMessage</div>
+    }
+
+    <EditForm Model="Form" FormName="login" OnValidSubmit="SignIn" OnInvalidSubmit="ClearPassword" novalidate data-tw-validate>
+        <DataAnnotationsValidator />
+        <div class="mb-3" data-field>
+            <label class="form-label" for="email">Email address</label>
+            <InputText id="email" type="email" class="form-control" @bind-Value="Form.Email" placeholder="you@example.com"
+                       autocomplete="username" required maxlength="256" data-rule="email" data-required="Enter your email address." />
+            <ValidationMessage For="() => Form.Email" />
+        </div>
+        <div class="mb-3" data-field>
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group">
+                <InputText id="password" type="password" class="form-control" @bind-Value="Form.Password" placeholder="Enter your password"
+                           autocomplete="current-password" required data-required="Enter your password." />
+                <button type="button" class="btn tw-secondary-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button>
+            </div>
+            <ValidationMessage For="() => Form.Password" />
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4 small">
+            <div class="form-check mb-0">
+                <InputCheckbox id="remember" class="form-check-input" @bind-Value="Form.RememberMe" />
+                <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            @if (ShowForgotPassword)
+            {
+                <a href="/contact" class="text-decoration-none">Forgot password?</a>
+            }
+        </div>
+        <button type="submit" class="btn tw-primary-btn w-100 py-2">Sign in</button>
+    </EditForm>
+
+    <p class="text-center tw-small mt-4 mb-0">
+        @ChildContent
+    </p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Role { get; set; } = "";
+    [Parameter, EditorRequired] public string DefaultPath { get; set; } = "/";
+    [Parameter, EditorRequired] public string WrongRoleMessage { get; set; } = "";
+    [Parameter] public string Title { get; set; } = "Sign in";
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public string? Tagline { get; set; }
+    [Parameter] public bool ShowForgotPassword { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+    [SupplyParameterFromForm(FormName = "login")] private LoginForm Form { get; set; } = default!;
+    [SupplyParameterFromQuery(Name = "returnUrl")] private string? ReturnUrl { get; set; }
+
+    private string? errorMessage;
+
+    protected override void OnInitialized()
+    {
+        Form ??= new();
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && HttpContext.User.IsInRole(Role))
+            Navigation.NavigateTo(SiteUrls.LocalOr(ReturnUrl, DefaultPath));
+    }
+
+    private void ClearPassword() => Form.Password = "";
+
+    private async Task SignIn()
+    {
+        var password = Form.Password;
+        ClearPassword(); // never send a password back in the page
+
+        var user = await UserManager.FindByEmailAsync(Form.Email.Trim());
+        var result = user is null
+            ? Microsoft.AspNetCore.Identity.SignInResult.Failed
+            : await SignInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+
+        if (result.IsLockedOut)
+        {
+            errorMessage = "Too many failed attempts. Your account is locked for 15 minutes.";
+            return;
+        }
+
+        if (user is null || !result.Succeeded)
+        {
+            errorMessage = "The email or password is incorrect.";
+            return;
+        }
+
+        if (!user.IsActive)
+        {
+            errorMessage = "This account has been deactivated. Contact support for help.";
+            return;
+        }
+
+        if (!await UserManager.IsInRoleAsync(user, Role))
+        {
+            errorMessage = WrongRoleMessage;
+            return;
+        }
+
+        await SignInManager.SignInAsync(user, Form.RememberMe);
+        Navigation.NavigateTo(SiteUrls.LocalOr(ReturnUrl, DefaultPath));
+    }
+}

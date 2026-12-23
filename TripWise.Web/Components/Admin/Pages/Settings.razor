@@ -1,0 +1,28 @@
+@page "/settings"
+@rendermode InteractiveServer
+@using TripWise.Web.Components.Admin.Data
+@using TripWise.Web.Components.Admin.Layout
+@layout AdminLayout
+
+<PageTitle>System settings | TripWise Admin</PageTitle>
+
+<h1 class="mb-1">System settings</h1>
+<p class="tw-small mb-4">Basic platform preferences. These are kept until the application restarts.</p>
+<div class="tw-panel h-auto" style="max-width:760px">
+    <div class="mb-3">
+        <label class="form-label" for="supportEmail">Support email</label>
+        <input id="supportEmail" type="email" class="form-control" @bind="AdminSettings.SupportEmail" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="currency">Default currency</label>
+        <select id="currency" class="form-select" @bind="AdminSettings.DefaultCurrency"><option>PKR</option><option>USD</option></select>
+    </div>
+    <div class="form-check mb-3"><input id="emailNotifications" class="form-check-input" type="checkbox" @bind="AdminSettings.EmailNotifications" /><label for="emailNotifications" class="form-check-label">Email notifications</label></div>
+    <div class="form-check mb-4"><input id="maintenanceMode" class="form-check-input" type="checkbox" @bind="AdminSettings.MaintenanceMode" /><label for="maintenanceMode" class="form-check-label">Maintenance mode</label></div>
+    <button type="button" class="btn tw-primary-btn px-4 py-2" @onclick="() => saved = true">Save settings</button>
+    @if (saved) { <div class="alert alert-success small mt-3 mb-0" role="status">Settings saved for this session.</div> }
+</div>
+
+@code {
+    private bool saved;
+}

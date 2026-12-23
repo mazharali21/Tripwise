@@ -1,0 +1,153 @@
+@page "/register"
+@using TripWise.Domain
+@using TripWise.Web.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject NavigationManager Navigation
+@inject ILogger<Register> Logger
+
+<PageTitle>Register - TripWise</PageTitle>
+
+<div class="tw-auth-page tw-public-page">
+    <div class="tw-auth-card wide">
+        <div class="text-center mb-4">
+            <Brand />
+            <h1 class="h3 fw-semibold mt-4 mb-2">Create your account</h1>
+            <p class="tw-small mb-0">Start planning smarter trips across Pakistan.</p>
+        </div>
+
+        @if (errorMessage is not null)
+        {
+            <div class="alert alert-danger small" role="alert">@errorMessage</div>
+        }
+
+        <EditForm EditContext="editContext" FormName="register" OnValidSubmit="CreateAccount" OnInvalidSubmit="ClearPasswords" novalidate data-tw-validate>
+            <DataAnnotationsValidator />
+            <div class="row g-3">
+                <div class="col-12" data-field>
+                    <label class="form-label" for="fullName">Full name</label>
+                    <InputText id="fullName" class="form-control" @bind-Value="Form.FullName" placeholder="e.g. Ayesha Khan"
+                               autocomplete="name" required maxlength="80" data-rule="name" data-required="Enter your full name." />
+                    <ValidationMessage For="() => Form.FullName" />
+                </div>
+                <div class="col-md-6" data-field>
+                    <label class="form-label" for="email">Email address</label>
+                    <InputText id="email" type="email" class="form-control" @bind-Value="Form.Email" placeholder="you@example.com"
+                               autocomplete="email" required maxlength="256" data-rule="email" data-required="Enter your email address." />
+                    <ValidationMessage For="() => Form.Email" />
+                </div>
+                <div class="col-md-6" data-field>
+                    <label class="form-label" for="phone">Phone number</label>
+                    <InputText id="phone" type="tel" class="form-control" @bind-Value="Form.PhoneNumber" placeholder="0300 1234567"
+                               autocomplete="tel" required maxlength="24" data-rule="phone" data-required="Enter your phone number." />
+                    <ValidationMessage For="() => Form.PhoneNumber" />
+                </div>
+                <div class="col-md-6" data-field>
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-group">
+                        <InputText id="password" type="password" class="form-control" @bind-Value="Form.Password" autocomplete="new-password"
+                                   required maxlength="100" data-rule="password" data-required="Create a password." />
+                        <button type="button" class="btn tw-secondary-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <ValidationMessage For="() => Form.Password" />
+                </div>
+                <div class="col-md-6" data-field>
+                    <label class="form-label" for="confirmPassword">Confirm password</label>
+                    <InputText id="confirmPassword" type="password" class="form-control" @bind-Value="Form.ConfirmPassword"
+                               autocomplete="new-password" required maxlength="100" data-match="password" data-required="Re-enter your password." />
+                    <ValidationMessage For="() => Form.ConfirmPassword" />
+                </div>
+                <div class="col-12"><PasswordChecks /></div>
+                <div class="col-12" data-field>
+                    <div class="form-check">
+                        <InputCheckbox id="terms" class="form-check-input" @bind-Value="Form.AcceptTerms" required data-required="Accept the terms to create an account." />
+                        <label class="form-check-label small" for="terms">I agree to the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</label>
+                    </div>
+                    <ValidationMessage For="() => Form.AcceptTerms" />
+                </div>
+            </div>
+            <button type="submit" class="btn tw-primary-btn w-100 py-2 mt-4">Create account</button>
+        </EditForm>
+
+        <p class="text-center tw-small mt-4 mb-0">
+            Already have an account? <a href="@LoginUrl" class="fw-semibold text-decoration-none">Sign in</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+    [SupplyParameterFromForm(FormName = "register")] private RegisterForm Form { get; set; } = default!;
+    [SupplyParameterFromQuery(Name = "returnUrl")] private string? ReturnUrl { get; set; }
+
+    private EditContext editContext = default!;
+    private ValidationMessageStore serverErrors = default!;
+    private string? errorMessage;
+
+    private string LoginUrl => string.IsNullOrEmpty(ReturnUrl)
+        ? "/login"
+        : $"/login?returnUrl={Uri.EscapeDataString(ReturnUrl)}";
+
+    protected override void OnInitialized()
+    {
+        Form ??= new();
+        editContext = new EditContext(Form);
+        serverErrors = new ValidationMessageStore(editContext);
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && HttpContext.User.IsInRole("User"))
+            Navigation.NavigateTo(SiteUrls.LocalOr(ReturnUrl, "/user/dashboard"));
+    }
+
+    private void ClearPasswords() => Form.Password = Form.ConfirmPassword = "";
+
+    private async Task CreateAccount()
+    {
+        var password = Form.Password;
+        ClearPasswords(); // never send a password back in the page
+
+        var email = Form.Email.Trim();
+        var (firstName, lastName) = AccountRules.SplitName(Form.FullName);
+        var user = new ApplicationUser
+        {
+            UserName = email,
+            Email = email,
+            PhoneNumber = AccountRules.NormalizePhone(Form.PhoneNumber),
+            FirstName = firstName,
+            LastName = lastName,
+            CreatedAt = DateTimeOffset.UtcNow
+        };
+
+        var created = await UserManager.CreateAsync(user, password);
+        if (!created.Succeeded)
+        {
+            ShowErrors(created);
+            return;
+        }
+
+        var roleAssigned = await UserManager.AddToRoleAsync(user, "User");
+        if (!roleAssigned.Succeeded)
+        {
+            Logger.LogError("Could not assign the User role to a new account.");
+            await UserManager.DeleteAsync(user);
+            errorMessage = "Your account could not be created. Please try again.";
+            return;
+        }
+
+        await SignInManager.SignInAsync(user, isPersistent: false);
+        Navigation.NavigateTo(SiteUrls.LocalOr(ReturnUrl, "/user/dashboard"));
+    }
+
+    private void ShowErrors(IdentityResult result)
+    {
+        var codes = result.Errors.Select(error => error.Code).ToList();
+        if (codes.Any(code => code is "DuplicateEmail" or "DuplicateUserName"))
+            serverErrors.Add(() => Form.Email, "An account with this email already exists. Sign in instead.");
+        else if (codes.Any(code => code is "InvalidUserName" or "InvalidEmail"))
+            serverErrors.Add(() => Form.Email, "This email address contains characters that are not supported.");
+        else if (codes.Any(code => code.StartsWith("Password", StringComparison.Ordinal)))
+            serverErrors.Add(() => Form.Password, result.Errors.First().Description);
+        else
+            errorMessage = "Your account could not be created. Please try again.";
+
+        editContext.NotifyValidationStateChanged();
+    }
+}

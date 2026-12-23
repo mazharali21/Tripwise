@@ -2,29 +2,23 @@
     z-index: 1030;
 }
 
-    /* ::deep is needed because NavLink renders inside a child component */
-    .tw-header ::deep .nav-link {
-        color: #555;
-        font-weight: 500;
-        border-radius: 999px;
-        padding: .5rem 1rem;
-        transition: color .2s ease, background-color .2s ease;
-    }
+/* ::deep is needed because NavLink renders inside a child component */
+.tw-header ::deep .nav-link {
+    color: var(--tw-muted);
+    font-size: .92rem;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: .5rem 1rem;
+}
 
-        .tw-header ::deep .nav-link:hover {
-            color: #111;
-            background-color: #f3f4f6;
-        }
-
-        .tw-header ::deep .nav-link.active {
-            color: #111;
-            font-weight: 600;
-            background-color: #f3f4f6;
-        }
+.tw-header ::deep .nav-link:hover, .tw-header ::deep .nav-link.active {
+    color: var(--tw-blue-dark);
+    background-color: var(--tw-blue-soft);
+}
 
 @media (max-width: 991.98px) {
     .tw-header ::deep .nav-link {
-        border-radius: 8px;
+        border-radius: 12px;
         padding: .7rem .75rem;
     }
 }

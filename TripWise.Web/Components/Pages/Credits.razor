@@ -1,0 +1,41 @@
+@page "/credits"
+@using System.Text.Json
+@inject IWebHostEnvironment Environment
+
+<PageTitle>Photo credits - TripWise</PageTitle>
+
+<div class="tw-public-page container py-5">
+    <h1 class="h2 fw-semibold mb-2">Photo credits</h1>
+    <p class="text-secondary mb-4">Place photos come from Wikimedia Commons and are used under the licences below. They have been resized and are cropped for display.</p>
+    <p class="text-secondary mb-4">Maps and nearby services use data &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License. Mobile network figures come from <a href="https://www.pta.gov.pk/en/qos-survey" rel="noopener">PTA quality of service surveys</a>.</p>
+    <div class="table-responsive tw-content-card">
+        <table class="table tw-table mb-0">
+            <thead><tr><th class="ps-4">Photo</th><th>Author</th><th>Licence</th></tr></thead>
+            <tbody>
+                @foreach (var credit in credits)
+                {
+                    <tr>
+                        <td class="ps-4"><a href="@credit.Source" rel="noopener">@credit.Title</a></td>
+                        <td>@credit.Author</td>
+                        <td>@credit.License</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private List<Credit> credits = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var file = Environment.WebRootFileProvider.GetFileInfo("images/places/credits.json");
+        if (!file.Exists)
+            return;
+        await using var stream = file.CreateReadStream();
+        credits = await JsonSerializer.DeserializeAsync<List<Credit>>(stream, JsonSerializerOptions.Web) ?? [];
+    }
+
+    private sealed record Credit(string File, string Title, string Author, string License, string Source);
+}

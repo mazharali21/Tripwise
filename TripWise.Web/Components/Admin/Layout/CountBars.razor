@@ -1,0 +1,12 @@
+@* Horizontal bars comparing record counts. *@
+@foreach (var item in Items)
+{
+    <div class="mb-3">
+        <div class="d-flex justify-content-between small mb-1"><span>@item.Name</span><strong>@item.Count</strong></div>
+        <div class="progress" style="height:8px"><div class="progress-bar" style="width:@(item.Count * 100 / Math.Max(1, Items.Max(x => x.Count)))%"></div></div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<(string Name, int Count)> Items { get; set; } = [];
+}

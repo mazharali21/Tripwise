@@ -1,0 +1,169 @@
+@page "/user/profile"
+@rendermode InteractiveServer
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject UserManager<TripWise.Domain.ApplicationUser> UserManager
+
+<PageTitle>Profile - TripWise</PageTitle>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="tw-content-card p-4 text-center">
+            <div class="tw-avatar large">@Initials</div>
+            <h1 class="h5 fw-semibold mt-3 mb-1">@FullName</h1>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="tw-form-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h5 fw-semibold mb-0">Personal information</h2>
+                <button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="ToggleEditing">@(editing ? "Cancel" : "Edit profile")</button>
+            </div>
+
+            @if (loadFailed)
+            {
+                <div class="alert alert-danger small" role="alert">Your profile could not be loaded. Sign in again and retry.</div>
+            }
+            else
+            {
+                @if (ProfileSaved)
+                {
+                    <div class="alert alert-success small" role="status">Profile changes saved.</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(ProfileErrorMessage))
+                {
+                    <div class="alert alert-danger small" role="alert">@ProfileErrorMessage</div>
+                }
+
+                <form method="post" action="/account/profile" novalidate data-tw-validate>
+                    <AntiforgeryToken />
+                    <div class="row g-3">
+                        <div class="col-md-6" data-field>
+                            <label class="form-label" for="fullName">Full name</label>
+                            <input id="fullName" name="FullName" type="text" class="form-control" @bind="fullName"
+                                   disabled="@(!editing)" required maxlength="80" autocomplete="name" data-rule="name" />
+                        </div>
+                        <div class="col-md-6" data-field>
+                            <label class="form-label" for="phoneNumber">Phone number</label>
+                            <input id="phoneNumber" name="PhoneNumber" type="tel" class="form-control" @bind="phoneNumber"
+                                   disabled="@(!editing)" required maxlength="24" autocomplete="tel" data-rule="phone" />
+                        </div>
+                    </div>
+                    @if (editing)
+                    {
+                        <button type="submit" class="btn tw-primary-btn px-4 py-2 mt-4">Save changes</button>
+                    }
+                </form>
+            }
+        </div>
+
+        <div class="tw-form-card p-4 p-md-5 mt-4">
+            <h2 class="h5 fw-semibold mb-4">Change password</h2>
+            @if (PasswordChanged)
+            {
+                <div class="alert alert-success small" role="status">Your password has been changed.</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(PasswordErrorMessage))
+            {
+                <div class="alert alert-danger small" role="alert">@PasswordErrorMessage</div>
+            }
+            <form method="post" action="/account/change-password" novalidate data-tw-validate>
+                <AntiforgeryToken />
+                <div class="row g-3">
+                    <div class="col-12" data-field>
+                        <label class="form-label" for="currentPassword">Current password</label>
+                        <input id="currentPassword" name="CurrentPassword" type="password" class="form-control"
+                               autocomplete="current-password" required />
+                    </div>
+                    <div class="col-md-6" data-field>
+                        <label class="form-label" for="newPassword">New password</label>
+                        <input id="newPassword" name="NewPassword" type="password" class="form-control"
+                               autocomplete="new-password" required maxlength="100" data-rule="password" />
+                    </div>
+                    <div class="col-md-6" data-field>
+                        <label class="form-label" for="confirmNewPassword">Confirm new password</label>
+                        <input id="confirmNewPassword" data-match="newPassword" name="ConfirmNewPassword" type="password" class="form-control"
+                               autocomplete="new-password" required />
+                    </div>
+                </div>
+                <div class="mt-3"><PasswordChecks /></div>
+                <button type="submit" class="btn tw-primary-btn px-4 py-2 mt-4">Change password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "profileSaved")]
+    public bool ProfileSaved { get; set; }
+
+    [SupplyParameterFromQuery(Name = "profileError")]
+    public string? ProfileError { get; set; }
+
+    [SupplyParameterFromQuery(Name = "passwordChanged")]
+    public bool PasswordChanged { get; set; }
+
+    [SupplyParameterFromQuery(Name = "passwordError")]
+    public string? PasswordError { get; set; }
+
+    private string fullName = string.Empty;
+    private string phoneNumber = string.Empty;
+    private bool editing;
+    private bool loadFailed;
+
+    private string FullName => string.IsNullOrWhiteSpace(fullName) ? "Profile" : fullName;
+    private string Initials => string.Concat(fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(part => char.ToUpperInvariant(part[0])));
+
+    private string? ProfileErrorMessage => ProfileError switch
+    {
+        "invalid" => "Enter a valid full name and phone number.",
+        "save" => "Your profile could not be saved. Please try again.",
+        _ => null
+    };
+
+    private string? PasswordErrorMessage => PasswordError switch
+    {
+        "current" => "The current password is incorrect.",
+        "policy" => "The new password does not meet the password requirements.",
+        "invalid" => "The new password and confirmation must match.",
+        _ => null
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = await UserManager.GetUserAsync(authenticationState.User);
+        if (user is null)
+        {
+            loadFailed = true;
+            return;
+        }
+
+        fullName = $"{user.FirstName} {user.LastName}".Trim();
+        phoneNumber = user.PhoneNumber ?? string.Empty;
+    }
+
+    private async Task ToggleEditing()
+    {
+        if (editing)
+            await ReloadProfile();
+        editing = !editing;
+    }
+
+    private async Task ReloadProfile()
+    {
+        var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = await UserManager.GetUserAsync(authenticationState.User);
+        if (user is null)
+        {
+            loadFailed = true;
+            return;
+        }
+
+        fullName = $"{user.FirstName} {user.LastName}".Trim();
+        phoneNumber = user.PhoneNumber ?? string.Empty;
+    }
+}

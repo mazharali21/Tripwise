@@ -1,0 +1,12 @@
+<section class="tw-page-banner mt-3" style="--tw-banner-image:url('/images/places/@(Image).jpg')">
+    <h1 class="mb-2">@Title</h1>
+    <p>@Subtitle</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Subtitle { get; set; } = "";
+
+    /// <summary>File name in wwwroot/images/places, without the extension.</summary>
+    [Parameter, EditorRequired] public string Image { get; set; } = "";
+}

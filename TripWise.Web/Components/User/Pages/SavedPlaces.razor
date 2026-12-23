@@ -1,0 +1,79 @@
+@page "/user/saved-places"
+@rendermode InteractiveServer
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject TripService Trips
+
+<PageTitle>Saved Places - TripWise</PageTitle>
+
+<h1 class="mb-1">Saved places</h1>
+<p class="tw-small mb-4">Destinations, hotels, restaurants and attractions you want to remember.</p>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    @foreach (var kind in Kinds)
+    {
+        <button type="button" class="tw-pill @(activeKind == kind ? "active" : "bg-white")" @onclick="() => activeKind = kind">@kind</button>
+    }
+</div>
+
+@if (loading)
+{
+    <p class="tw-small text-center py-5" role="status">Loading saved places...</p>
+}
+else if (!Visible.Any())
+{
+    <EmptyState Icon="bi-heart" Title="Nothing saved here yet" Text="Use the Save button on any destination, hotel, restaurant or attraction.">
+        <a href="/destinations" class="btn tw-primary-btn px-4">Explore destinations</a>
+    </EmptyState>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var item in Visible)
+        {
+            <div class="col-12 col-md-6 col-xl-4" @key="item.Id">
+                <article class="tw-content-card h-100">
+                    <PlaceImage Url="@item.ImageUrl" Alt="@item.Name"><span class="tw-tag">@item.Kind</span></PlaceImage>
+                    <div class="tw-place-body">
+                        <h2 class="tw-place-title">@item.Name</h2>
+                        <p class="tw-small mb-3"><i class="bi bi-geo-alt me-1"></i>@item.Location</p>
+                        <div class="tw-place-footer">
+                            <a href="@item.Link" class="btn tw-secondary-btn btn-sm px-3">View</a>
+                            <button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="() => Remove(item)"><i class="bi bi-heart-fill text-danger me-1"></i>Remove</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private static readonly string[] Kinds = ["All", "Destinations", "Hotels", "Restaurants", "Attractions"];
+
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private Guid userId;
+    private List<SavedPlaceItem> items = [];
+    private string activeKind = "All";
+    private bool loading = true;
+
+    private IEnumerable<SavedPlaceItem> Visible => items.Where(item => activeKind == "All" || item.Kind == activeKind);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if ((await AuthState).User.UserId() is { } id)
+        {
+            userId = id;
+            items = await Trips.GetSavedAsync(userId);
+        }
+
+        loading = false;
+    }
+
+    private async Task Remove(SavedPlaceItem item)
+    {
+        await Trips.RemoveSavedAsync(userId, item.Id);
+        items.Remove(item);
+    }
+}

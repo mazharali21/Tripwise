@@ -1,0 +1,31 @@
+@page "/my-trips"
+@page "/saved-places"
+@page "/budget-planner"
+@page "/itinerary"
+@page "/travel-guide"
+@inject NavigationManager Navigation
+
+<p>Redirecting to the updated TripWise page. <a href="@targetPath">Continue</a></p>
+
+@code {
+    private string targetPath = "/user/dashboard";
+
+    protected override void OnInitialized()
+    {
+        var legacyPath = Navigation.ToBaseRelativePath(Navigation.Uri)
+            .Split('?', 2)[0]
+            .TrimEnd('/');
+
+        targetPath = legacyPath switch
+        {
+            "my-trips" => "/user/my-trips",
+            "saved-places" => "/user/saved-places",
+            "budget-planner" => "/user/budget-planner",
+            "itinerary" => "/user/itinerary",
+            "travel-guide" => "/user/travel-guide",
+            _ => "/user/dashboard"
+        };
+
+        Navigation.NavigateTo(targetPath, replace: true);
+    }
+}

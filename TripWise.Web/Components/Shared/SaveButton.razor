@@ -1,0 +1,44 @@
+@inject TripService Trips
+@inject NavigationManager Navigation
+
+<button type="button" class="btn tw-secondary-btn px-3" @onclick="Toggle" aria-pressed="@(isSaved ? "true" : "false")">
+    <i class="bi @(isSaved ? "bi-heart-fill text-danger" : "bi-heart") me-1"></i>@(isSaved ? "Saved" : "Save")
+</button>
+
+@code {
+    [Parameter] public int? DestinationId { get; set; }
+    [Parameter] public int? CatalogItemId { get; set; }
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private Guid? userId;
+    private bool isSaved;
+    private bool busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = (await AuthState).User.UserId();
+        if (userId is { } id)
+            isSaved = await Trips.IsSavedAsync(id, DestinationId, CatalogItemId);
+    }
+
+    private async Task Toggle()
+    {
+        if (userId is not { } id)
+        {
+            Navigation.NavigateTo($"/login?returnUrl={Uri.EscapeDataString(new Uri(Navigation.Uri).PathAndQuery)}", forceLoad: true);
+            return;
+        }
+
+        if (busy)
+            return;
+        busy = true;
+        try
+        {
+            isSaved = await Trips.ToggleSavedAsync(id, DestinationId, CatalogItemId);
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+}

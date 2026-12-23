@@ -1,0 +1,17 @@
+@page "/restaurants"
+@rendermode InteractiveServer
+@inject CatalogQueries Catalog
+
+<PageTitle>Restaurants - TripWise</PageTitle>
+
+<div class="tw-public-page container pb-5">
+    <PageBanner Title="Taste the journey" Subtitle="Discover local cuisine and memorable places to eat." Image="food-street" />
+    <PlaceListing Items="Items" Noun="restaurants" Icon="bi-cup-hot" LabelTitle="Cuisine" PriceSteps="[1000, 2500, 5000]" InitialSearch="@Query" />
+</div>
+
+@code {
+    [PersistentState] public IReadOnlyList<PlaceItem>? Items { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] private string? Query { get; set; }
+
+    protected override async Task OnInitializedAsync() => Items ??= await Catalog.GetRestaurantsAsync();
+}

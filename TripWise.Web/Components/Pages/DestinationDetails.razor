@@ -1,215 +1,228 @@
-﻿@page "/destinations/{Id:int}"
+@page "/destinations/{Id:int}"
 @rendermode InteractiveServer
+@inject CatalogQueries Catalog
+@inject TripService Trips
 
-<PageTitle>@(Current?.Name ?? "Destination") - TripWise</PageTitle>
+<PageTitle>@(Detail?.Info.Name ?? "Destination") - TripWise</PageTitle>
 
-<div class="tw-details container pb-5">
+<div class="tw-public-page container pb-5">
+    <a href="/destinations" class="d-inline-block text-decoration-none small fw-semibold my-3"><i class="bi bi-arrow-left me-2"></i>All destinations</a>
 
-    <a href="/destinations" class="tw-back d-inline-flex align-items-center gap-2 text-decoration-none my-3">
-        <i class="bi bi-arrow-left"></i> All destinations
-    </a>
-
-    @if (Current is null)
+    @if (loading)
     {
-        <div class="tw-empty text-center">
-            <i class="bi bi-compass"></i>
-            <h1 class="tw-h2 mt-3 mb-1">Destination not found</h1>
-            <p class="tw-tiny mb-3">This destination doesn't exist or was removed.</p>
-            <a href="/destinations" class="btn tw-btn-blue rounded-pill px-4">Browse destinations</a>
-        </div>
+        <p class="tw-small text-center py-5" role="status">Loading destination...</p>
+    }
+    else if (Detail is null)
+    {
+        <EmptyState Title="Destination not found" Text="This destination doesn't exist or is no longer available.">
+            <a href="/destinations" class="btn tw-primary-btn px-4">Browse destinations</a>
+        </EmptyState>
     }
     else
     {
-        <!-- ================= HERO ================= -->
-        <section class="tw-hero" style="--hero-img: url('@Current.ImageUrl')">
-            <div class="tw-hero-text">
-                <span class="tw-tag">@Current.Category</span>
-                <h1 class="tw-hero-title mt-3 mb-2">@Current.Name</h1>
+        var info = Detail.Info;
+        <section class="tw-detail-hero">
+            <PlaceImage Url="@info.ImageUrl" Alt="@info.Name" Icon="bi-geo-alt" Class="tw-detail-image" />
+            <div class="tw-detail-text">
+                @if (info.Category.Length > 0)
+                {
+                    <span class="tw-tag">@info.Category</span>
+                }
+                <h1 class="mt-3 mb-2">@info.Name</h1>
                 <div class="d-flex flex-wrap align-items-center gap-3">
-                    <span class="tw-hero-meta"><i class="bi bi-geo-alt-fill me-1"></i>@Current.Region</span>
-                    <span class="tw-rating"><i class="bi bi-star-fill me-1"></i>@Current.Rating.ToString("0.0") &middot; 120+ reviews</span>
+                    <span><i class="bi bi-geo-alt-fill me-1"></i>@info.Region</span>
+                    @if (info.Rating is { } rating)
+                    {
+                        <span class="tw-rating-badge"><i class="bi bi-star-fill me-1"></i>@rating.ToString("0.0")</span>
+                    }
+                    <SaveButton DestinationId="info.Id" />
                 </div>
             </div>
         </section>
 
-        <div class="row g-4 mt-1">
-
-            <!-- ================= MAIN COLUMN ================= -->
+        <div class="row g-4 g-lg-5 mt-1">
             <div class="col-12 col-lg-8">
-
-                <!-- Overview -->
                 <section class="mb-5">
-                    <h2 class="tw-h2 mb-3">Overview</h2>
-                    <p class="tw-text">@Current.Overview</p>
-
+                    <h2 class="h4 fw-semibold mb-3">Overview</h2>
+                    <p class="lh-lg">@info.Description</p>
                     <div class="row g-3 mt-1">
-                        <div class="col-12 col-sm-4">
-                            <div class="tw-fact">
-                                <i class="bi bi-calendar3"></i>
-                                <span class="tw-tiny">Best season</span>
-                                <strong>@Current.BestSeason</strong>
+                        @foreach (var fact in Facts(info))
+                        {
+                            <div class="col-12 col-sm-4">
+                                <div class="tw-fact">
+                                    <i class="bi @fact.Icon"></i>
+                                    <span class="tw-small">@fact.Label</span>
+                                    <strong>@fact.Value</strong>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-12 col-sm-4">
-                            <div class="tw-fact">
-                                <i class="bi bi-clock"></i>
-                                <span class="tw-tiny">Ideal duration</span>
-                                <strong>@Current.Duration</strong>
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-4">
-                            <div class="tw-fact">
-                                <i class="bi bi-image-alt"></i>
-                                <span class="tw-tiny">Altitude</span>
-                                <strong>@Current.Altitude</strong>
-                            </div>
-                        </div>
+                        }
                     </div>
                 </section>
 
-                <!-- Attractions -->
-                <section class="mb-5">
-                    <h2 class="tw-h2 mb-3">Top attractions</h2>
-                    <ul class="tw-attractions list-unstyled m-0 row g-3">
-                        @foreach (var spot in Current.Attractions)
-                        {
-                            <li class="col-12 col-md-6">
-                                <div class="tw-spot">
-                                    <span class="tw-check"><i class="bi bi-check-lg"></i></span>
-                                    <span>@spot</span>
+                @foreach (var section in Sections(Detail))
+                {
+                    <section class="mb-5">
+                        <h2 class="h4 fw-semibold mb-3">@section.Title</h2>
+                        <div class="row g-3">
+                            @foreach (var item in section.Items)
+                            {
+                                <div class="col-12 col-md-6" @key="item.Id">
+                                    <PlaceCard Item="item" Icon="@section.Icon" OnSelect="() => Select(item, section.Icon)" />
                                 </div>
-                            </li>
-                        }
-                    </ul>
-                </section>
+                            }
+                        </div>
+                    </section>
+                }
 
-                <!-- Itinerary -->
-                <section>
-                    <h2 class="tw-h2 mb-3">Sample 3-day itinerary</h2>
-                    <ol class="tw-timeline list-unstyled m-0">
-                        @for (var i = 0; i < Itinerary.Count; i++)
-                        {
-                            <li>
-                                <span class="tw-day">@(i + 1)</span>
-                                <div>
-                                    <strong class="d-block mb-1">Day @(i + 1)</strong>
-                                    <span class="tw-text">@Itinerary[i]</span>
+                @if (Detail.Transportation.Count > 0)
+                {
+                    <section class="mb-4">
+                        <h2 class="h4 fw-semibold mb-3">Getting there and around</h2>
+                        <div class="tw-content-card">
+                            @foreach (var item in Detail.Transportation)
+                            {
+                                <div class="tw-transport">
+                                    <div>
+                                        <strong class="d-block">@item.Name</strong>
+                                        <span class="tw-small">@item.Description</span>
+                                    </div>
+                                    <span class="text-nowrap"><PlacePrice Item="item" /></span>
                                 </div>
-                            </li>
-                        }
-                    </ol>
-                </section>
-
+                            }
+                        </div>
+                    </section>
+                }
             </div>
 
-            <!-- ================= BOOKING CARD ================= -->
             <aside class="col-12 col-lg-4">
-                <div class="tw-booking">
+                <div class="tw-plan">
+                    <span class="tw-small">Estimated cost per person</span>
+                    <div class="h3 fw-semibold mb-4">PKR @info.EstimatedCost.ToString("N0")</div>
 
-                    <span class="tw-tiny">Estimated package</span>
-                    <div class="tw-price mb-4">PKR @Current.Price <small>/ person</small></div>
-
-                    <label class="tw-label" for="travelDate">Travel date</label>
-                    <input id="travelDate" type="date" class="tw-input" @bind="travelDate" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
-
-                    <label class="tw-label" for="travelers">Travelers</label>
-                    <input id="travelers" type="number" class="tw-input" min="1" max="15" @bind="Travelers" />
-
-                    <div class="tw-total d-flex justify-content-between align-items-center">
-                        <span class="tw-tiny">Estimated total</span>
+                    <div class="mb-3">
+                        <label class="form-label" for="travelDate">Travel date</label>
+                        <input id="travelDate" type="date" class="form-control" @bind="travelDate" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label" for="days">Days</label>
+                            <input id="days" type="number" class="form-control" min="1" max="60" @bind="Days" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="travelers">Travelers</label>
+                            <input id="travelers" type="number" class="form-control" min="1" max="15" @bind="Travelers" />
+                        </div>
+                    </div>
+                    <div class="tw-place-footer mb-3">
+                        <span class="tw-small">Estimated total</span>
                         <strong>PKR @Total.ToString("N0")</strong>
                     </div>
 
-                    <button type="button" class="btn tw-btn-blue rounded-pill w-100 mt-3" @onclick="ConfirmPlan">
-                        Add to my trip plan
-                    </button>
+                    <AuthorizeView>
+                        <Authorized Context="auth">
+                            <button type="button" class="btn tw-primary-btn w-100 py-2" disabled="@saving" @onclick="() => AddTrip(auth.User)">Add to my trips</button>
+                        </Authorized>
+                        <NotAuthorized>
+                            <a href="/login?returnUrl=/destinations/@Id" class="btn tw-primary-btn w-100 py-2">Sign in to plan this trip</a>
+                        </NotAuthorized>
+                    </AuthorizeView>
 
+                    <a href="/plan?destination=@Id&days=@Math.Min(Days, 14)&travelers=@Travelers" class="btn tw-secondary-btn w-100 py-2 mt-2">Plan it for my budget</a>
+
+                    @if (planError is not null)
+                    {
+                        <div class="alert alert-danger small mt-3 mb-0" role="alert">@planError</div>
+                    }
                     @if (planSaved)
                     {
-                        <div class="tw-success" role="status">
-                            <i class="bi bi-check-circle-fill me-2"></i>
-                            <span><strong>@Current.Name</strong> for @Travelers traveler(s) was added to your planner.</span>
-                        </div>
+                        <div class="alert alert-success small mt-3 mb-0" role="status">@info.Name was added. <a href="/user/my-trips">View my trips</a></div>
                     }
-
-                    <div class="tw-links">
-                        <a href="/hotels"><i class="bi bi-building me-2"></i>Nearby hotels<i class="bi bi-arrow-up-right ms-auto"></i></a>
-                        <a href="/restaurants"><i class="bi bi-cup-hot me-2"></i>Local restaurants<i class="bi bi-arrow-up-right ms-auto"></i></a>
-                    </div>
-
                 </div>
             </aside>
-
         </div>
     }
-
 </div>
 
+@if (selected is not null)
+{
+    <PlaceDialog @key="selected.Id" Item="selected" Icon="@selectedIcon" OnClose="() => selected = null" />
+}
 
 @code {
     [Parameter] public int Id { get; set; }
+    [PersistentState] public DestinationDetail? Detail { get; set; }
 
-    private DateTime travelDate = DateTime.Today.AddDays(7);
-    private int travelers = 2;
+    private bool loading = true;
+    private DateTime travelDate = DateTime.Today.AddDays(14);
+    private int days = 3;
+    private int travelers = 1;
+    private bool saving;
     private bool planSaved;
+    private string? planError;
+    private PlaceItem? selected;
+    private string selectedIcon = "";
 
-    private int Travelers
+    private int Days { get => days; set => days = Math.Clamp(value, 1, 60); }
+    private int Travelers { get => travelers; set => travelers = Math.Clamp(value, 1, 15); }
+    private decimal Total => (Detail?.Info.EstimatedCost ?? 0) * Travelers;
+
+    protected override async Task OnParametersSetAsync()
     {
-        get => travelers;
-        set => travelers = Math.Clamp(value, 1, 15);
+        if (Detail?.Info.Id != Id)
+        {
+            loading = true;
+            selected = null;
+            planSaved = false;
+            planError = null;
+            Detail = await Catalog.GetDestinationAsync(Id);
+        }
+
+        loading = false;
     }
 
-    private void ConfirmPlan() => planSaved = true;
+    private static IEnumerable<(string Icon, string Label, string Value)> Facts(DestinationCard info) =>
+        new[]
+        {
+            ("bi-calendar3", "Best season", info.BestSeason),
+            ("bi-clock", "Ideal duration", info.IdealDuration),
+            ("bi-graph-up", "Altitude", info.Altitude)
+        }.Where(fact => !string.IsNullOrWhiteSpace(fact.Item3)).Select(fact => (fact.Item1, fact.Item2, fact.Item3!));
 
-    protected override void OnParametersSet() => planSaved = false;
+    private static IEnumerable<(string Title, string Icon, IReadOnlyList<PlaceItem> Items)> Sections(DestinationDetail detail) =>
+        new[]
+        {
+            ("Top attractions", "bi-camera", detail.Attractions),
+            ("Things to do", "bi-compass", detail.Activities),
+            ("Where to stay", "bi-building", detail.Hotels),
+            ("Where to eat", "bi-cup-hot", detail.Restaurants)
+        }.Where(section => section.Item3.Count > 0);
 
-    private readonly List<string> Itinerary = new()
+    private void Select(PlaceItem item, string icon)
     {
-        "Arrival, hotel check-in, a sunset viewpoint walk and a traditional dinner.",
-        "Full-day guided sightseeing covering the major lakes, forts and valleys.",
-        "Local bazaar shopping, a cultural breakfast and departure."
-    };
+        selected = item;
+        selectedIcon = icon;
+    }
 
-    private record DestDetail(int Id, string Name, string Region, string Category, double Rating,
-        string BestSeason, string Duration, string Altitude, string Price, string Overview,
-        string ImageUrl, List<string> Attractions);
-
-    // NOTE: placeholder images - replace with your own photos in wwwroot
-    private readonly List<DestDetail> DetailsList = new()
+    private async Task AddTrip(System.Security.Claims.ClaimsPrincipal user)
     {
-        new(1, "Hunza Valley", "Gilgit-Baltistan", "Mountains", 4.9, "April - October", "5 Days / 4 Nights", "2,438 m", "28,000",
-            "Hunza Valley is a mountainous paradise famous for dramatic peaks like Rakaposhi and Ultar Sar, centuries-old forts, turquoise glacial lakes, and warm hospitality.",
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85",
-            new() { "Attabad Lake boating & jet ski", "Baltit & Altit heritage forts", "Passu Cones & Hussaini Suspension Bridge", "Eagle's Nest sunset viewpoint" }),
+        if (user.UserId() is not { } userId)
+            return;
 
-        new(2, "Skardu Valley", "Gilgit-Baltistan", "Mountains", 4.9, "May - September", "6 Days / 5 Nights", "2,228 m", "32,000",
-            "Skardu serves as the gateway to the world's highest peaks, offering serene alpine lakes, high-altitude plains at Deosai, and dramatic cold desert landscapes.",
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85",
-            new() { "Lower & Upper Kachura Lakes", "Deosai National Park", "Sarfaranga Cold Desert jeep safari", "Shigar Fort & Manthoka Waterfall" }),
-
-        new(3, "Swat & Kalam", "Khyber Pakhtunkhwa", "Nature", 4.8, "March - October", "4 Days / 3 Nights", "2,000 m", "18,500",
-            "Known for emerald rivers, dense pine forests, and snow-fed lakes, Swat & Kalam offer an accessible and refreshing mountain retreat.",
-            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85",
-            new() { "Mahodand Lake & Ushu Forest", "Malam Jabba ski resort & chairlift", "Bahrain riverside bazaar", "White Palace Marghazar" }),
-
-        new(4, "Fairy Meadows", "Diamer, GB", "Mountains", 4.9, "May - September", "4 Days / 3 Nights", "3,300 m", "25,000",
-            "A breathtaking base camp trek facing the majestic Nanga Parbat, known as the Killer Mountain, with alpine meadows and pine forests.",
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85",
-            new() { "Raikot Bridge jeep ride", "Nanga Parbat viewpoint", "Beyal Camp trek", "Starry night camping" }),
-
-        new(5, "Lahore Walled City", "Punjab", "Heritage", 4.7, "October - March", "3 Days / 2 Nights", "217 m", "14,000",
-            "Badshahi Mosque, Lahore Fort, Shahi Hammam and the lively lanes of the old city make Lahore a feast of Mughal heritage and food.",
-            "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1800&q=85",
-            new() { "Badshahi Mosque", "Lahore Fort & Sheesh Mahal", "Shahi Hammam", "Food Street culinary tour" }),
-
-        new(6, "Kund Malir & Hingol", "Balochistan", "Coastal", 4.8, "October - April", "3 Days / 2 Nights", "Sea level", "16,500",
-            "Golden desert cliffs meet the Arabian Sea along the scenic Makran Coastal Highway, with unique rock formations and quiet beaches.",
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85",
-            new() { "Kund Malir Beach", "Hingol National Park", "Princess of Hope rock formation", "Makran Coastal Highway drive" })
-    };
-
-    private DestDetail? Current => DetailsList.FirstOrDefault(x => x.Id == Id);
-
-    private int Total =>
-        Current is null ? 0 : int.Parse(Current.Price.Replace(",", "")) * Travelers;
+        planSaved = false;
+        planError = null;
+        saving = true;
+        try
+        {
+            await Trips.AddTripAsync(userId, Id, DateOnly.FromDateTime(travelDate), Days, Travelers, Math.Max(Total, 1));
+            planSaved = true;
+        }
+        catch (InvalidOperationException exception)
+        {
+            planError = exception.Message;
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
 }

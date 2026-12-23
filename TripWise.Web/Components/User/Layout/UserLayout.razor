@@ -1,0 +1,12 @@
+@namespace TripWise.Web.Components.User.Layout
+@inherits LayoutComponentBase
+
+<div class="tw-shell">
+    <UserSidebar />
+    <div class="tw-shell-main">
+        <UserTopbar />
+        <main class="tw-shell-content">
+            @Body
+        </main>
+    </div>
+</div>

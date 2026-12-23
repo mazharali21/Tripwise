@@ -1,0 +1,8 @@
+@inject NavigationManager Navigation
+
+<p class="container py-5 text-secondary" role="status">Redirecting to sign in...</p>
+
+@code {
+    protected override void OnInitialized() => Navigation.NavigateTo(
+        $"/login?returnUrl={Uri.EscapeDataString(new Uri(Navigation.Uri).PathAndQuery)}", forceLoad: true);
+}

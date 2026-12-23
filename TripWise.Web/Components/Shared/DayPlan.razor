@@ -1,0 +1,24 @@
+@foreach (var day in Stops.GroupBy(s => s.Day).OrderBy(g => g.Key))
+{
+    <section class="mb-4">
+        <h3 class="h6 fw-semibold mb-2">Day @day.Key, @StartDate.AddDays(day.Key - 1).ToString("ddd d MMM")</h3>
+        <ol class="tw-day">
+            @foreach (var stop in day)
+            {
+                <li>
+                    <time>@stop.Start.ToString("HH:mm")</time>
+                    <span>
+                        <strong>@stop.Title</strong>
+                        @if (stop.Note is not null) { <span class="tw-small d-block">@stop.Note</span> }
+                    </span>
+                    <span class="text-nowrap">@(stop.Cost > 0 ? $"PKR {stop.Cost:N0}" : "")</span>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<PlanStop> Stops { get; set; } = [];
+    [Parameter, EditorRequired] public DateOnly StartDate { get; set; }
+}

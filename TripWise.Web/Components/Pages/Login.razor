@@ -1,0 +1,19 @@
+@page "/login"
+
+<PageTitle>Login - TripWise</PageTitle>
+
+<div class="tw-auth-page tw-public-page">
+    <LoginPanel Role="User" DefaultPath="/user/dashboard" Title="Welcome back" ShowForgotPassword
+                Subtitle="Sign in to continue planning your journey."
+                WrongRoleMessage="This is an admin account. Sign in through the Admin Panel instead.">
+        New to TripWise? <a href="@RegisterUrl" class="fw-semibold text-decoration-none">Create an account</a>
+    </LoginPanel>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "returnUrl")] private string? ReturnUrl { get; set; }
+
+    private string RegisterUrl => string.IsNullOrEmpty(ReturnUrl)
+        ? "/register"
+        : $"/register?returnUrl={Uri.EscapeDataString(ReturnUrl)}";
+}

@@ -1,0 +1,92 @@
+@using TripWise.Domain
+@inject AreaMaps Maps
+
+<div class="row g-4">
+    <div class="col-12 col-lg-6">
+        <section class="tw-content-card p-4 h-100" id="networks">
+            <h2 class="h5 fw-semibold mb-3">Mobile networks that work best</h2>
+            @if (networks.Count == 0)
+            {
+                <p class="mb-0">We found no published survey for this area. Carry SIMs from two networks and tell someone your route.</p>
+            }
+            else
+            {
+                <ol class="tw-networks">
+                    @foreach (var network in networks)
+                    {
+                        <li>
+                            <strong>@network.Name</strong>
+                            @if (network.SignalPercent is { } signal)
+                            {
+                                <span class="tw-meter" aria-hidden="true"><span style="width:@signal.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)%"></span></span>
+                                <span class="tw-small">@signal.ToString("0.#")% 4G signal</span>
+                            }
+                        </li>
+                    }
+                </ol>
+                <p class="tw-small mb-0">@networks[0].Description @networks[0].Source. Signal drops in valleys and on trails.</p>
+            }
+        </section>
+    </div>
+    @foreach (var group in groups)
+    {
+        <div class="col-12 col-lg-6">
+            <section class="tw-content-card p-4 h-100">
+                <h2 class="h5 fw-semibold mb-1">@group.Title</h2>
+                @if (group.Note is not null) { <p class="tw-small mb-2">@group.Note</p> }
+                <ul class="tw-services">
+                    @foreach (var service in group.Items.Take(expanded.Contains(group.Title) ? 100 : 5))
+                    {
+                        <li @key="service.Id">
+                            @if (codes.TryGetValue(service, out var mapCode)) { <span class="tw-code">@mapCode</span> }
+                            <span>
+                                <strong>@service.Name</strong>
+                                <span class="tw-small d-block">@string.Join(". ", new[] { service.Description?.TrimEnd('.'), service.Address }.Where(v => !string.IsNullOrWhiteSpace(v)))</span>
+                                @if (service.Latitude is not null && !codes.ContainsKey(service)) { <a href="@AreaMaps.DirectionsUrl(service)" target="_blank" rel="noopener" class="small">Directions</a> }
+                            </span>
+                            @if (service.Phone is not null) { <a href="tel:@DialNumber(service.Phone)" class="text-nowrap">@service.Phone</a> }
+                        </li>
+                    }
+                </ul>
+                @if (group.Items.Count > 5 && !expanded.Contains(group.Title))
+                {
+                    <button type="button" class="btn btn-link px-0 pb-0" @onclick="() => expanded.Add(group.Title)">Show all @group.Items.Count</button>
+                }
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public AreaInfo Area { get; set; } = default!;
+
+    private AreaInfo? shown;
+    private List<LocalService> networks = [];
+    private List<(string Title, string? Note, List<LocalService> Items)> groups = [];
+    private Dictionary<object, string> codes = [];
+    private readonly HashSet<string> expanded = [];
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(shown, Area))
+            return;
+        shown = Area;
+        expanded.Clear();
+        codes = Maps.Pins(Area).ToDictionary(p => p.Source, p => p.Pin.Code, ReferenceEqualityComparer.Instance);
+        networks = Area.Of(LocalServiceType.MobileNetwork).ToList();
+        groups = new (string, string?, LocalServiceType[])[]
+        {
+            ("Mechanics and breakdown help", null, [LocalServiceType.Mechanic]),
+            ("Guest houses and hotels nearby", Area.RoomEstimate is { } room ? $"Prices are not listed. A simple double room is usually about PKR {room:N0} a night, so ask first." : null, [LocalServiceType.GuestHouse]),
+            ("Food to try", null, [LocalServiceType.LocalFood]),
+            ("Places to eat nearby", null, [LocalServiceType.Eatery]),
+            ("Hospitals and pharmacies", null, [LocalServiceType.Medical, LocalServiceType.Pharmacy]),
+            ("Fuel", null, [LocalServiceType.FuelStation]),
+            ("Banks and police", null, [LocalServiceType.Bank, LocalServiceType.Police])
+        }
+        .Select(g => (g.Item1, g.Item2, Area.Services.Where(s => g.Item3.Contains(s.Type)).ToList()))
+        .Where(g => g.Item3.Count > 0).ToList();
+    }
+
+    private static string DialNumber(string phone) => string.Concat(phone.Where(c => char.IsAsciiDigit(c) || c == '+'));
+}

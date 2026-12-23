@@ -1,0 +1,127 @@
+@* Search, filters, cards and details dialog shared by the hotels, restaurants and attractions pages. *@
+<div class="tw-content-card p-3 p-md-4 my-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg">
+            <label class="form-label" for="placeSearch">Search</label>
+            <div class="tw-search-control">
+                <i class="bi bi-search"></i>
+                <input id="placeSearch" type="search" class="form-control" @bind="search" @bind:event="oninput" placeholder="Name or destination" />
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <label class="form-label" for="placeDestination">Destination</label>
+            <select id="placeDestination" class="form-select" @bind="destination">
+                <option value="">All</option>
+                @foreach (var option in Options(item => item.Location)) { <option value="@option">@option</option> }
+            </select>
+        </div>
+        @if (LabelTitle is not null)
+        {
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="placeLabel">@LabelTitle</label>
+                <select id="placeLabel" class="form-select" @bind="label">
+                    <option value="">All</option>
+                    @foreach (var option in Options(item => item.Label)) { <option value="@option">@option</option> }
+                </select>
+            </div>
+        }
+        @if (PriceSteps.Length > 0)
+        {
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="placePrice">Max price</label>
+                <select id="placePrice" class="form-select" @bind="maxPrice">
+                    <option value="0">Any</option>
+                    @foreach (var step in PriceSteps) { <option value="@step">PKR @step.ToString("N0")</option> }
+                </select>
+            </div>
+        }
+        <div class="col-6 col-lg-2">
+            <label class="form-label" for="placeSort">Sort by</label>
+            <select id="placeSort" class="form-select" @bind="sort">
+                <option value="name">Name A-Z</option>
+                <option value="price">Lowest price</option>
+                @if (Items?.Any(item => item.Rating is not null) == true) { <option value="rating">Highest rating</option> }
+            </select>
+        </div>
+    </div>
+</div>
+
+@if (Items is null)
+{
+    <p class="tw-small text-center py-5" role="status">Loading @Noun...</p>
+}
+else if (Filtered.Count > 0)
+{
+    <p class="tw-small" role="status">Showing @Filtered.Count of @Items.Count @Noun</p>
+    <div class="row g-4">
+        @foreach (var item in Filtered)
+        {
+            <div class="col-12 col-md-6 col-xl-4" @key="item.Id">
+                <PlaceCard Item="item" Icon="@Icon" OnSelect="() => selected = item" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <EmptyState Icon="@Icon" Title="@(Items.Count == 0 ? $"No {Noun} have been added yet" : $"No {Noun} match your filters")">
+        @if (Items.Count > 0)
+        {
+            <button type="button" class="btn tw-secondary-btn px-4" @onclick="Clear">Clear filters</button>
+        }
+    </EmptyState>
+}
+
+@if (selected is not null)
+{
+    <PlaceDialog @key="selected.Id" Item="selected" Icon="@Icon" OnClose="() => selected = null" />
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<PlaceItem>? Items { get; set; }
+    [Parameter, EditorRequired] public string Noun { get; set; } = "";
+    [Parameter] public string Icon { get; set; } = "bi-image";
+    [Parameter] public string? LabelTitle { get; set; }
+    [Parameter] public int[] PriceSteps { get; set; } = [];
+    [Parameter] public string? InitialSearch { get; set; }
+
+    private string search = "";
+    private string destination = "";
+    private string label = "";
+    private int maxPrice;
+    private string sort = "name";
+    private PlaceItem? selected;
+
+    protected override void OnInitialized() => search = InitialSearch ?? "";
+
+    private List<PlaceItem> Filtered
+    {
+        get
+        {
+            var term = search.Trim();
+            var result = (Items ?? []).Where(item =>
+                (destination == "" || item.Location == destination)
+                && (label == "" || item.Label == label)
+                && (maxPrice == 0 || item.Price <= maxPrice)
+                && (item.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || item.Location.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || item.Label.Contains(term, StringComparison.OrdinalIgnoreCase)));
+            return (sort switch
+            {
+                "price" => result.OrderBy(item => item.Price ?? decimal.MaxValue),
+                "rating" => result.OrderByDescending(item => item.Rating),
+                _ => result.OrderBy(item => item.Name)
+            }).ToList();
+        }
+    }
+
+    private IEnumerable<string> Options(Func<PlaceItem, string> selector) =>
+        (Items ?? []).Select(selector).Distinct().Order();
+
+    private void Clear()
+    {
+        search = destination = label = "";
+        maxPrice = 0;
+        sort = "name";
+    }
+}

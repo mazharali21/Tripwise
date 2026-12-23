@@ -1,0 +1,16 @@
+@page "/login"
+@using Microsoft.AspNetCore.Authorization
+@using TripWise.Web.Components.Admin.Layout
+@layout AdminAuthLayout
+@attribute [AllowAnonymous]
+@inject SiteUrls SiteUrls
+
+<PageTitle>Admin login | TripWise</PageTitle>
+
+<div class="tw-auth-page min-vh-100">
+    <LoginPanel Role="Admin" DefaultPath="/" Tagline="Admin Panel" Title="Admin sign in"
+                Subtitle="For TripWise administrators only."
+                WrongRoleMessage="This is not an admin account. Travelers sign in on the main site.">
+        <a href="@SiteUrls.PublicSite" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to TripWise</a>
+    </LoginPanel>
+</div>

@@ -1,0 +1,102 @@
+@page "/user/travel-guide"
+@rendermode InteractiveServer
+@inject CatalogQueries Catalog
+@inject TripPlanner Planner
+@using TripWise.Domain
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+
+<PageTitle>Travel Guide - TripWise</PageTitle>
+
+<div class="mb-4">
+    <h1 class="mb-1">Travel guide</h1>
+    <p class="text-secondary mb-0">Map, mechanics, hotels, networks and emergency help. Download it before you lose signal.</p>
+</div>
+
+<div class="tw-form-card p-4 mb-4 d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
+    <div class="flex-grow-1" style="max-width:360px">
+        <label class="form-label" for="guideDestination">Select destination</label>
+        <select id="guideDestination" class="form-select" value="@destinationId" @onchange="SelectDestination">
+            <option value="0">Choose a destination</option>
+            @foreach (var item in destinations) { <option value="@item.Id">@item.Name</option> }
+        </select>
+    </div>
+    @if (area is not null)
+    {
+        <a href="/guide/@area.Destination.Id" download data-enhance-nav="false" class="btn tw-primary-btn px-3 py-2"><i class="bi bi-download me-2"></i>Download offline guide</a>
+    }
+</div>
+
+@if (area is null)
+{
+    <EmptyState Icon="bi-book" Title="Choose a destination" Text="Pick a place above to see its map, services and emergency numbers." />
+}
+else
+{
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-8"><div class="tw-content-card p-4"><AreaMap Area="area" /></div></div>
+        <div class="col-12 col-lg-4">
+            <div class="tw-content-card p-4 mb-4">
+                <h2 class="h5 fw-semibold mb-3">Emergency contacts</h2>
+                @foreach (var contact in OfflineGuide.Emergency)
+                {
+                    <div class="d-flex justify-content-between py-2 border-bottom small"><span>@contact.Name</span><a href="tel:@contact.Number" class="fw-bold">@contact.Number</a></div>
+                }
+            </div>
+            <div class="tw-content-card p-4">
+                <h2 class="h5 fw-semibold mb-3">Travel checklist</h2>
+                @for (var i = 0; i < OfflineGuide.Checklist.Length; i++)
+                {
+                    var id = $"check{i}";
+                    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="@id" /><label class="form-check-label small" for="@id">@OfflineGuide.Checklist[i]</label></div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="row g-4 mb-4">
+        @foreach (var group in Listings)
+        {
+            <div class="col-12 col-lg-6">
+                <section class="tw-content-card p-4 h-100">
+                    <h2 class="h5 fw-semibold mb-1">@group.Title</h2>
+                    <ul class="tw-services">
+                        @foreach (var item in group.Items)
+                        {
+                            <li @key="item.Id">
+                                <span><strong>@item.Name</strong><span class="tw-small d-block">@item.Description</span></span>
+                                <span class="text-nowrap">@PriceText(item)</span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            </div>
+        }
+    </div>
+    <AreaServices Area="area" />
+}
+
+@code {
+    private List<DestinationCard> destinations = [];
+    private int destinationId;
+    private AreaInfo? area;
+
+    private IEnumerable<(string Title, List<TravelCatalogItem> Items)> Listings => new[]
+    {
+        ("Places to see and things to do", area!.Items.Where(i => i is Attraction or Activity).ToList()),
+        ("Getting there and around", area.Items.Where(i => i is Transportation).ToList()),
+        ("Listed hotels", area.Items.Where(i => i is Hotel).ToList()),
+        ("Listed restaurants", area.Items.Where(i => i is Restaurant).ToList())
+    }.Where(group => group.Item2.Count > 0);
+
+    private static string PriceText(TravelCatalogItem item) =>
+        AreaInfo.PriceOf(item) is { } price ? price == 0 ? "Free" : $"PKR {price:N0}" : "";
+
+    protected override async Task OnInitializedAsync() =>
+        destinations = (await Catalog.GetDestinationsAsync()).OrderBy(d => d.Name).ToList();
+
+    private async Task SelectDestination(ChangeEventArgs args)
+    {
+        destinationId = int.TryParse(args.Value?.ToString(), out var id) ? id : 0;
+        area = destinationId == 0 ? null : await Planner.GetAreaAsync(destinationId);
+    }
+}

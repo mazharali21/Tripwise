@@ -1,165 +1,133 @@
-﻿@page "/destinations"
+@page "/destinations"
 @rendermode InteractiveServer
+@inject CatalogQueries Catalog
 
 <PageTitle>Explore Destinations - TripWise</PageTitle>
 
-<div class="tw-explore container pb-5">
+<div class="tw-public-page container pb-5">
+    <PageBanner Title="Explore destinations" Subtitle="Search Pakistan's valleys, cities, coast and deserts, then plan the trip that suits you." Image="hunza" />
 
-    <!-- ================= HEADER BANNER ================= -->
-    <section class="tw-banner mt-2">
-        <h1 class="tw-banner-title mb-2">Explore Destinations</h1>
-        <p class="tw-banner-text mb-4">Filter by region or category, or search for your dream getaway.</p>
-
-        <div class="tw-search">
-            <i class="bi bi-search"></i>
-            <input type="text"
-                   @bind="searchText"
-                   @bind:event="oninput"
-                   placeholder="Search destination or region"
-                   aria-label="Search destinations" />
+    <div class="tw-content-card p-3 p-md-4 my-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg">
+                <label class="form-label" for="destinationSearch">Search</label>
+                <div class="tw-search-control">
+                    <i class="bi bi-search"></i>
+                    <input id="destinationSearch" type="search" class="form-control" value="@searchText" @oninput="args => Filter(() => searchText = args.Value?.ToString() ?? string.Empty)" placeholder="Destination or region" />
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="province">Province</label>
+                <select id="province" class="form-select" value="@province" @onchange="args => Filter(() => province = args.Value?.ToString() ?? string.Empty)">
+                    <option value="">All provinces</option>
+                    @foreach (var name in All.Select(d => d.Region).Distinct().Order()) { <option value="@name">@name</option> }
+                </select>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="destinationSort">Sort by</label>
+                <select id="destinationSort" class="form-select" @bind="sort">
+                    <option value="rating">Highest rating</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="price">Lowest cost</option>
+                </select>
+            </div>
         </div>
-    </section>
-
-    <!-- ================= FILTERS ================= -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 py-4">
-
-        <div class="tw-pills d-flex flex-wrap gap-2">
-            @foreach (var cat in Categories)
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="tw-pill @(category == "" ? "active" : "")" @onclick="() => Filter(() => category = string.Empty)">All</button>
+            @foreach (var name in All.Select(d => d.Category).Where(c => c.Length > 0).Distinct().Order())
             {
-                <button type="button"
-                        class="tw-pill @(selectedCategory == cat ? "active" : "")"
-                        @onclick="() => selectedCategory = cat">
-                    @cat
-                </button>
+                <button type="button" class="tw-pill @(category == name ? "active" : "")" @onclick="() => Filter(() => category = name)">@name</button>
             }
         </div>
-
-        <span class="tw-count">
-            @FilteredDestinations.Count() of @AllDestinations.Count destinations
-        </span>
     </div>
 
-    <!-- ================= GRID ================= -->
-    @if (FilteredDestinations.Any())
+    @if (Destinations is null)
     {
+        <p class="tw-small text-center py-5" role="status">Loading destinations...</p>
+    }
+    else if (Filtered.Count > 0)
+    {
+        <p class="tw-small" role="status">Showing @Paged.Count() of @Filtered.Count destinations</p>
         <div class="row g-4">
-            @foreach (var item in FilteredDestinations)
+            @foreach (var item in Paged)
             {
-                <div class="col-12 col-md-6 col-lg-4" @key="item.Id">
-                    <a href="/destinations/@item.Id" class="tw-card text-decoration-none d-flex flex-column h-100">
-
-                        <div class="tw-card-img">
-                            <img src="@item.ImageUrl" alt="@item.Name" loading="lazy" />
-                            <span class="tw-tag">@item.Category</span>
-                        </div>
-
-                        <div class="tw-card-body d-flex flex-column flex-grow-1">
-
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <div>
-                                    <h2 class="tw-card-title mb-1">@item.Name</h2>
-                                    <span class="tw-tiny">
-                                        <i class="bi bi-geo-alt-fill me-1"></i>@item.Region
-                                    </span>
-                                </div>
-                                <span class="tw-rating">
-                                    <i class="bi bi-star-fill me-1"></i>@item.Rating.ToString("0.0")
-                                </span>
-                            </div>
-
-                            <p class="tw-card-text my-3">@item.Description</p>
-
-                            <div class="tw-meta d-flex flex-wrap gap-3 mb-3">
-                                <span><i class="bi bi-calendar3 me-1"></i>@item.BestSeason</span>
-                                <span><i class="bi bi-clock me-1"></i>@item.Duration</span>
-                            </div>
-
-                            <div class="tw-card-footer d-flex justify-content-between align-items-center mt-auto">
-                                <span class="tw-price">
-                                    <small>From</small> PKR @item.Price
-                                </span>
-                                <span class="tw-more">
-                                    View details <i class="bi bi-arrow-up-right ms-1"></i>
-                                </span>
-                            </div>
-
-                        </div>
-                    </a>
-                </div>
+                <div class="col-12 col-md-6 col-lg-4" @key="item.Id"><DestinationCardView Item="item" /></div>
             }
         </div>
     }
     else
     {
-        <div class="tw-empty text-center">
-            <i class="bi bi-compass"></i>
-            <h2 class="tw-card-title mt-3 mb-1">No destinations found</h2>
-            <p class="tw-tiny mb-3">Try a different search or category.</p>
-            <button type="button" class="btn tw-btn-blue rounded-pill px-4" @onclick="ClearFilters">
-                Clear filters
-            </button>
-        </div>
+        <EmptyState Title="@(All.Count == 0 ? "No destinations have been added yet" : "No destinations match your filters")">
+            @if (All.Count > 0)
+            {
+                <button type="button" class="btn tw-secondary-btn px-4" @onclick="Clear">Clear filters</button>
+            }
+        </EmptyState>
     }
 
+    @if (TotalPages > 1)
+    {
+        <nav class="d-flex justify-content-center align-items-center gap-2 mt-5" aria-label="Destination pages">
+            <button type="button" class="tw-circle-btn" disabled="@(page == 1)" @onclick="() => page--" aria-label="Previous page"><i class="bi bi-chevron-left"></i></button>
+            @for (var i = 1; i <= TotalPages; i++)
+            {
+                var number = i;
+                <button type="button" class="tw-circle-btn @(number == page ? "active" : "")" aria-current="@(number == page ? "page" : null)" @onclick="() => page = number">@number</button>
+            }
+            <button type="button" class="tw-circle-btn" disabled="@(page == TotalPages)" @onclick="() => page++" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>
+        </nav>
+    }
 </div>
 
-
 @code {
-    [SupplyParameterFromQuery(Name = "q")]
-    public string? QueryParam { get; set; }
+    private const int PageSize = 9;
+
+    [PersistentState] public List<DestinationCard>? Destinations { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] private string? Query { get; set; }
+    [SupplyParameterFromQuery(Name = "category")] private string? CategoryQuery { get; set; }
 
     private string searchText = "";
-    private string selectedCategory = "All";
+    private string category = "";
+    private string province = "";
+    private string sort = "rating";
+    private int page = 1;
 
-    protected override void OnParametersSet()
+    private List<DestinationCard> All => Destinations ?? [];
+
+    protected override async Task OnInitializedAsync()
     {
-        if (!string.IsNullOrWhiteSpace(QueryParam))
-            searchText = QueryParam;
+        searchText = Query ?? "";
+        category = CategoryQuery ?? "";
+        Destinations ??= await Catalog.GetDestinationsAsync();
     }
 
-    private void ClearFilters()
+    private List<DestinationCard> Filtered
     {
-        searchText = "";
-        selectedCategory = "All";
+        get
+        {
+            var term = searchText.Trim();
+            var result = All.Where(d =>
+                (category == "" || d.Category == category)
+                && (province == "" || d.Region == province)
+                && (d.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || d.Region.Contains(term, StringComparison.OrdinalIgnoreCase)));
+            return (sort switch
+            {
+                "name" => result.OrderBy(d => d.Name),
+                "price" => result.OrderBy(d => d.EstimatedCost),
+                _ => result.OrderByDescending(d => d.Rating)
+            }).ToList();
+        }
     }
 
-    private readonly List<string> Categories = new() { "All", "Mountains", "Nature", "Heritage", "Coastal" };
+    private int TotalPages => (int)Math.Ceiling(Filtered.Count / (double)PageSize);
+    private IEnumerable<DestinationCard> Paged => Filtered.Skip((page - 1) * PageSize).Take(PageSize);
 
-    private record DestinationItem(
-        int Id, string Name, string Region, string Category, double Rating,
-        string BestSeason, string Duration, string Price, string Description, string ImageUrl);
-
-    // NOTE: placeholder images - replace with your own photos in wwwroot
-    private readonly List<DestinationItem> AllDestinations = new()
+    private void Filter(Action change)
     {
-        new(1, "Hunza Valley", "Gilgit-Baltistan", "Mountains", 4.9, "Apr - Oct", "5 Days", "28,000",
-            "Iconic Rakaposhi views, Baltit & Altit Forts, Attabad Lake boating, and Passu Cones.",
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"),
+        change();
+        page = 1;
+    }
 
-        new(2, "Skardu Valley", "Gilgit-Baltistan", "Mountains", 4.9, "May - Sep", "6 Days", "32,000",
-            "Home to Shangrila Resort, Deosai National Park, Satpara Lake, and Sarfaranga Cold Desert.",
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"),
-
-        new(3, "Swat & Kalam", "Khyber Pakhtunkhwa", "Nature", 4.8, "Mar - Oct", "4 Days", "18,500",
-            "Switzerland of the East featuring Malam Jabba, Ushu Forest, and Mahodand Lake.",
-            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"),
-
-        new(4, "Fairy Meadows", "Diamer, GB", "Mountains", 4.9, "May - Sep", "4 Days", "25,000",
-            "Breathtaking base camp trek facing the majestic Nanga Parbat, the Killer Mountain.",
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"),
-
-        new(5, "Lahore Walled City", "Punjab", "Heritage", 4.7, "Oct - Mar", "3 Days", "14,000",
-            "Badshahi Mosque, Lahore Fort, Shahi Hammam, and legendary Food Street culinary tours.",
-            "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"),
-
-        new(6, "Kund Malir & Hingol", "Balochistan", "Coastal", 4.8, "Oct - Apr", "3 Days", "16,500",
-            "Golden desert cliffs meeting the Arabian Sea along the scenic Makran Coastal Highway.",
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80")
-    };
-
-    private IEnumerable<DestinationItem> FilteredDestinations => AllDestinations.Where(d =>
-        (selectedCategory == "All" || d.Category == selectedCategory) &&
-        (string.IsNullOrWhiteSpace(searchText) ||
-         d.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-         d.Region.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
+    private void Clear() => Filter(() => searchText = category = province = "");
 }

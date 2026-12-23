@@ -1,0 +1,74 @@
+@page "/user/dashboard"
+@using TripWise.Domain
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject TripService Trips
+
+<PageTitle>Dashboard - TripWise</PageTitle>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><h1 class="mb-1">Your travel overview</h1><p class="tw-small mb-0">Trips and places you have saved so far.</p></div>
+    <a href="/user/budget-planner" class="btn tw-primary-btn px-4 py-2"><i class="bi bi-plus-lg me-2"></i>Plan new trip</a>
+</div>
+
+<div class="row g-3 mb-4">
+    @foreach (var stat in new[] { ("bi-map", stats.Planned, "Planned trips"), ("bi-calendar-event", stats.Upcoming, "Upcoming trips"), ("bi-check-circle", stats.Completed, "Completed trips"), ("bi-heart", stats.Saved, "Saved places") })
+    {
+        <div class="col-6 col-xl-3">
+            <div class="tw-panel">
+                <span class="tw-stat-icon"><i class="bi @stat.Item1"></i></span>
+                <div class="tw-stat-value">@stat.Item2</div>
+                <div class="tw-small">@stat.Item3</div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <section class="tw-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 fw-semibold mb-0">Next trips</h2><a href="/user/my-trips" class="small text-decoration-none">View all</a></div>
+            @if (upcoming.Count == 0)
+            {
+                <EmptyState Icon="bi-map" Title="No upcoming trips" Text="Pick a destination and add it to your trips.">
+                    <a href="/destinations" class="btn tw-primary-btn px-4">Explore destinations</a>
+                </EmptyState>
+            }
+            @foreach (var trip in upcoming)
+            {
+                <div class="d-flex align-items-center gap-3 py-3 border-bottom">
+                    <PlaceImage Url="@trip.Destination.ImageUrl" Class="tw-thumb" Icon="bi-geo-alt" />
+                    <div class="flex-grow-1"><strong class="d-block">@trip.Name</strong><span class="tw-small">@trip.StartDate.ToString("dd MMM yyyy"), @trip.DurationDays day(s)</span></div>
+                    <strong class="small text-nowrap">PKR @trip.Budget.ToString("N0")</strong>
+                </div>
+            }
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="tw-panel">
+            <h2 class="h5 fw-semibold mb-3">Quick actions</h2>
+            <a href="/destinations" class="tw-shell-link w-100"><i class="bi bi-compass"></i>Explore destinations</a>
+            <a href="/user/saved-places" class="tw-shell-link w-100"><i class="bi bi-heart"></i>Saved places</a>
+            <a href="/user/itinerary" class="tw-shell-link w-100"><i class="bi bi-calendar-check"></i>Build itinerary</a>
+            <a href="/user/travel-guide" class="tw-shell-link w-100"><i class="bi bi-book"></i>Read travel guides</a>
+        </section>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private UserStats stats = new(0, 0, 0, 0);
+    private List<Trip> upcoming = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if ((await AuthState).User.UserId() is not { } userId)
+            return;
+
+        stats = await Trips.GetStatsAsync(userId);
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        upcoming = (await Trips.GetTripsAsync(userId))
+            .Where(trip => trip.Status == TripStatus.Planned && trip.StartDate >= today).Take(4).ToList();
+    }
+}

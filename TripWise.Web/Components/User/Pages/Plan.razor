@@ -1,0 +1,359 @@
+@page "/plan"
+@rendermode InteractiveServer
+@using TripWise.Domain
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject NavigationManager Navigation
+@inject CatalogQueries Catalog
+@inject TripPlanner Planner
+@inject TripService Trips
+@inject ILogger<Plan> Logger
+
+<PageTitle>Plan a trip - TripWise</PageTitle>
+
+<div>
+    <header class="mb-4">
+        <h1 class="mb-1">Tell us your budget. We'll plan the trip.</h1>
+        <p class="tw-plan-lead mb-0">Pick a place and what you can spend. You get somewhere to stay, food, transport, sights, a working mobile network and help on the road, all inside your budget.</p>
+    </header>
+
+    <form class="tw-form-card p-4 mb-4" @onsubmit="Propose">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <label class="form-label" for="planDestination">Where to?</label>
+                <select id="planDestination" class="form-select" @bind="destinationId">
+                    <option value="0">Choose a destination</option>
+                    @foreach (var item in (Destinations ?? []).OrderBy(d => d.Name)) { <option value="@item.Id">@item.Name, @item.Region</option> }
+                </select>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <label class="form-label" for="planBudget">Total budget</label>
+                <div class="input-group"><span class="input-group-text">PKR</span><input id="planBudget" type="number" inputmode="numeric" min="500" step="500" class="form-control" @bind="budget" /></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <label class="form-label" for="planDate">Start date</label>
+                <input id="planDate" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" @bind="startDate" />
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="planDays">Days</label>
+                <input id="planDays" type="number" min="1" max="14" class="form-control" @bind="days" />
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="planTravelers">Travelers</label>
+                <input id="planTravelers" type="number" min="1" max="15" class="form-control" @bind="travelers" />
+            </div>
+            <fieldset class="col-12 col-lg-6">
+                <legend class="form-label">How do you want to travel?</legend>
+                <div class="d-flex flex-wrap gap-2">
+                    <label class="tw-choice"><input type="radio" name="planTransport" checked="@(!privateCar)" @onchange="() => privateCar = false" /><span><i class="bi bi-bus-front me-2"></i>Local transport</span></label>
+                    <label class="tw-choice"><input type="radio" name="planTransport" checked="@privateCar" @onchange="() => privateCar = true" /><span><i class="bi bi-car-front me-2"></i>Car with driver</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="col-12">
+                <legend class="form-label">What do you enjoy?</legend>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var interest in TripPlanner.AllInterests)
+                    {
+                        <label class="tw-choice"><input type="checkbox" checked="@interests.Contains(interest)" @onchange="() => Toggle(interest)" /><span>@interest</span></label>
+                    }
+                </div>
+            </fieldset>
+            <div class="col-12">
+                <div class="form-check">
+                    <input id="planTravel" type="checkbox" class="form-check-input" @bind="includeTravel" />
+                    <label class="form-check-label" for="planTravel">Include the cost of getting there from the nearest main city</label>
+                </div>
+            </div>
+        </div>
+        @if (error is not null) { <div class="alert alert-danger small mt-3 mb-0" role="alert">@error</div> }
+        <button type="submit" class="btn tw-primary-btn px-5 py-2 mt-4" disabled="@working">@(working ? "Planning..." : "Plan my trip")</button>
+    </form>
+
+    @if (plan is null && trending.Count > 0)
+    {
+        <section>
+            <h2 class="tw-section-title mb-1">@(trending[0].Count > 0 ? "Trending now" : "Top rated places")</h2>
+            <p class="tw-small mb-3">@(trending[0].Count > 0 ? "Most saved and planned by TripWise travelers in the last 60 days" : "Highest rated destinations on TripWise")</p>
+            <div class="row g-3">
+                @foreach (var place in trending)
+                {
+                    <div class="col-6 col-lg-3" @key="place.Id">
+                        <button type="button" class="tw-trend" @onclick="() => destinationId = place.Id" aria-pressed="@(destinationId == place.Id ? "true" : "false")">
+                            <PlaceImage Url="@place.ImageUrl" Alt="" Icon="bi-geo-alt" />
+                            <strong>@place.Name</strong>
+                        </button>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    @if (plan is not null)
+    {
+        var info = plan.Area.Destination;
+        <section id="proposal" class="tw-proposal @(plan.Fits ? "" : "over")" aria-live="polite">
+            <div>
+                <h2 class="mb-1">@plan.Request.Days @(plan.Request.Days == 1 ? "day" : "days") in @info.Name</h2>
+                <p class="mb-0">
+                    @if (plan.Fits)
+                    {
+                        <text>Fits your budget, with PKR @plan.Remaining.ToString("N0") to spare.</text>
+                    }
+                    else
+                    {
+                        <text>PKR @((-plan.Remaining).ToString("N0")) more than your budget of PKR @plan.Request.Budget.ToString("N0").</text>
+                    }
+                </p>
+            </div>
+            <div class="text-md-end">
+                <span class="tw-proposal-total">PKR @plan.Total.ToString("N0")</span>
+                <span class="d-block">estimated for @plan.Request.Travelers @(plan.Request.Travelers == 1 ? "traveler" : "travelers")</span>
+            </div>
+        </section>
+
+        <div class="row g-4 mt-0">
+            <div class="col-12 col-lg-7">
+                <section class="tw-content-card p-4 mb-4">
+                    <h2 class="h5 fw-semibold mb-3">Your best options</h2>
+                    @if (plan.Request.Days > 1)
+                    {
+                        <div class="tw-option">
+                            <i class="bi bi-building"></i>
+                            <div><span class="tw-small">Stay</span><strong class="d-block">@plan.StayName</strong><span class="tw-small">@plan.StayReason</span></div>
+                            <span class="text-nowrap">PKR @plan.RoomRate.ToString("N0")<span class="tw-small"> / night</span></span>
+                        </div>
+                    }
+                    @foreach (var pick in plan.Restaurants)
+                    {
+                        <div class="tw-option">
+                            <i class="bi bi-cup-hot"></i>
+                            <div><span class="tw-small">Eat</span><strong class="d-block">@pick.Item.Name</strong><span class="tw-small">@pick.Reason</span></div>
+                        </div>
+                    }
+                    @if (plan.Restaurants.Count == 0 && foods.Count > 0)
+                    {
+                        <div class="tw-option">
+                            <i class="bi bi-cup-hot"></i>
+                            <div><span class="tw-small">Eat</span><strong class="d-block">@string.Join(", ", foods.Select(f => f.Name))</strong><span class="tw-small">Local dishes that fit a simple meal budget.</span></div>
+                        </div>
+                    }
+                    @foreach (var pick in plan.Spots)
+                    {
+                        <div class="tw-option">
+                            <i class="bi @(pick.Item is Activity ? "bi-compass" : "bi-camera")"></i>
+                            <div>
+                                <span class="tw-small">@(pick.Item is Activity ? "Do" : "See")</span>
+                                @if (pick.Trending) { <span class="tw-category-badge ms-2">Trending</span> }
+                                <strong class="d-block">@pick.Item.Name</strong><span class="tw-small">@pick.Reason</span>
+                            </div>
+                            <span class="text-nowrap">@(pick.Cost > 0 ? $"PKR {pick.Cost:N0}" : "")</span>
+                        </div>
+                    }
+                    @if (bestNetwork is not null)
+                    {
+                        <div class="tw-option">
+                            <i class="bi bi-reception-4"></i>
+                            <div><span class="tw-small">Mobile network</span><strong class="d-block">@bestNetwork</strong><span class="tw-small"><a href="@(Navigation.Uri.Split('#')[0])#networks">See how the networks compare</a></span></div>
+                        </div>
+                    }
+                </section>
+
+                <section class="tw-content-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Day by day</h2>
+                    <DayPlan Stops="plan.Stops" StartDate="plan.Request.StartDate" />
+                </section>
+            </div>
+
+            <aside class="col-12 col-lg-5">
+                <section class="tw-content-card p-4 mb-4">
+                    <h2 class="h5 fw-semibold mb-3">Where the money goes</h2>
+                    @foreach (var cost in plan.Costs)
+                    {
+                        <div class="tw-cost">
+                            <div><strong>@cost.Name</strong><span class="tw-small d-block">@cost.Note</span></div>
+                            <span class="text-nowrap">PKR @cost.Amount.ToString("N0")</span>
+                        </div>
+                    }
+                    <div class="tw-cost total"><strong>Total</strong><strong class="text-nowrap">PKR @plan.Total.ToString("N0")</strong></div>
+                    <p class="tw-small mt-2 mb-0">Prices are planning estimates, not quotes.</p>
+                </section>
+
+                @if (plan.Tips.Count > 0)
+                {
+                    <section class="tw-content-card p-4 mb-4">
+                        <h2 class="h5 fw-semibold mb-2">@(plan.Fits ? "Good to know" : "How to make it work")</h2>
+                        <ul class="mb-0 ps-3">@foreach (var tip in plan.Tips) { <li class="mb-2">@tip</li> }</ul>
+                    </section>
+                }
+
+                <section class="tw-content-card p-4">
+                    <h2 class="h5 fw-semibold mb-2">Take it with you</h2>
+                    @if (savedTripId is { } tripId)
+                    {
+                        <p class="mb-3" role="status">Saved to your trips. The offline guide includes your day plan, map, mechanics and hotels.</p>
+                        <a href="/guide/@info.Id?trip=@tripId" download data-enhance-nav="false" class="btn tw-primary-btn w-100 py-2 mb-2"><i class="bi bi-download me-2"></i>Download guide with my plan</a>
+                        <a href="/user/trips/@tripId" class="btn tw-secondary-btn w-100 py-2">Open saved trip</a>
+                    }
+                    else
+                    {
+                        <p class="mb-3">The offline guide is one file with the map, hotels, mechanics, hospitals and phone numbers. It opens without internet.</p>
+                        <button type="button" class="btn tw-primary-btn w-100 py-2 mb-2" disabled="@working" @onclick="Save">Save this trip</button>
+                        <a href="/guide/@info.Id" download data-enhance-nav="false" class="btn tw-secondary-btn w-100 py-2"><i class="bi bi-download me-2"></i>Download offline guide</a>
+                    }
+                    @if (saveError is not null) { <div class="alert alert-danger small mt-3 mb-0" role="alert">@saveError</div> }
+                </section>
+            </aside>
+        </div>
+
+        <section class="my-5">
+            <h2 class="tw-section-title mb-3">Map of the area</h2>
+            <AreaMap Area="plan.Area" />
+        </section>
+        <AreaServices Area="plan.Area" />
+    }
+</div>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+    [PersistentState] public List<DestinationCard>? Destinations { get; set; }
+
+    [SupplyParameterFromQuery(Name = "destination")] private int? QueryDestination { get; set; }
+    [SupplyParameterFromQuery(Name = "budget")] private int? QueryBudget { get; set; }
+    [SupplyParameterFromQuery(Name = "days")] private int? QueryDays { get; set; }
+    [SupplyParameterFromQuery(Name = "travelers")] private int? QueryTravelers { get; set; }
+    [SupplyParameterFromQuery(Name = "start")] private string? QueryStart { get; set; }
+    [SupplyParameterFromQuery(Name = "car")] private bool? QueryCar { get; set; }
+    [SupplyParameterFromQuery(Name = "travel")] private bool? QueryTravel { get; set; }
+    [SupplyParameterFromQuery(Name = "interests")] private string? QueryInterests { get; set; }
+
+    private int destinationId;
+    private int budget = 10000;
+    private int days = 2;
+    private int travelers = 1;
+    private DateTime startDate = DateTime.Today.AddDays(7);
+    private bool privateCar;
+    private bool includeTravel = true;
+    private HashSet<string> interests = ["Nature", "Food"];
+
+    private TripPlan? plan;
+    private List<TrendingDestination> trending = [];
+    private string? plannedUri;
+    private string? error;
+    private string? saveError;
+    private int? savedTripId;
+    private bool working;
+
+    private List<LocalService> foods => plan!.Area.Of(LocalServiceType.LocalFood).ToList();
+
+    private string? bestNetwork
+    {
+        get
+        {
+            var networks = plan!.Area.Of(LocalServiceType.MobileNetwork).ToList();
+            // Within half a point the survey does not separate two networks in any way a traveler would notice.
+            var best = networks.TakeWhile(n => n == networks[0] || (n.SignalPercent is { } s && networks[0].SignalPercent - s <= 0.5m)).Select(n => n.Name).ToList();
+            return best.Count == 0 ? null : string.Join(" or ", best);
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Destinations ??= await Catalog.GetDestinationsAsync();
+        trending = await Planner.GetTrendingAsync(4);
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (plannedUri == Navigation.Uri)
+            return;
+        plannedUri = Navigation.Uri;
+        destinationId = QueryDestination ?? destinationId;
+        budget = QueryBudget ?? budget;
+        days = QueryDays ?? days;
+        travelers = QueryTravelers ?? travelers;
+        privateCar = QueryCar ?? privateCar;
+        includeTravel = QueryTravel ?? includeTravel;
+        if (DateTime.TryParseExact(QueryStart, "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None, out var start))
+            startDate = start;
+        if (QueryInterests is not null)
+            interests = QueryInterests.Split(',').Where(TripPlanner.AllInterests.Contains).ToHashSet();
+
+        // A link with only a destination fills in the form; one with a budget is a request for a plan.
+        if (QueryDestination is not null && QueryBudget is not null)
+            await CreatePlan();
+        else
+            plan = null;
+    }
+
+    private void Toggle(string interest)
+    {
+        if (!interests.Remove(interest))
+            interests.Add(interest);
+    }
+
+    // The choices go in the address, so a plan can be shared, reloaded and kept while signing in.
+    private async Task Propose()
+    {
+        if (destinationId == 0)
+        {
+            error = "Choose a destination.";
+            return;
+        }
+
+        var address = Navigation.GetUriWithQueryParameters(Navigation.ToAbsoluteUri("/plan").ToString(), new Dictionary<string, object?>
+        {
+            ["destination"] = destinationId, ["budget"] = budget, ["days"] = days, ["travelers"] = travelers,
+            ["start"] = startDate.ToString("yyyy-MM-dd"), ["car"] = privateCar, ["travel"] = includeTravel,
+            ["interests"] = string.Join(',', TripPlanner.AllInterests.Where(interests.Contains))
+        });
+        if (address == Navigation.Uri)
+            await CreatePlan();
+        else
+            Navigation.NavigateTo(address);
+    }
+
+    private async Task CreatePlan()
+    {
+        working = true;
+        (error, saveError, savedTripId) = (null, null, null);
+        try
+        {
+            plan = await Planner.PlanAsync(new TripRequest(destinationId, DateOnly.FromDateTime(startDate), days, travelers, budget,
+                privateCar, includeTravel, interests.ToList()));
+        }
+        catch (InvalidOperationException exception)
+        {
+            plan = null;
+            error = exception.Message;
+        }
+        finally
+        {
+            working = false;
+        }
+    }
+
+    private async Task Save()
+    {
+        if (plan is null || working || (await AuthState).User.UserId() is not { } userId)
+            return;
+        working = true;
+        saveError = null;
+        try
+        {
+            savedTripId = await Trips.SavePlanAsync(userId, plan);
+        }
+        catch (InvalidOperationException exception)
+        {
+            saveError = exception.Message;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Could not save a proposed trip.");
+            saveError = "The trip could not be saved. Please try again.";
+        }
+        finally
+        {
+            working = false;
+        }
+    }
+}

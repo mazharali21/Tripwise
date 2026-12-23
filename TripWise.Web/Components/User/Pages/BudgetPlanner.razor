@@ -1,0 +1,153 @@
+@page "/user/budget-planner"
+@rendermode InteractiveServer
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject CatalogQueries Catalog
+@inject TripService Trips
+
+<PageTitle>Budget Planner - TripWise</PageTitle>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="tw-form-card p-4 p-md-5">
+            <h1 class="mb-1">Plan your travel budget</h1>
+            <p class="text-secondary small mb-4">Adjust the details and expenses to calculate your trip estimate.</p>
+
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="destination">Destination</label><select id="destination" class="form-select" @bind="destinationId">
+                    <option value="0">Choose a destination</option>
+                    @foreach (var item in destinations) { <option value="@item.Id">@item.Name</option> }
+                </select></div>
+                <div class="col-md-6"><label class="form-label">Start date</label><input type="date" class="form-control" @bind="startDate" /></div>
+                <div class="col-md-4"><label class="form-label">Number of days</label><input type="number" min="1" class="form-control" @bind="days" /></div>
+                <div class="col-md-4"><label class="form-label">Travelers</label><input type="number" min="1" class="form-control" @bind="travelers" /></div>
+                <div class="col-md-4"><label class="form-label">Available budget</label><input type="number" min="0" class="form-control" @bind="budget" /></div>
+            </div>
+
+            <h2 class="h6 fw-semibold mt-4 mb-3">Estimated expenses</h2>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Accommodation</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="accommodation" /></div></div>
+                <div class="col-md-6"><label class="form-label">Food</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="food" /></div></div>
+                <div class="col-md-6"><label class="form-label">Transportation</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="transportation" /></div></div>
+                <div class="col-md-6"><label class="form-label">Activities</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="activities" /></div></div>
+                <div class="col-md-6"><label class="form-label">Other expenses</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="other" /></div></div>
+                <div class="col-md-6"><label class="form-label">Emergency allowance</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" class="form-control" @bind="emergency" /></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="tw-content-card p-4 position-sticky" style="top:24px">
+            <span class="tw-category-badge mb-3">@(Selected?.Name ?? "No destination selected")</span>
+            <h2 class="h5 fw-semibold mb-4">Budget summary</h2>
+            @if (!HasEstimate)
+            {
+                <p class="text-secondary small mb-0">Enter a budget or expense amount to see your estimate.</p>
+            }
+            else
+            {
+                <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary small">Total estimated cost</span><strong>PKR @TotalCost.ToString("N0")</strong></div>
+                <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary small">Remaining budget</span><strong class="@(Remaining >= 0 ? "text-success" : "text-danger")">PKR @Remaining.ToString("N0")</strong></div>
+                <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-secondary small">Cost per person</span><strong>PKR @CostPerPerson.ToString("N0")</strong></div>
+                <div class="d-flex justify-content-between py-2"><span class="text-secondary small">Budget status</span><strong class="@(Remaining >= 0 ? "text-success" : "text-danger")">@(Remaining >= 0 ? "Within budget" : "Over budget")</strong></div>
+
+                <h3 class="h6 fw-semibold mt-3 mb-3">Expense breakdown</h3>
+                @if (Expenses.Any())
+                {
+                    @foreach (var expense in Expenses)
+                    {
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span>@expense.Name</span><span>@expense.Percent%</span></div>
+                            <div class="progress" style="height:7px"><div class="progress-bar" style="width:@expense.Percent%"></div></div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-secondary small mb-0">No expenses entered yet.</p>
+                }
+            }
+            @if (Selected is { } place)
+            {
+                <p class="tw-small mt-3 mb-0">Typical cost for @place.Name: PKR @place.EstimatedCost.ToString("N0") per person@(place.IdealDuration is null ? "" : $" for {place.IdealDuration}").</p>
+            }
+            @if (error is not null)
+            {
+                <div class="alert alert-danger small mt-3 mb-0" role="alert">@error</div>
+            }
+            @if (saved)
+            {
+                <div class="alert alert-success small mt-3 mb-0" role="status">Trip saved. <a href="/user/my-trips">View my trips</a></div>
+            }
+            <button type="button" class="btn tw-primary-btn w-100 py-2 mt-4" disabled="@saving" @onclick="SaveTrip">Save trip</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private List<DestinationCard> destinations = [];
+    private int destinationId;
+    private bool saving;
+    private bool saved;
+    private string? error;
+    private DateTime startDate = DateTime.Today;
+    private int days = 1;
+    private int travelers = 1;
+    private int budget;
+    private int accommodation;
+    private int food;
+    private int transportation;
+    private int activities;
+    private int other;
+    private int emergency;
+
+    private DestinationCard? Selected => destinations.FirstOrDefault(d => d.Id == destinationId);
+
+    protected override async Task OnInitializedAsync() =>
+        destinations = (await Catalog.GetDestinationsAsync()).OrderBy(d => d.Name).ToList();
+
+    private async Task SaveTrip()
+    {
+        saved = false;
+        error = destinationId == 0 ? "Choose a destination first." : null;
+        if (error is not null || (await AuthState).User.UserId() is not { } userId)
+            return;
+
+        saving = true;
+        try
+        {
+            await Trips.AddTripAsync(userId, destinationId, DateOnly.FromDateTime(startDate), days, travelers, budget > 0 ? budget : TotalCost);
+            saved = true;
+        }
+        catch (InvalidOperationException exception)
+        {
+            error = exception.Message;
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+
+    private int TotalCost => accommodation + food + transportation + activities + other + emergency;
+    private int Remaining => budget - TotalCost;
+    private int CostPerPerson => travelers > 0 ? (int)Math.Round(TotalCost / (double)travelers) : 0;
+    private bool HasEstimate => budget > 0 || TotalCost > 0;
+    private IEnumerable<(string Name,int Percent)> Expenses
+    {
+        get
+        {
+            if (TotalCost == 0) return Array.Empty<(string,int)>();
+            return new[] {
+                ("Accommodation",(int)Math.Round(accommodation*100d/TotalCost)),
+                ("Food",(int)Math.Round(food*100d/TotalCost)),
+                ("Transportation",(int)Math.Round(transportation*100d/TotalCost)),
+                ("Activities",(int)Math.Round(activities*100d/TotalCost)),
+                ("Other",(int)Math.Round(other*100d/TotalCost)),
+                ("Emergency",(int)Math.Round(emergency*100d/TotalCost))
+            };
+        }
+    }
+}

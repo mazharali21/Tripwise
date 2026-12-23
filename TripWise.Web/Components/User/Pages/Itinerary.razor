@@ -1,0 +1,114 @@
+@page "/user/itinerary"
+@rendermode InteractiveServer
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject CatalogQueries Catalog
+
+<PageTitle>Itinerary Planner - TripWise</PageTitle>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div><h1 class="mb-1">Itinerary planner</h1><p class="text-secondary mb-0">Organize activities across each day of your trip.</p></div>
+    <div class="d-flex gap-2">
+        <select class="form-select" @bind="destination" aria-label="Destination">
+            <option value="">Choose a destination</option>
+            @foreach (var name in destinations) { <option value="@name">@name</option> }
+        </select>
+        <select class="form-select" style="width:140px" @bind="duration" aria-label="Trip duration">
+            <option value="0">Select days</option>
+            <option value="3">3 days</option>
+            <option value="4">4 days</option>
+            <option value="5">5 days</option>
+        </select>
+    </div>
+</div>
+
+@if (string.IsNullOrWhiteSpace(destination) || duration == 0)
+{
+    <EmptyState Icon="bi-calendar-check" Title="No itinerary yet" Text="Choose a destination and trip length to start planning." />
+}
+else
+{
+<div class="row g-4">
+    @for (var day = 1; day <= duration; day++)
+    {
+        var dayNumber = day;
+        var dayActivities = activities.Where(a => a.Day == dayNumber).ToList();
+        <div class="col-12 col-xl-6">
+            <section class="tw-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 fw-semibold mb-0">Day @dayNumber</h2><button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="() => AddActivity(dayNumber)"><i class="bi bi-plus-lg me-1"></i>Add activity</button></div>
+                @if (dayActivities.Any())
+                {
+                    @foreach (var activity in dayActivities)
+                    {
+                        <div class="p-3 rounded-3 bg-light mb-2">
+                            <div class="d-flex justify-content-between gap-2">
+                                <div><strong class="d-block small">@activity.Title</strong><span class="small text-secondary"><i class="bi bi-geo-alt me-1"></i>@activity.Location</span></div>
+                                <div class="text-end"><strong class="small d-block">PKR @activity.Cost.ToString("N0")</strong><button type="button" class="btn btn-link btn-sm text-secondary p-0 me-2" @onclick="() => EditActivity(activity)" title="Edit"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-link btn-sm text-danger p-0" @onclick="() => activities.Remove(activity)" title="Remove"><i class="bi bi-trash"></i></button></div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center text-secondary small py-4">No activities planned yet.</div>
+                }
+            </section>
+        </div>
+    }
+</div>
+}
+
+@if (editing is not null)
+{
+    <div class="tw-form-card p-4 mt-4">
+        <div class="d-flex justify-content-between"><h2 class="h5">@(editing.IsNew ? "Add" : "Edit") activity</h2><button type="button" class="btn-close" @onclick="() => editing = null" aria-label="Close"></button></div>
+        <div class="row g-3 mt-1"><div class="col-md-4"><label class="form-label">Activity</label><input class="form-control" @bind="editing.Title" /></div><div class="col-md-4"><label class="form-label">Location</label><input class="form-control" @bind="editing.Location" /></div><div class="col-md-2"><label class="form-label">Cost</label><input type="number" min="0" class="form-control" @bind="editing.Cost" /></div><div class="col-md-2"><label class="form-label">Day</label><input type="number" min="1" max="@duration" class="form-control" @bind="editing.Day" /></div></div>
+        <button type="button" class="btn tw-primary-btn px-3 mt-3" @onclick="SaveActivity">Save</button>
+    </div>
+}
+
+<div class="tw-content-card p-4 mt-4 d-flex justify-content-between align-items-center"><span class="fw-semibold">Total itinerary cost</span><strong class="h5 mb-0">PKR @activities.Sum(a => a.Cost).ToString("N0")</strong></div>
+
+@code {
+    private string destination = "";
+    private List<string> destinations = [];
+
+    protected override async Task OnInitializedAsync() =>
+        destinations = (await Catalog.GetDestinationsAsync()).Select(d => d.Name).Order().ToList();
+
+    private int duration;
+    private ActivityItem? editing;
+    private ActivityItem? editingOriginal;
+    private readonly List<ActivityItem> activities = new();
+    private void AddActivity(int day)
+    {
+        editingOriginal = null;
+        editing = new ActivityItem(day,"","",0) { IsNew=true };
+    }
+    private void EditActivity(ActivityItem activity)
+    {
+        editingOriginal = activity;
+        editing = new ActivityItem(activity.Day,activity.Title,activity.Location,activity.Cost);
+    }
+    private void SaveActivity()
+    {
+        if (editing is null) return;
+        if (editing.IsNew) activities.Add(new ActivityItem(editing.Day,editing.Title,editing.Location,editing.Cost));
+        else
+        {
+            if (editingOriginal is not null)
+            {
+                editingOriginal.Day=editing.Day;
+                editingOriginal.Title=editing.Title;
+                editingOriginal.Location=editing.Location;
+                editingOriginal.Cost=editing.Cost;
+            }
+        }
+        editing = null;
+    }
+    private sealed class ActivityItem
+    {
+        public ActivityItem(int day,string title,string location,int cost){Day=day;Title=title;Location=location;Cost=cost;}
+        public int Day {get;set;} public string Title {get;set;} public string Location {get;set;} public int Cost {get;set;} public bool IsNew {get;set;}
+    }
+}

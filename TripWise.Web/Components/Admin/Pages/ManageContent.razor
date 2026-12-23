@@ -1,0 +1,630 @@
+@page "/users"
+@page "/destinations"
+@page "/hotels"
+@page "/restaurants"
+@page "/attractions"
+@page "/transportation"
+@page "/activities"
+@page "/services"
+@page "/pricing"
+@page "/categories"
+@page "/recommendations"
+@implements IDisposable
+@rendermode InteractiveServer
+@using TripWise.Domain
+@using TripWise.Web.Components.Admin.Layout
+@layout AdminLayout
+@inject NavigationManager Navigation
+@inject AdminCatalogService Admin
+@inject ILogger<ManageContent> Logger
+
+<PageTitle>@Info.Title | TripWise Admin</PageTitle>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">@Info.Title</h1>
+        <p class="tw-small mb-0">@Info.Description</p>
+    </div>
+    @if (module != AdminModules.Users)
+    {
+        <button type="button" class="btn tw-primary-btn px-3 py-2" @onclick="StartCreate"><i class="bi bi-plus-lg me-2"></i>Add @Info.Singular</button>
+    }
+</div>
+
+@if (notice is not null)
+{
+    <div class="alert alert-success alert-dismissible small" role="status">@notice<button type="button" class="btn-close" aria-label="Dismiss" @onclick="() => notice = null"></button></div>
+}
+@if (error is not null)
+{
+    <div class="alert alert-danger alert-dismissible small" role="alert">@error<button type="button" class="btn-close" aria-label="Dismiss" @onclick="() => error = null"></button></div>
+}
+
+@if (editing is not null)
+{
+    <div class="tw-panel h-auto p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-semibold mb-0">@(editing.Key.Length == 0 ? $"Add {Info.Singular}" : $"Edit {editing.Name}")</h2>
+            <button type="button" class="btn-close" aria-label="Close form" @onclick="CloseForm"></button>
+        </div>
+        <EditForm @key="editing" Model="editing" OnValidSubmit="Save" FormName="admin-entry">
+            <DataAnnotationsValidator />
+            <div class="row g-3">
+                @if (module != AdminModules.Pricing)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="name">@(module == AdminModules.Users ? "Full name" : "Name")</label>
+                        <InputText id="name" class="form-control" @bind-Value="editing.Name" />
+                        <ValidationMessage For="() => editing.Name" />
+                    </div>
+                }
+                @if (module is AdminModules.Users or AdminModules.LocalServices)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="phone">Phone number</label>
+                        <InputText id="phone" class="form-control" @bind-Value="editing.Phone" />
+                        <ValidationMessage For="() => editing.Phone" />
+                    </div>
+                }
+                @if (module == AdminModules.Destinations)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="region">Province / region</label>
+                        <InputText id="region" class="form-control" list="regions" @bind-Value="editing.Region" />
+                        <datalist id="regions">@foreach (var region in Regions) { <option value="@region"></option> }</datalist>
+                        <ValidationMessage For="() => editing.Region" />
+                    </div>
+                }
+                @if (UsesDestination && !editing.IsItemPrice)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="destination">Destination</label>
+                        <InputSelect id="destination" class="form-select" @bind-Value="editing.DestinationId">
+                            <option value="">@(AdminModules.IsCatalogItem(module) || module == AdminModules.LocalServices ? "Choose a destination" : "All destinations")</option>
+                            @foreach (var option in destinationOptions) { <option value="@option.Id">@option.Name</option> }
+                        </InputSelect>
+                        <ValidationMessage For="() => editing.DestinationId" />
+                    </div>
+                }
+                @if (UsesCategory && !editing.IsItemPrice)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="category">Category</label>
+                        <InputSelect id="category" class="form-select" @bind-Value="editing.CategoryId">
+                            <option value="">Choose a category</option>
+                            @foreach (var option in CategoryChoices) { <option value="@option.Id">@option.Name</option> }
+                        </InputSelect>
+                        <ValidationMessage For="() => editing.CategoryId" />
+                    </div>
+                }
+                @if (module is AdminModules.Restaurants or AdminModules.Activities)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="kind">@(module == AdminModules.Restaurants ? "Cuisine" : "Activity type")</label>
+                        <InputText id="kind" class="form-control" @bind-Value="editing.Kind" />
+                        <ValidationMessage For="() => editing.Kind" />
+                    </div>
+                }
+                @if (module == AdminModules.Restaurants)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="level">Price range</label>
+                        <InputSelect id="level" class="form-select" @bind-Value="editing.PriceLevel">
+                            @for (var level = 1; level <= 4; level++) { <option value="@level">@CatalogQueries.PriceLevelName(level)</option> }
+                        </InputSelect>
+                    </div>
+                }
+                @if (module == AdminModules.Transportation)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="mode">Transport type</label>
+                        <InputSelect id="mode" class="form-select" @bind-Value="editing.Mode">
+                            @foreach (var mode in Enum.GetValues<TransportationMode>()) { <option value="@mode">@mode</option> }
+                        </InputSelect>
+                    </div>
+                }
+                @if (module == AdminModules.LocalServices)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="serviceType">Type</label>
+                        <InputSelect id="serviceType" class="form-select" @bind-Value="editing.ServiceType">
+                            @foreach (var type in Enum.GetValues<LocalServiceType>()) { <option value="@type">@AdminCatalogService.ServiceTypeName(type)</option> }
+                        </InputSelect>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="rank">Rank, 1 is best (optional)</label>
+                        <InputNumber id="rank" class="form-control" min="1" max="100" @bind-Value="editing.Rank" />
+                        <ValidationMessage For="() => editing.Rank" />
+                    </div>
+                    @if (editing.ServiceType == LocalServiceType.MobileNetwork)
+                    {
+                        <div class="col-md-6">
+                            <label class="form-label" for="signal">4G signal (%)</label>
+                            <InputNumber id="signal" class="form-control" min="0" max="100" step="0.01" @bind-Value="editing.SignalPercent" />
+                            <ValidationMessage For="() => editing.SignalPercent" />
+                        </div>
+                    }
+                    <div class="col-md-6">
+                        <label class="form-label" for="source">Source</label>
+                        <InputText id="source" class="form-control" @bind-Value="editing.Source" />
+                        <ValidationMessage For="() => editing.Source" />
+                    </div>
+                }
+                @if (module == AdminModules.Transportation)
+                {
+                    <div class="col-12"><div class="form-check"><InputCheckbox id="isLocal" class="form-check-input" @bind-Value="editing.IsLocal" /><label class="form-check-label" for="isLocal">For getting around at the destination (priced per day)</label></div></div>
+                }
+                @if (UsesPosition)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="latitude">Latitude (for the map)</label>
+                        <InputNumber id="latitude" class="form-control" step="any" placeholder="e.g. 33.9062" @bind-Value="editing.Latitude" />
+                        <ValidationMessage For="() => editing.Latitude" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="longitude">Longitude (for the map)</label>
+                        <InputNumber id="longitude" class="form-control" step="any" placeholder="e.g. 73.3932" @bind-Value="editing.Longitude" />
+                        <ValidationMessage For="() => editing.Longitude" />
+                    </div>
+                }
+                @if (PriceLabel is not null)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="price">@PriceLabel (PKR)</label>
+                        <InputNumber id="price" class="form-control" min="0" @bind-Value="editing.Price" />
+                        <ValidationMessage For="() => editing.Price" />
+                    </div>
+                }
+                @if (module == AdminModules.Pricing && !editing.IsItemPrice)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="unit">Charged</label>
+                        <InputSelect id="unit" class="form-select" @bind-Value="editing.Unit">
+                            @foreach (var unit in Enum.GetValues<PriceUnit>()) { <option value="@unit">@UnitName(unit)</option> }
+                        </InputSelect>
+                    </div>
+                }
+                @if (UsesRating)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="rating">@(module == AdminModules.Hotels ? "Star rating" : "Rating") (0 to 5)</label>
+                        <InputNumber id="rating" class="form-control" min="0" max="5" step="0.1" @bind-Value="editing.Rating" />
+                        <ValidationMessage For="() => editing.Rating" />
+                    </div>
+                }
+                @if (module is AdminModules.Destinations or AdminModules.Attractions)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="season">Best time to visit</label>
+                        <InputText id="season" class="form-control" placeholder="e.g. April - October" @bind-Value="editing.Season" />
+                        <ValidationMessage For="() => editing.Season" />
+                    </div>
+                }
+                @if (module == AdminModules.Destinations)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="duration">Ideal duration</label>
+                        <InputText id="duration" class="form-control" placeholder="e.g. 3-5 days" @bind-Value="editing.Duration" />
+                        <ValidationMessage For="() => editing.Duration" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="altitude">Altitude</label>
+                        <InputText id="altitude" class="form-control" placeholder="e.g. 2,438 m" @bind-Value="editing.Altitude" />
+                        <ValidationMessage For="() => editing.Altitude" />
+                    </div>
+                }
+                @if (module == AdminModules.Attractions)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="hours">Opening hours</label>
+                        <InputText id="hours" class="form-control" @bind-Value="editing.OpeningHours" />
+                        <ValidationMessage For="() => editing.OpeningHours" />
+                    </div>
+                }
+                @if (module == AdminModules.Hotels)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="rooms">Rooms (optional)</label>
+                        <InputNumber id="rooms" class="form-control" min="1" @bind-Value="editing.RoomCount" />
+                        <ValidationMessage For="() => editing.RoomCount" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="amenities">Facilities</label>
+                        <InputText id="amenities" class="form-control" placeholder="Wi-Fi, parking, restaurant" @bind-Value="editing.Amenities" />
+                        <ValidationMessage For="() => editing.Amenities" />
+                    </div>
+                }
+                @if (module == AdminModules.Activities)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="minutes">Duration in minutes</label>
+                        <InputNumber id="minutes" class="form-control" min="1" max="1440" @bind-Value="editing.DurationMinutes" />
+                        <ValidationMessage For="() => editing.DurationMinutes" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="difficulty">Difficulty</label>
+                        <InputText id="difficulty" class="form-control" placeholder="Easy, Moderate or Challenging" @bind-Value="editing.Difficulty" />
+                        <ValidationMessage For="() => editing.Difficulty" />
+                    </div>
+                }
+                @if (module is AdminModules.Hotels or AdminModules.Restaurants or AdminModules.Attractions or AdminModules.LocalServices)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="address">Address</label>
+                        <InputText id="address" class="form-control" @bind-Value="editing.Address" />
+                        <ValidationMessage For="() => editing.Address" />
+                    </div>
+                }
+                @if (module == AdminModules.Recommendations)
+                {
+                    <div class="col-md-6">
+                        <label class="form-label" for="min">Minimum share of budget (%)</label>
+                        <InputNumber id="min" class="form-control" min="0" max="100" @bind-Value="editing.MinPercent" />
+                        <ValidationMessage For="() => editing.MinPercent" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="max">Maximum share of budget (%)</label>
+                        <InputNumber id="max" class="form-control" min="0" max="100" @bind-Value="editing.MaxPercent" />
+                        <ValidationMessage For="() => editing.MaxPercent" />
+                    </div>
+                }
+                @if (UsesImage)
+                {
+                    <div class="col-12">
+                        <label class="form-label" for="image">Image URL</label>
+                        <div class="d-flex gap-3 align-items-center">
+                            <PlaceImage @key="editing.ImageUrl" Url="@editing.ImageUrl" Class="tw-thumb" />
+                            <InputText id="image" class="form-control" placeholder="https://... or /images/places/hunza.jpg" @bind-Value="editing.ImageUrl" />
+                        </div>
+                        <ValidationMessage For="() => editing.ImageUrl" />
+                    </div>
+                }
+                @if (module is not (AdminModules.Users or AdminModules.Pricing))
+                {
+                    <div class="col-12">
+                        <label class="form-label" for="description">Description</label>
+                        <InputTextArea id="description" class="form-control" rows="3" @bind-Value="editing.Description" />
+                        <ValidationMessage For="() => editing.Description" />
+                    </div>
+                }
+                @if (module == AdminModules.Restaurants)
+                {
+                    <div class="col-12"><div class="form-check"><InputCheckbox id="reservations" class="form-check-input" @bind-Value="editing.SupportsReservations" /><label class="form-check-label" for="reservations">Accepts reservations</label></div></div>
+                }
+                @if (HasStatus && module != AdminModules.Users)
+                {
+                    <div class="col-12"><div class="form-check"><InputCheckbox id="active" class="form-check-input" @bind-Value="editing.IsActive" /><label class="form-check-label" for="active">Active</label></div></div>
+                }
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn tw-primary-btn px-4 py-2" disabled="@busy">Save @Info.Singular</button>
+                <button type="button" class="btn tw-secondary-btn px-4 py-2" @onclick="CloseForm">Cancel</button>
+            </div>
+        </EditForm>
+    </div>
+}
+
+@if (deleting is not null)
+{
+    <div class="alert alert-warning d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3" role="alert">
+        <span>Delete <strong>@deleting.Name</strong>? This cannot be undone.</span>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-danger btn-sm rounded-pill px-3" disabled="@busy" @onclick="Delete">Delete</button>
+            <button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="() => deleting = null">Cancel</button>
+        </div>
+    </div>
+}
+
+<div class="tw-panel h-auto">
+    <div class="row g-3 align-items-end mb-3">
+        <div class="col-md">
+            <label class="form-label" for="adminSearch">Search</label>
+            <div class="tw-search-control"><i class="bi bi-search"></i><input id="adminSearch" type="search" class="form-control" @bind="search" @bind:event="oninput" placeholder="Name, location or category" /></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="labelFilter">@Info.LabelHeading</label>
+            <select id="labelFilter" class="form-select" @bind="labelFilter">
+                <option value="">All</option>
+                @foreach (var label in entries.Select(e => e.Label).Where(l => l.Length > 0).Distinct().Order()) { <option value="@label">@label</option> }
+            </select>
+        </div>
+        @if (HasStatus)
+        {
+            <div class="col-6 col-md-2">
+                <label class="form-label" for="statusFilter">Status</label>
+                <select id="statusFilter" class="form-select" @bind="statusFilter"><option value="">All</option><option>Active</option><option>Inactive</option></select>
+            </div>
+        }
+    </div>
+
+    @if (loading)
+    {
+        <p class="tw-small text-center py-5 mb-0" role="status">Loading @Info.Title.ToLowerInvariant()...</p>
+    }
+    else if (Filtered.Count == 0)
+    {
+        <EmptyState Icon="bi-inbox" Title="@(entries.Count == 0 ? "No records yet" : "No records match these filters")" />
+    }
+    else
+    {
+        <p class="tw-small mb-2" role="status">Showing @Filtered.Count of @entries.Count</p>
+        <div class="table-responsive">
+            <table class="table table-hover tw-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        @if (LocationHeading is not null) { <th>@LocationHeading</th> }
+                        <th>@Info.LabelHeading</th>
+                        @if (PriceLabel is not null) { <th>@PriceLabel</th> }
+                        @if (HasStatus) { <th>Status</th> }
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in Filtered)
+                    {
+                        <tr @key="entry.Key">
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    @if (UsesImage) { <PlaceImage Url="@entry.ImageUrl" Class="tw-thumb" /> }
+                                    <span class="fw-semibold">@entry.Name</span>
+                                </div>
+                            </td>
+                            @if (LocationHeading is not null) { <td>@LocationOf(entry)</td> }
+                            <td><span class="tw-category-badge">@entry.Label</span></td>
+                            @if (PriceLabel is not null) { <td class="text-nowrap">@(entry.Price is { } price ? $"PKR {price:N0}" : "Not set")@(module == AdminModules.Pricing ? " " + UnitName(entry.Unit) : "")</td> }
+                            @if (HasStatus)
+                            {
+                                <td>
+                                    <button type="button" class="badge rounded-pill border-0 @(entry.IsActive ? "text-bg-success" : "text-bg-secondary")" disabled="@busy"
+                                            title="@(entry.IsActive ? "Deactivate" : "Activate")" @onclick="() => ToggleStatus(entry)">@(entry.IsActive ? "Active" : "Inactive")</button>
+                                </td>
+                            }
+                            <td>
+                                <div class="d-flex justify-content-end gap-1">
+                                    <button type="button" class="btn btn-light border btn-sm" aria-label="Edit @entry.Name" @onclick="() => StartEdit(entry)"><i class="bi bi-pencil"></i></button>
+                                    @if (module != AdminModules.Users)
+                                    {
+                                        <button type="button" class="btn btn-light border btn-sm text-danger" aria-label="Delete @entry.Name" @onclick="() => AskDelete(entry)"><i class="bi bi-trash"></i></button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private sealed record ModuleInfo(string Title, string Singular, string LabelHeading, string Description);
+
+    private static readonly Dictionary<string, ModuleInfo> Modules = new()
+    {
+        [AdminModules.Users] = new("Users", "user", "Role", "Review accounts and activate or deactivate them. New accounts are created on the registration page."),
+        [AdminModules.Destinations] = new("Destinations", "destination", "Category", "Places shown on the home and destinations pages."),
+        [AdminModules.Hotels] = new("Hotels", "hotel", "Category", "Places to stay, linked to a destination."),
+        [AdminModules.Restaurants] = new("Restaurants", "restaurant", "Cuisine", "Places to eat, linked to a destination."),
+        [AdminModules.Attractions] = new("Attractions", "attraction", "Category", "Sights and landmarks, linked to a destination."),
+        [AdminModules.Transportation] = new("Transportation", "transport option", "Type", "Ways to reach and get around each destination."),
+        [AdminModules.Activities] = new("Activities", "activity", "Type", "Things to do at each destination."),
+        [AdminModules.LocalServices] = new("Local services", "local service", "Type", "Mobile networks, mechanics, fuel, medical help and other places used in trip plans and offline guides."),
+        [AdminModules.Pricing] = new("Pricing", "price estimate", "Category", "Every estimated price in PKR, for single listings and for whole categories."),
+        [AdminModules.Categories] = new("Categories", "category", "Used by", "Groups used to classify destinations and listings."),
+        [AdminModules.Recommendations] = new("Recommendations", "recommendation rule", "Category", "How much of a trip budget each category should take.")
+    };
+
+    private static readonly string[] Regions =
+        ["Azad Kashmir", "Balochistan", "Gilgit-Baltistan", "Islamabad Capital Territory", "Khyber Pakhtunkhwa", "Punjab", "Sindh"];
+
+    private string module = AdminModules.Destinations;
+    private List<AdminEntry> entries = [];
+    private List<LookupItem> destinationOptions = [];
+    private List<LookupItem> categoryOptions = [];
+    private AdminEntry? editing;
+    private AdminEntry? deleting;
+    private string search = "";
+    private string labelFilter = "";
+    private string statusFilter = "";
+    private string? notice;
+    private string? error;
+    private bool loading = true;
+    private bool busy;
+
+    private ModuleInfo Info => Modules[module];
+    private bool UsesDestination => AdminModules.IsCatalogItem(module) || module is AdminModules.Pricing or AdminModules.Recommendations or AdminModules.LocalServices;
+    private bool UsesPosition => module is AdminModules.Destinations or AdminModules.LocalServices
+        || (AdminModules.IsCatalogItem(module) && module != AdminModules.Transportation);
+    private bool UsesCategory => module is AdminModules.Destinations or AdminModules.Attractions or AdminModules.Pricing or AdminModules.Recommendations;
+    private bool UsesImage => module == AdminModules.Destinations || AdminModules.IsCatalogItem(module);
+    private bool UsesRating => module is AdminModules.Destinations or AdminModules.Hotels or AdminModules.Restaurants;
+    private bool HasStatus => module != AdminModules.Pricing;
+
+    private string? PriceLabel => module switch
+    {
+        AdminModules.Destinations => "Cost per person",
+        AdminModules.Hotels => "Price per night",
+        AdminModules.Restaurants => "Meal per person",
+        AdminModules.Attractions => "Entry fee",
+        AdminModules.Transportation => "Cost per trip or day",
+        AdminModules.Activities => "Cost per person",
+        AdminModules.Pricing => "Amount",
+        _ => null
+    };
+
+    private string? LocationHeading => module switch
+    {
+        AdminModules.Users => "Email",
+        AdminModules.Destinations => "Region",
+        AdminModules.Categories => null,
+        _ => "Destination"
+    };
+
+    /// <summary>Destinations and attractions use descriptive categories; type categories such as Dining are for pricing and rules.</summary>
+    private IEnumerable<LookupItem> CategoryChoices => module is AdminModules.Destinations or AdminModules.Attractions
+        ? categoryOptions.Where(c => !AdminCatalogService.TypeCategories.Values.Contains(c.Name))
+        : categoryOptions;
+
+    private List<AdminEntry> Filtered
+    {
+        get
+        {
+            var term = search.Trim();
+            return entries.Where(e =>
+                (e.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || LocationOf(e).Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || e.Label.Contains(term, StringComparison.OrdinalIgnoreCase))
+                && (labelFilter == "" || e.Label == labelFilter)
+                && (statusFilter == "" || e.IsActive == (statusFilter == "Active"))).ToList();
+        }
+    }
+
+    private string LocationOf(AdminEntry entry) => module switch
+    {
+        AdminModules.Users => entry.Email,
+        AdminModules.Destinations => entry.Region ?? "",
+        _ => entry.DestinationName
+    };
+
+    private static string UnitName(PriceUnit unit) => unit switch
+    {
+        PriceUnit.PerPerson => "per person",
+        PriceUnit.PerNight => "per night",
+        PriceUnit.PerDay => "per day",
+        PriceUnit.PerTrip => "per trip",
+        _ => "per item"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        Navigation.LocationChanged += HandleLocationChanged;
+        module = ModuleFromUrl() ?? module;
+        await LoadAsync();
+    }
+
+    // Moving between modules keeps this component alive, so reset it when the address changes.
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        if (ModuleFromUrl() is not { } next || next == module)
+            return;
+
+        _ = InvokeAsync(async () =>
+        {
+            module = next;
+            entries = [];
+            CloseForm();
+            deleting = null;
+            notice = error = null;
+            search = labelFilter = statusFilter = "";
+            loading = true;
+            StateHasChanged();
+            await LoadAsync();
+            StateHasChanged();
+        });
+    }
+
+    private string? ModuleFromUrl()
+    {
+        var segment = new Uri(Navigation.Uri).AbsolutePath.Trim('/').ToLowerInvariant();
+        return Modules.ContainsKey(segment) ? segment : null;
+    }
+
+    private async Task LoadAsync()
+    {
+        var requested = module;
+        try
+        {
+            var rows = await Admin.ListAsync(requested);
+            var destinations = await Admin.GetDestinationOptionsAsync();
+            var categories = await Admin.GetCategoryOptionsAsync();
+            if (requested != module)
+                return;
+            (entries, destinationOptions, categoryOptions) = (rows, destinations, categories);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Could not load the {Module} admin module.", requested);
+            error = "The records could not be loaded. Refresh the page to try again.";
+        }
+
+        loading = false;
+    }
+
+    private void StartCreate()
+    {
+        editing = new AdminEntry { Module = module, Name = module == AdminModules.Pricing ? "Estimate" : "" };
+        ResetMessages();
+    }
+
+    private void StartEdit(AdminEntry entry)
+    {
+        editing = entry.Copy();
+        ResetMessages();
+    }
+
+    private void AskDelete(AdminEntry entry)
+    {
+        CloseForm();
+        ResetMessages();
+        deleting = entry;
+    }
+
+    private void ResetMessages()
+    {
+        deleting = null;
+        notice = error = null;
+    }
+
+    private void CloseForm() => editing = null;
+
+    private Task Save() => RunAsync(async () =>
+    {
+        var entry = editing!;
+        await Admin.SaveAsync(entry);
+        CloseForm();
+        return module == AdminModules.Pricing ? "Price estimate saved." : $"{entry.Name} was saved.";
+    });
+
+    private Task Delete() => RunAsync(async () =>
+    {
+        var entry = deleting!;
+        deleting = null;
+        await Admin.DeleteAsync(module, entry.Key);
+        return $"{entry.Name} was deleted.";
+    });
+
+    private Task ToggleStatus(AdminEntry entry) => RunAsync(async () =>
+    {
+        await Admin.SetActiveAsync(module, entry.Key, !entry.IsActive);
+        return $"{entry.Name} is now {(entry.IsActive ? "inactive" : "active")}.";
+    });
+
+    private async Task RunAsync(Func<Task<string>> action)
+    {
+        if (busy)
+            return;
+        busy = true;
+        notice = error = null;
+        try
+        {
+            notice = await action();
+            await LoadAsync();
+        }
+        catch (AdminOperationException exception)
+        {
+            error = exception.Message;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Admin change failed in {Module}.", module);
+            error = "The change could not be saved. Please try again.";
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
+}

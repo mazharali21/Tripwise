@@ -1,271 +1,138 @@
-﻿@page "/"
+@page "/"
 @rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject CatalogQueries Catalog
 
 <PageTitle>TripWise - Smart Travel & Destination Planner</PageTitle>
 
-<div class="tw-home container pb-5">
+<div class="container pb-5">
+    <section class="tw-hero mt-3">
+        <div class="tw-hero-content">
+            <h1 class="mb-3">See Pakistan,<br />planned your way</h1>
+            <p class="mb-4">Find valleys, cities and coastlines worth the journey, compare costs and build a trip that fits your budget.</p>
 
-    <!-- ================= HERO ================= -->
-    <section class="tw-hero position-relative overflow-hidden mt-2">
-
-        <div class="tw-hero-content d-flex align-items-center h-100">
-
-            <!-- vertical stepper -->
-            <ol class="tw-steps list-unstyled d-none d-md-flex flex-column m-0">
-                <li class="active">1</li>
-                <li>2</li>
-                <li>3</li>
-            </ol>
-
-            <div class="ps-md-5 ms-md-4">
-                <p class="tw-hero-kicker mb-3">Elevate your travel journey</p>
-
-                <h1 class="tw-hero-title mb-4">
-                    Experience<br />
-                    The Magic Of<br />
-                    Travel!
-                </h1>
-
-                <div class="d-flex align-items-center gap-3">
-                    <a href="/budget-planner" class="btn tw-btn-blue rounded-pill px-4">
-                        Book A Trip Now
-                    </a>
-                    <a href="/destinations" class="tw-circle-btn" aria-label="Watch video">
-                        <i class="bi bi-play-fill"></i>
-                    </a>
+            <div class="tw-hero-search mb-4">
+                <div class="tw-search-control flex-grow-1">
+                    <i class="bi bi-search"></i>
+                    <input type="search" class="form-control" @bind="searchText" @bind:event="oninput" @onkeydown="HandleSearchKey" placeholder="Where do you want to go?" aria-label="Search destinations" />
                 </div>
+                <button type="button" class="btn tw-primary-btn px-4" @onclick="SearchDestinations">Search</button>
             </div>
+
+            <a href="/plan" class="btn tw-secondary-btn px-4 py-2">Plan my trip</a>
         </div>
 
-        <!-- Know more card -->
-        <a href="/destinations" class="tw-know text-decoration-none">
-            <div class="d-flex justify-content-between align-items-center mb-3 gap-4">
-                <span class="fw-semibold text-dark">Know More</span>
-                <i class="bi bi-arrow-right text-dark"></i>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-                <div class="tw-avatars d-flex">
-                    @foreach (var img in AvatarImages)
-                    {
-                        <img src="@img" alt="" />
-                    }
-                </div>
-                <div class="d-none d-sm-block">
-                    <div class="small fw-semibold text-dark">Awesome Places</div>
-                    <div class="tw-tiny text-secondary">Discover the world one<br />adventure at a time!</div>
-                </div>
-            </div>
+        <a href="/destinations" class="tw-know">
+            <span><strong class="d-block">@(Destinations is { Count: > 0 } ? $"{Destinations.Count} destinations" : "Destinations")</strong><span class="tw-small">Explore them all</span></span>
+            <i class="bi bi-arrow-right"></i>
         </a>
     </section>
 
-
-    <!-- ================= PARTNERS ================= -->
-    <section class="tw-partners d-flex flex-wrap align-items-center justify-content-center justify-content-lg-between gap-4 py-5">
-
-        <div class="tw-follow d-flex align-items-center gap-3">
-            <span class="small text-secondary">Follow</span>
-            <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="tw-social-active" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <section class="pt-5 mt-lg-3">
+        <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 class="tw-section-title">Popular destinations</h2>
+                <p class="tw-small mb-0">Highest rated places to visit right now</p>
+            </div>
+            @if (Popular.Count > PageSize)
+            {
+                <div class="d-flex gap-2">
+                    <button type="button" class="tw-circle-btn" @onclick="() => Move(-1)" aria-label="Previous destinations"><i class="bi bi-chevron-left"></i></button>
+                    <button type="button" class="tw-circle-btn" @onclick="() => Move(1)" aria-label="Next destinations"><i class="bi bi-chevron-right"></i></button>
+                </div>
+            }
         </div>
 
-        <span class="tw-logo"><i class="bi bi-airplane me-1"></i>airbnb</span>
-        <span class="tw-logo">Booking.com</span>
-        <span class="tw-logo"><i class="bi bi-circle me-1"></i>trivago</span>
-        <span class="tw-logo"><i class="bi bi-x-circle-fill me-1"></i>Expedia</span>
+        @if (Destinations is null)
+        {
+            <p class="tw-small text-center py-5" role="status">Loading destinations...</p>
+        }
+        else if (Popular.Count == 0)
+        {
+            <EmptyState Title="No destinations have been added yet" Text="Destinations appear here as soon as they are added in the Admin Panel." />
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Visible)
+                {
+                    <div class="col-12 col-md-6 col-lg-4" @key="item.Id"><DestinationCardView Item="item" /></div>
+                }
+            </div>
+        }
     </section>
 
-
-    <!-- ================= POPULAR DESTINATIONS ================= -->
-    <section class="py-4">
-
-        <div class="d-flex justify-content-between align-items-end mb-4">
-            <div>
-                <h2 class="tw-section-title mb-1">Popular Destination</h2>
-                <p class="tw-tiny text-secondary mb-0">Unleash your wanderlust with TripWise</p>
+    @if (Categories.Any())
+    {
+        <section class="pt-5 mt-lg-3">
+            <h2 class="tw-section-title mb-3">What kind of trip?</h2>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var category in Categories)
+                {
+                    <a href="/destinations?category=@Uri.EscapeDataString(category.Key)" class="tw-pill">@category.Key <span class="tw-small ms-1">@category.Count()</span></a>
+                }
             </div>
+        </section>
+    }
 
-            <div class="d-flex gap-2">
-                <button class="tw-circle-btn tw-circle-light" @onclick="Previous" aria-label="Previous">
-                    <i class="bi bi-chevron-left"></i>
-                </button>
-                <button class="tw-circle-btn tw-circle-dark" @onclick="Next" aria-label="Next">
-                    <i class="bi bi-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="row g-4">
-            @foreach (var dest in VisibleDestinations)
+    <section class="py-5 my-lg-3">
+        <h2 class="tw-section-title text-center mb-4">From idea to itinerary</h2>
+        <div class="row g-3">
+            @foreach (var step in Steps)
             {
-                <div class="col-12 col-md-6 col-lg-4" @key="dest.Id">
-                    <a href="/destinations/@dest.Id" class="tw-dest text-decoration-none d-block">
-
-                        <div class="tw-dest-img">
-                            <img src="@dest.ImageUrl" alt="@dest.Name" />
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center px-2 pt-3">
-                            <div>
-                                <h3 class="tw-dest-name mb-1">@dest.Name</h3>
-                                <span class="tw-tiny text-secondary">
-                                    <i class="bi bi-geo-alt-fill me-1"></i>@dest.Region
-                                </span>
-                            </div>
-                            <span class="tw-rating">
-                                <i class="bi bi-star-fill me-1"></i>@dest.Rating.ToString("0.0")
-                            </span>
-                        </div>
-
+                <div class="col-12 col-md-4">
+                    <a href="@step.Href" class="tw-step">
+                        <span class="tw-stat-icon"><i class="bi @step.Icon"></i></span>
+                        <span>
+                            <strong class="d-block mb-1">@step.Title</strong>
+                            <span class="tw-small">@step.Text</span>
+                        </span>
                     </a>
                 </div>
             }
         </div>
     </section>
 
-
-    <!-- ================= JOURNEY ================= -->
-    <section class="py-5 my-lg-4">
-
-        <div class="text-center mx-auto mb-5 tw-narrow">
-            <h2 class="tw-section-title mb-2">Journey To The Skies Made Simple!</h2>
-            <p class="tw-tiny text-secondary mb-0">
-                Everything you need to plan your perfect adventure. Explore destinations,
-                discover experiences and travel with confidence.
-            </p>
+    <section class="tw-promo">
+        <div>
+            <h2 class="tw-section-title mb-2">Have a place and a budget?</h2>
+            <p class="mb-0">Get a full plan with a stay, food, transport and sights that fit, plus a guide and map that work offline.</p>
         </div>
-
-        <div class="row g-3 g-md-0 align-items-end">
-
-            <div class="col-12 col-md-4">
-                <div class="tw-side tw-side-left">
-                    <span class="tw-icon-circle"><i class="bi bi-geo-alt"></i></span>
-                    <h3 class="tw-side-title mb-0">Find Your<br />Destination</h3>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="tw-center">
-                    <div class="tw-center-img">
-                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80"
-                             alt="Mountain landscape" />
-                    </div>
-
-                    <span class="tw-icon-circle tw-icon-outline"><i class="bi bi-ticket-perforated"></i></span>
-
-                    <div>
-                        <h3 class="tw-side-title text-white mb-2">Book<br />A Ticket</h3>
-                        <p class="tw-tiny text-white-50 mb-3">
-                            Traveling is a wonderful way to explore new places, learn about
-                            different cultures and gain unique experiences.
-                        </p>
-                        <a href="/destinations" class="tw-learn text-decoration-none">
-                            Learn more <i class="bi bi-chevron-right ms-1"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="tw-side tw-side-right">
-                    <span class="tw-icon-circle"><i class="bi bi-wallet2"></i></span>
-                    <h3 class="tw-side-title mb-0">Pay &amp;<br />Start Journey</h3>
-                </div>
-            </div>
-
-        </div>
+        <a href="/plan" class="btn tw-primary-btn px-4 py-2 flex-shrink-0">Plan my trip</a>
     </section>
-
-
-    <!-- ================= PROMO ================= -->
-    <section class="pt-4">
-
-        <div class="row g-3 align-items-center">
-
-            <!-- image -->
-            <div class="col-12 col-md-5 col-lg-4">
-                <div class="tw-promo-img">
-                    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85"
-                         alt="Travel adventure" />
-                </div>
-            </div>
-
-            <!-- headline -->
-            <div class="col-12 col-md-7 col-lg-8">
-                <div class="tw-promo-headline">
-                    <div class="tw-promo-row">
-                        <h2 class="tw-promo-title">Unleash</h2>
-                        <p class="tw-tiny text-secondary tw-promo-note mb-0">
-                            Traveling is a wonderful way to explore new places,
-                            learn about different cultures and gain unique experiences.
-                        </p>
-                    </div>
-                    <div class="tw-promo-row">
-                        <p class="tw-tiny text-secondary tw-promo-note mb-0 d-none d-lg-block">
-                            Traveling is a wonderful way to explore new places.
-                        </p>
-                        <h2 class="tw-promo-title">Wanderlust with</h2>
-                    </div>
-                    <h2 class="tw-promo-title text-lg-end">TripWise</h2>
-                </div>
-            </div>
-
-            <!-- discount -->
-            <div class="col-12 col-md-5 col-lg-4">
-                <div class="tw-discount d-flex align-items-center gap-3">
-                    <span class="tw-discount-value">20% OFF</span>
-                    <span class="tw-tiny text-secondary">On your first<br />travel booking</span>
-                </div>
-            </div>
-
-            <!-- CTA -->
-            <div class="col-12 col-md-7 col-lg-8">
-                <a href="/budget-planner" class="tw-cta text-decoration-none">
-                    Book A Trip Now <i class="bi bi-arrow-right ms-2"></i>
-                </a>
-            </div>
-
-        </div>
-    </section>
-
 </div>
 
-
 @code {
-
-    private record DestCard(int Id, string Name, string Region, double Rating, string ImageUrl);
-
-    private readonly string[] AvatarImages =
-    {
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=120&q=80",
-        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=120&q=80",
-        "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=120&q=80"
-    };
-
-    private readonly List<DestCard> Destinations = new()
-    {
-        new(1, "Hunza Valley", "Gilgit-Baltistan", 4.9,
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"),
-        new(2, "Skardu & Shangrila", "Gilgit-Baltistan", 4.9,
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85"),
-        new(3, "Swat & Kalam", "Khyber Pakhtunkhwa", 4.8,
-            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85"),
-        new(4, "Naran & Kaghan", "Khyber Pakhtunkhwa", 4.7,
-            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85"),
-        new(5, "Fairy Meadows", "Gilgit-Baltistan", 4.9,
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"),
-        new(6, "Neelum Valley", "Azad Kashmir", 4.8,
-            "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=85")
-    };
-
     private const int PageSize = 3;
+
+    private static readonly (string Icon, string Title, string Text, string Href)[] Steps =
+    [
+        ("bi-geo-alt", "Find your destination", "Search by region, season or type of trip and see what each place offers.", "/destinations"),
+        ("bi-building", "Choose where to stay and eat", "Compare hotels and restaurants with estimated prices in rupees.", "/hotels"),
+        ("bi-wallet2", "Set your budget", "Get a day-by-day plan that fits it, then take the guide offline.", "/plan")
+    ];
+
+    [PersistentState] public List<DestinationCard>? Destinations { get; set; }
+
+    private string searchText = "";
     private int start;
 
-    private IEnumerable<DestCard> VisibleDestinations =>
-        Enumerable.Range(0, PageSize).Select(i => Destinations[(start + i) % Destinations.Count]);
+    private List<DestinationCard> Popular => (Destinations ?? []).Take(9).ToList();
+    private IEnumerable<DestinationCard> Visible =>
+        Enumerable.Range(0, Math.Min(PageSize, Popular.Count)).Select(i => Popular[(start + i) % Popular.Count]);
+    private IEnumerable<IGrouping<string, DestinationCard>> Categories =>
+        (Destinations ?? []).Where(d => d.Category.Length > 0).GroupBy(d => d.Category).OrderBy(group => group.Key);
 
-    private void Next() => start = (start + 1) % Destinations.Count;
+    protected override async Task OnInitializedAsync() => Destinations ??= await Catalog.GetDestinationsAsync();
 
-    private void Previous() => start = (start - 1 + Destinations.Count) % Destinations.Count;
+    private void Move(int direction) => start = (start + direction * PageSize + Popular.Count) % Popular.Count;
+
+    private void SearchDestinations() =>
+        Navigation.NavigateTo($"/destinations?q={Uri.EscapeDataString(searchText.Trim())}");
+
+    private void HandleSearchKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+            SearchDestinations();
+    }
 }

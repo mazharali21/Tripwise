@@ -1,4 +1,4 @@
-﻿<footer class="tw-footer container pb-4">
+<footer class="tw-footer container pb-4">
 
     <div class="tw-footer-card">
 
@@ -6,22 +6,13 @@
 
             <!-- BRAND -->
             <div class="col-12 col-lg-5">
-                <a href="/" class="tw-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3" aria-label="TripWise home">
-                    <span class="tw-brand-mark">T</span>
-                    <span class="tw-brand-text">TripWise</span>
-                </a>
+                <a href="/" class="d-inline-block text-decoration-none mb-3" aria-label="TripWise home"><Brand /></a>
 
-                <p class="tw-footer-text mb-4">
+                <p class="tw-footer-text mb-0">
                     Plan smarter trips across Pakistan. Discover destinations,
                     compare costs and travel with confidence.
                 </p>
 
-                <div class="d-flex gap-2">
-                    <a href="#" class="tw-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="tw-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="tw-social" aria-label="X"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#" class="tw-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
-                </div>
             </div>
 
             <!-- EXPLORE -->
@@ -31,7 +22,18 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="/destinations">Destinations</a></li>
                     <li><a href="/hotels">Hotels</a></li>
-                    <li><a href="/budget-planner">Plan My Trip</a></li>
+                    <li><a href="/restaurants">Restaurants</a></li>
+                    <li><a href="/attractions">Attractions</a></li>
+                    <li>
+                        <AuthorizeView>
+                            <Authorized>
+                                <a href="/plan">Plan My Trip</a>
+                            </Authorized>
+                            <NotAuthorized>
+                                <a href="/plan">Plan My Trip</a>
+                            </NotAuthorized>
+                        </AuthorizeView>
+                    </li>
                 </ul>
             </div>
 
@@ -43,6 +45,7 @@
                     <li><a href="/contact">Contact</a></li>
                     <li><a href="/privacy">Privacy</a></li>
                     <li><a href="/terms">Terms</a></li>
+                    <li><a href="/credits">Photo credits</a></li>
                 </ul>
             </div>
 
@@ -60,8 +63,8 @@
         <hr class="tw-divider" />
 
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-            <span class="tw-tiny">&copy; @DateTime.Now.Year TripWise. All rights reserved.</span>
-            <a href="#top" class="tw-tiny tw-top text-decoration-none">
+            <span class="tw-small">&copy; @DateTime.Now.Year TripWise. All rights reserved.</span>
+            <a href="#top" class="tw-small tw-top text-decoration-none">
                 Back to top <i class="bi bi-arrow-up ms-1"></i>
             </a>
         </div>

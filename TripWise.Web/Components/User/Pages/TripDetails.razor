@@ -1,0 +1,80 @@
+@page "/user/trips/{Id:int}"
+@rendermode InteractiveServer
+@using TripWise.Domain
+@using TripWise.Web.Components.User.Layout
+@layout UserLayout
+@inject TripService Trips
+@inject TripPlanner Planner
+
+<PageTitle>@(trip?.Name ?? "Trip") - TripWise</PageTitle>
+
+<a href="/user/my-trips" class="d-inline-block text-decoration-none small fw-semibold mb-3"><i class="bi bi-arrow-left me-2"></i>My trips</a>
+
+@if (loading)
+{
+    <p class="tw-small text-center py-5" role="status">Loading your trip...</p>
+}
+else if (trip is null)
+{
+    <EmptyState Icon="bi-map" Title="Trip not found" Text="It may have been deleted."><a href="/plan" class="btn tw-primary-btn px-4">Plan a trip</a></EmptyState>
+}
+else
+{
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <h1 class="mb-1">@trip.Name</h1>
+            <p class="tw-small mb-0">@trip.StartDate.ToString("d MMMM yyyy"), @trip.DurationDays day(s), @trip.TravelerCount traveler(s), budget PKR @trip.Budget.ToString("N0")</p>
+        </div>
+        <a href="/guide/@trip.DestinationId?trip=@trip.Id" download data-enhance-nav="false" class="btn tw-primary-btn px-3 py-2"><i class="bi bi-download me-2"></i>Download offline guide</a>
+    </div>
+
+    @if (trip.Itinerary is null)
+    {
+        <EmptyState Icon="bi-calendar3" Title="This trip has no day plan yet" Text="Let TripWise propose one for the same budget.">
+            <a href="@PlanAgain" class="btn tw-primary-btn px-4">Create a plan</a>
+        </EmptyState>
+    }
+    else
+    {
+        @if (trip.Itinerary.Items.Max(i => i.DayNumber) != trip.DurationDays)
+        {
+            <div class="alert alert-warning small" role="status">The length of this trip changed after it was planned. <a href="@PlanAgain">Create a new plan</a></div>
+        }
+        <div class="tw-content-card p-4 mb-4">
+            <h2 class="h5 fw-semibold mb-3">Day by day, about PKR @trip.Itinerary.Items.Sum(i => i.EstimatedCost).ToString("N0")</h2>
+            <DayPlan StartDate="trip.StartDate" Stops="@stops" />
+        </div>
+    }
+
+    @if (area is not null)
+    {
+        <div class="tw-content-card p-4 mb-4"><h2 class="h5 fw-semibold mb-3">Map</h2><AreaMap Area="area" /></div>
+        <AreaServices Area="area" />
+    }
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private Trip? trip;
+    private AreaInfo? area;
+    private List<PlanStop> stops = [];
+    private bool loading = true;
+
+    private string PlanAgain =>
+        $"/plan?destination={trip!.DestinationId}&budget={trip.Budget:0}&days={Math.Min(trip.DurationDays, 14)}&travelers={Math.Min(trip.TravelerCount, 15)}"
+        + (trip.StartDate >= DateOnly.FromDateTime(DateTime.Today) ? $"&start={trip.StartDate:yyyy-MM-dd}" : "");
+
+    protected override async Task OnParametersSetAsync()
+    {
+        trip = (await AuthState).User.UserId() is { } userId ? await Trips.GetTripAsync(userId, Id) : null;
+        if (trip is not null)
+        {
+            area = await Planner.GetAreaAsync(trip.DestinationId);
+            stops = (trip.Itinerary?.Items ?? []).OrderBy(i => i.DayNumber).ThenBy(i => i.SortOrder)
+                .Select(i => new PlanStop(i.DayNumber, i.StartTime ?? default, i.EndTime, i.Title, i.EstimatedCost, i.Notes, i.CatalogItemId)).ToList();
+        }
+        loading = false;
+    }
+}

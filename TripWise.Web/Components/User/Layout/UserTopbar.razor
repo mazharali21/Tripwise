@@ -1,0 +1,14 @@
+@namespace TripWise.Web.Components.User.Layout
+
+<header class="tw-shell-topbar">
+    <AuthorizeView>
+        <div>
+            <div class="tw-small">Welcome back</div>
+            <strong>@context.User.DisplayName()</strong>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a href="/destinations" class="btn tw-secondary-btn px-3 py-2"><i class="bi bi-compass me-2"></i>Explore</a>
+            <a href="/user/profile" class="tw-avatar" aria-label="Open profile">@context.User.Initials()</a>
+        </div>
+    </AuthorizeView>
+</header>

@@ -1,22 +1,12 @@
-﻿@namespace TripWise.Web.Components.Admin.Layout
+@namespace TripWise.Web.Components.Admin.Layout
 @inherits LayoutComponentBase
 
-<div class="d-flex min-vh-100 bg-light">
-
-    <!-- Sidebar -->
+<div class="tw-shell">
     <AdminSidebar />
-
-    <!-- Main Area -->
-    <div class="flex-grow-1 min-vh-100">
-
-        <!-- Topbar -->
+    <div class="tw-shell-main">
         <AdminTopbar />
-
-        <!-- Page Content -->
-        <div class="p-4">
+        <main class="tw-shell-content">
             @Body
-        </div>
-
+        </main>
     </div>
-
 </div>

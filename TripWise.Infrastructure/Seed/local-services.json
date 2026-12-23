@@ -1,0 +1,6261 @@
+{
+ "Hunza Valley": {
+  "key": "hunza",
+  "lat": 36.3167,
+  "lon": 74.65,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "PTDC Motel",
+    "phone": null,
+    "address": "Hunza",
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 36.31673,
+    "lon": 74.6521
+   },
+   {
+    "type": "FuelStation",
+    "name": "Petrolstation",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.4,
+    "lat": 36.31708,
+    "lon": 74.65433
+   },
+   {
+    "type": "Eatery",
+    "name": "Mehfil",
+    "phone": "03140708353",
+    "address": "sumayar Nagar, Nagar Gilgit",
+    "detail": "Asian, coffee shop, chicken",
+    "km": 1.1,
+    "lat": 36.30916,
+    "lon": 74.65766
+   },
+   {
+    "type": "Eatery",
+    "name": "biyaak",
+    "phone": null,
+    "address": "Nagar Gilgit",
+    "detail": "Cafe",
+    "km": 1.2,
+    "lat": 36.30783,
+    "lon": 74.65678
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Karimabad Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 1.3,
+    "lat": 36.32418,
+    "lon": 74.66077
+   },
+   {
+    "type": "Eatery",
+    "name": "Nadeem Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.3,
+    "lat": 36.32447,
+    "lon": 74.66086
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Tourist cottage hunza",
+    "phone": "+923554369802",
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.4,
+    "lat": 36.31878,
+    "lon": 74.66594
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Old Huza Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 36.31891,
+    "lon": 74.66618
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Haider Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 36.3189,
+    "lon": 74.6664
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Sweet Tooth",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 36.31903,
+    "lon": 74.6666
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hunza View Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 36.31627,
+    "lon": 74.66705
+   },
+   {
+    "type": "Eatery",
+    "name": "Baltit Café",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.5,
+    "lat": 36.31893,
+    "lon": 74.66698
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Darbar",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.6,
+    "lat": 36.31942,
+    "lon": 74.66699
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Baig luxuries",
+    "phone": null,
+    "address": "zero point, hunza gilgit baltistan",
+    "detail": "Hotel",
+    "km": 1.6,
+    "lat": 36.3202,
+    "lon": 74.66712
+   },
+   {
+    "type": "Eatery",
+    "name": "Odyssey Hunza",
+    "phone": null,
+    "address": "Hunza",
+    "detail": "Italian, coffee shop, pizza",
+    "km": 1.6,
+    "lat": 36.31371,
+    "lon": 74.63273
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Roomy Daastaan",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.6,
+    "lat": 36.3183,
+    "lon": 74.66763
+   },
+   {
+    "type": "Eatery",
+    "name": "Burgerville",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.6,
+    "lat": 36.31867,
+    "lon": 74.66785
+   },
+   {
+    "type": "Eatery",
+    "name": "Soup",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.6,
+    "lat": 36.32684,
+    "lon": 74.66296
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Offto Resort",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.6,
+    "lat": 36.32139,
+    "lon": 74.6672
+   },
+   {
+    "type": "Eatery",
+    "name": "Magpie Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.6,
+    "lat": 36.31382,
+    "lon": 74.63205
+   },
+   {
+    "type": "GuestHouse",
+    "name": "New Karimabad Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.7,
+    "lat": 36.32541,
+    "lon": 74.66514
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Al-Amin pharmacy",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 3.1,
+    "lat": 36.30705,
+    "lon": 74.61799
+   },
+   {
+    "type": "Medical",
+    "name": "Aliabad, Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 3.3,
+    "lat": 36.3095,
+    "lon": 74.6145
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Al-Amin Medical",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 3.3,
+    "lat": 36.30705,
+    "lon": 74.61535
+   },
+   {
+    "type": "Bank",
+    "name": "Bank Alfalah",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 3.3,
+    "lat": 36.30691,
+    "lon": 74.61497
+   },
+   {
+    "type": "Bank",
+    "name": "Soneri Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 3.4,
+    "lat": 36.30663,
+    "lon": 74.61446
+   },
+   {
+    "type": "Bank",
+    "name": "National Bank of Pakistan",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 3.4,
+    "lat": 36.30652,
+    "lon": 74.61444
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 3.5,
+    "lat": 36.30662,
+    "lon": 74.61333
+   },
+   {
+    "type": "Medical",
+    "name": "Aga Khan Health Center",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 3.5,
+    "lat": 36.3064,
+    "lon": 74.61255
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.6,
+    "lat": 36.31792,
+    "lon": 74.66735
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.6,
+    "lat": 36.31808,
+    "lon": 74.66739
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 2.4,
+    "lat": 36.31027,
+    "lon": 74.62402
+   },
+   {
+    "type": "FuelStation",
+    "name": "Gulmit Filing Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 20.7,
+    "lat": 36.38279,
+    "lon": 74.86658
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 24.1,
+    "lat": 36.2341,
+    "lon": 74.40196
+   },
+   {
+    "type": "Mechanic",
+    "name": "Safe Riders Auto",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 53,
+    "lat": 35.89723,
+    "lon": 74.36961
+   },
+   {
+    "type": "Mechanic",
+    "name": "Al Rehman Autos",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 53.1,
+    "lat": 35.8967,
+    "lon": 74.36973
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car repair workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 52,
+    "lat": 35.91697,
+    "lon": 74.35027
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car repair workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 53.5,
+    "lat": 35.91625,
+    "lon": 74.31949
+   }
+  ]
+ },
+ "Skardu": {
+  "key": "skardu",
+  "lat": 35.298,
+  "lon": 75.633,
+  "services": [
+   {
+    "type": "Bank",
+    "name": "MCB Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 35.29975,
+    "lon": 75.63408
+   },
+   {
+    "type": "Eatery",
+    "name": "Shahi Dewan",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 35.29993,
+    "lon": 75.63374
+   },
+   {
+    "type": "Bank",
+    "name": "Karakoram Cooperative Bank Ltd.",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 35.30023,
+    "lon": 75.63327
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hilton International Hotel & Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 35.29926,
+    "lon": 75.63537
+   },
+   {
+    "type": "Bank",
+    "name": "Bank Alfalah",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.3,
+    "lat": 35.2992,
+    "lon": 75.63542
+   },
+   {
+    "type": "Bank",
+    "name": "Meezan Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.3,
+    "lat": 35.30035,
+    "lon": 75.63303
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Dewan-e-Khas",
+    "phone": "05815455494",
+    "address": "New Bazaar",
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 35.29751,
+    "lon": 75.63598
+   },
+   {
+    "type": "Eatery",
+    "name": "karakaram inn hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.4,
+    "lat": 35.30092,
+    "lon": 75.63091
+   },
+   {
+    "type": "Eatery",
+    "name": "Delicious local restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.5,
+    "lat": 35.30123,
+    "lon": 75.62951
+   },
+   {
+    "type": "Eatery",
+    "name": "Taste Point",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.5,
+    "lat": 35.30108,
+    "lon": 75.62923
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Skardu Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 35.30174,
+    "lon": 75.62662
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Indus Motel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.9,
+    "lat": 35.30232,
+    "lon": 75.62461
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1,
+    "lat": 35.30262,
+    "lon": 75.62395
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Mashabrum",
+    "phone": "+ 92 05815 450395",
+    "address": "College Road, Skardu",
+    "detail": "Hotel",
+    "km": 1,
+    "lat": 35.30247,
+    "lon": 75.62351
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Sadpara",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1,
+    "lat": 35.30297,
+    "lon": 75.62372
+   },
+   {
+    "type": "Eatery",
+    "name": "Fish Day",
+    "phone": null,
+    "address": null,
+    "detail": "Fish, fish and chips",
+    "km": 1,
+    "lat": 35.28948,
+    "lon": 75.63707
+   },
+   {
+    "type": "Eatery",
+    "name": "Wok Chef",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.1,
+    "lat": 35.28975,
+    "lon": 75.64046
+   },
+   {
+    "type": "Eatery",
+    "name": "HH Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.2,
+    "lat": 35.29005,
+    "lon": 75.64139
+   },
+   {
+    "type": "FuelStation",
+    "name": "PSO Indus",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.2,
+    "lat": 35.28978,
+    "lon": 75.641
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Baltistan Mountain Chalet & Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.2,
+    "lat": 35.30404,
+    "lon": 75.62193
+   },
+   {
+    "type": "Eatery",
+    "name": "Taste of Skardu",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.2,
+    "lat": 35.28982,
+    "lon": 75.64188
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Skardu Travellodges Hotel",
+    "phone": "+923425154979",
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.2,
+    "lat": 35.28718,
+    "lon": 75.62978
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Guest inn skardu",
+    "phone": "+925815453484",
+    "address": "Hameed Garh Road, Skardu",
+    "detail": "Guest house",
+    "km": 1.2,
+    "lat": 35.29629,
+    "lon": 75.64658
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.3,
+    "lat": 35.29584,
+    "lon": 75.64703
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Snowland Palace",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.3,
+    "lat": 35.29551,
+    "lon": 75.64735
+   },
+   {
+    "type": "GuestHouse",
+    "name": "PTDC Motel Skardu",
+    "phone": "+925815450291",
+    "address": "Hameed Garh Road, Skardu",
+    "detail": "Hotel",
+    "km": 1.3,
+    "lat": 35.29581,
+    "lon": 75.64756
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Alpen hotel skardu",
+    "phone": null,
+    "address": "skardu",
+    "detail": "Hotel",
+    "km": 1.4,
+    "lat": 35.29234,
+    "lon": 75.64684
+   },
+   {
+    "type": "Medical",
+    "name": "Abdullah Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.5,
+    "lat": 35.28882,
+    "lon": 75.62076
+   },
+   {
+    "type": "Medical",
+    "name": "Biocare Home Nursing",
+    "phone": "03555338811",
+    "address": null,
+    "detail": "Clinic",
+    "km": 1.5,
+    "lat": 35.30589,
+    "lon": 75.61919
+   },
+   {
+    "type": "Police",
+    "name": "Tourist Police Skardu",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.7,
+    "lat": 35.30642,
+    "lon": 75.61784
+   },
+   {
+    "type": "FuelStation",
+    "name": "gas statio",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.8,
+    "lat": 35.30644,
+    "lon": 75.61552
+   },
+   {
+    "type": "Medical",
+    "name": "DHQ Hospital Skardu",
+    "phone": null,
+    "address": "Olding Skardu",
+    "detail": "Hospital",
+    "km": 2.5,
+    "lat": 35.29008,
+    "lon": 75.65916
+   },
+   {
+    "type": "FuelStation",
+    "name": "Gas station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 3.2,
+    "lat": 35.28591,
+    "lon": 75.66506
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 0.7,
+    "lat": 35.30162,
+    "lon": 75.62705
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 0.9,
+    "lat": 35.30246,
+    "lon": 75.62436
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.3,
+    "lat": 35.29586,
+    "lon": 75.64681
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 5.7,
+    "lat": 35.30795,
+    "lon": 75.57127
+   },
+   {
+    "type": "Medical",
+    "name": "Benazir Bhotto Shaheed Hospital",
+    "phone": null,
+    "address": "Ghamba",
+    "detail": "Hospital",
+    "km": 9.4,
+    "lat": 35.32123,
+    "lon": 75.53367
+   },
+   {
+    "type": "Police",
+    "name": "police check post",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 10.5,
+    "lat": 35.30932,
+    "lon": 75.74815
+   },
+   {
+    "type": "Police",
+    "name": "check post",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 13.5,
+    "lat": 35.17736,
+    "lon": 75.62179
+   },
+   {
+    "type": "Medical",
+    "name": "RHC Shigar",
+    "phone": null,
+    "address": "Murkunja Shigar",
+    "detail": "Hospital",
+    "km": 16.9,
+    "lat": 35.42393,
+    "lon": 75.73675
+   },
+   {
+    "type": "Mechanic",
+    "name": "repair shop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 66.2,
+    "lat": 35.63345,
+    "lon": 75.02977
+   }
+  ]
+ },
+ "Naran & Kaghan": {
+  "key": "naran-kaghan",
+  "lat": 34.909,
+  "lon": 73.651,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Pine Rose Hotel",
+    "phone": "+923471894941",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 34.90869,
+    "lon": 73.6514
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Millinium inn",
+    "phone": null,
+    "address": null,
+    "detail": "Motel",
+    "km": 0.1,
+    "lat": 34.90856,
+    "lon": 73.65153
+   },
+   {
+    "type": "Eatery",
+    "name": "Punjb Tikka House",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.1,
+    "lat": 34.90828,
+    "lon": 73.65212
+   },
+   {
+    "type": "Eatery",
+    "name": "Subway",
+    "phone": null,
+    "address": null,
+    "detail": "Sandwich",
+    "km": 0.2,
+    "lat": 34.90955,
+    "lon": 73.65289
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Pakistan Tourism Development Cooperation Naran",
+    "phone": "+92997430111",
+    "address": "Mansehra-Naran-Chillas Highway, Naran",
+    "detail": "Motel",
+    "km": 0.2,
+    "lat": 34.91097,
+    "lon": 73.65169
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Manila Huts",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 34.90668,
+    "lon": 73.65094
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel deManchi",
+    "phone": "0992381835",
+    "address": "Main Bazar, Naran, Kaghan Valley",
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 34.90609,
+    "lon": 73.65051
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Fairy Meadows",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 34.90366,
+    "lon": 73.64911
+   },
+   {
+    "type": "GuestHouse",
+    "name": "New Cecil Hotel",
+    "phone": "0997 430130",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 34.90348,
+    "lon": 73.64828
+   },
+   {
+    "type": "Bank",
+    "name": "Allied Bank",
+    "phone": null,
+    "address": null,
+    "detail": "ATM",
+    "km": 0.7,
+    "lat": 34.90323,
+    "lon": 73.64823
+   },
+   {
+    "type": "Eatery",
+    "name": "MOON Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.7,
+    "lat": 34.90296,
+    "lon": 73.6479
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Fircrest Lodge",
+    "phone": null,
+    "address": "Saif-ul-Maluk Road",
+    "detail": "Hostel",
+    "km": 0.7,
+    "lat": 34.90933,
+    "lon": 73.6591
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Nine Tree Hotel Naran",
+    "phone": "+92997430081",
+    "address": "Jheel Road, Naran, Mansehra, KPK, PK., Naran.",
+    "detail": "Hotel",
+    "km": 0.9,
+    "lat": 34.9098,
+    "lon": 73.661
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": "Mansehra-Naran-Chillas Highway",
+    "detail": null,
+    "km": 1.1,
+    "lat": 34.89987,
+    "lon": 73.64767
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Tune Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 34.89997,
+    "lon": 73.64724
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Faran Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 34.90811,
+    "lon": 73.66275
+   },
+   {
+    "type": "GuestHouse",
+    "name": "pine Track",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.2,
+    "lat": 34.90884,
+    "lon": 73.6642
+   },
+   {
+    "type": "Eatery",
+    "name": "Cloud Way Hotel Naran",
+    "phone": "0997430234",
+    "address": "Saif-ul-Maluk Road, Mansehra",
+    "detail": "Asian",
+    "km": 1.2,
+    "lat": 34.90884,
+    "lon": 73.66439
+   },
+   {
+    "type": "Eatery",
+    "name": "KUNAR VIEW FOOD POINT",
+    "phone": null,
+    "address": null,
+    "detail": "Fast food",
+    "km": 2.3,
+    "lat": 34.92855,
+    "lon": 73.65897
+   },
+   {
+    "type": "Eatery",
+    "name": "Jheel Saiful Malook",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 5.1,
+    "lat": 34.88182,
+    "lon": 73.69572
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 2.4,
+    "lat": 34.88883,
+    "lon": 73.64241
+   },
+   {
+    "type": "Eatery",
+    "name": "PANJAB TIKKA HOUSE BATAKUNDI",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 11.7,
+    "lat": 34.92924,
+    "lon": 73.77674
+   },
+   {
+    "type": "Eatery",
+    "name": "Punjab Tikka House",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 11.7,
+    "lat": 34.92909,
+    "lon": 73.7771
+   },
+   {
+    "type": "Pharmacy",
+    "name": "hashim medical store",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 18.5,
+    "lat": 34.77913,
+    "lon": 73.52386
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank ATM",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 18.6,
+    "lat": 34.7775,
+    "lon": 73.52486
+   },
+   {
+    "type": "Medical",
+    "name": "General Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 43.1,
+    "lat": 34.58741,
+    "lon": 73.9138
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank Limited",
+    "phone": null,
+    "address": "Neelum Valley Road",
+    "detail": "Bank",
+    "km": 43.2,
+    "lat": 34.58531,
+    "lon": 73.91288
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 42.6,
+    "lat": 34.58429,
+    "lon": 73.89863
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 49,
+    "lat": 34.54525,
+    "lon": 73.34884
+   },
+   {
+    "type": "Mechanic",
+    "name": "Tyre Shop",
+    "phone": null,
+    "address": null,
+    "detail": "Tyre shop",
+    "km": 50.2,
+    "lat": 34.53224,
+    "lon": 73.3481
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 47.4,
+    "lat": 34.70358,
+    "lon": 74.10613
+   },
+   {
+    "type": "Medical",
+    "name": "Rooghantoon THQ",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 54.2,
+    "lat": 34.83002,
+    "lon": 73.06458
+   },
+   {
+    "type": "Medical",
+    "name": "Emergency",
+    "phone": null,
+    "address": "Roghantoon St, Allai",
+    "detail": "Hospital",
+    "km": 54.2,
+    "lat": 34.83037,
+    "lon": 73.06444
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 61.5,
+    "lat": 34.37753,
+    "lon": 73.46405
+   },
+   {
+    "type": "Mechanic",
+    "name": "MaShaAllah auto workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 64.7,
+    "lat": 34.39885,
+    "lon": 73.30981
+   },
+   {
+    "type": "Mechanic",
+    "name": "Asad Auto Workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 87.4,
+    "lat": 34.20165,
+    "lon": 73.23478
+   }
+  ]
+ },
+ "Swat Valley": {
+  "key": "swat",
+  "lat": 34.7725,
+  "lon": 72.3608,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Chinar Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 34.77138,
+    "lon": 72.35869
+   },
+   {
+    "type": "Police",
+    "name": "Mingora Police Station",
+    "phone": null,
+    "address": "Swat City",
+    "detail": null,
+    "km": 0.3,
+    "lat": 34.77039,
+    "lon": 72.35969
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Udiyana Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 34.77144,
+    "lon": 72.35797
+   },
+   {
+    "type": "Bank",
+    "name": "Bank Al Habib Ltd",
+    "phone": null,
+    "address": "Madyan Road, Mingora",
+    "detail": "Bank",
+    "km": 0.6,
+    "lat": 34.77727,
+    "lon": 72.35868
+   },
+   {
+    "type": "Bank",
+    "name": "Bank Alfalah",
+    "phone": null,
+    "address": "Swat City",
+    "detail": "Bank",
+    "km": 0.6,
+    "lat": 34.76728,
+    "lon": 72.36013
+   },
+   {
+    "type": "Police",
+    "name": "District Police Office Swat",
+    "phone": null,
+    "address": "Justic Road, Mingora",
+    "detail": null,
+    "km": 0.8,
+    "lat": 34.76534,
+    "lon": 72.35973
+   },
+   {
+    "type": "Eatery",
+    "name": "Italian Pizza",
+    "phone": "03015600065",
+    "address": "Saidu Sharif Road, Mingora",
+    "detail": "Chinese, fish and chips, chicken, burger, italian, pizza",
+    "km": 0.8,
+    "lat": 34.76526,
+    "lon": 72.35942
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Mingora Hostel",
+    "phone": null,
+    "address": "Swat City, Swat City",
+    "detail": "Hostel",
+    "km": 1,
+    "lat": 34.7642,
+    "lon": 72.35818
+   },
+   {
+    "type": "Medical",
+    "name": "Showkat & Hussain Clinic",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 1,
+    "lat": 34.76907,
+    "lon": 72.37138
+   },
+   {
+    "type": "Police",
+    "name": "Tahir Abad",
+    "phone": null,
+    "address": "Swat City",
+    "detail": null,
+    "km": 1.6,
+    "lat": 34.787,
+    "lon": 72.35853
+   },
+   {
+    "type": "Medical",
+    "name": "Munir First AID Clinic Parn",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 1.7,
+    "lat": 34.76519,
+    "lon": 72.37683
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Rehmat Ali, Unnamed Road, Mingora, Swat, KPK",
+    "phone": null,
+    "address": "Fiza Ghhat Bypass, Mingora",
+    "detail": "Guest house",
+    "km": 2,
+    "lat": 34.78896,
+    "lon": 72.35282
+   },
+   {
+    "type": "Eatery",
+    "name": "Saood Hotel",
+    "phone": null,
+    "address": "SAOOD HOTEL AND RESTAURANT, Mingora",
+    "detail": "Restaurant",
+    "km": 2,
+    "lat": 34.78958,
+    "lon": 72.3531
+   },
+   {
+    "type": "Medical",
+    "name": "King Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 2.1,
+    "lat": 34.75392,
+    "lon": 72.35541
+   },
+   {
+    "type": "Medical",
+    "name": "Swat Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 2.2,
+    "lat": 34.75274,
+    "lon": 72.35563
+   },
+   {
+    "type": "GuestHouse",
+    "name": "PTDC Motel Saidu Sharif (Swat)",
+    "phone": null,
+    "address": null,
+    "detail": "Motel",
+    "km": 2.3,
+    "lat": 34.75253,
+    "lon": 72.35667
+   },
+   {
+    "type": "Medical",
+    "name": "Saidu Group of Teaching Hospital",
+    "phone": null,
+    "address": "Saidu Sharif, Swat",
+    "detail": "Hospital",
+    "km": 2.6,
+    "lat": 34.74973,
+    "lon": 72.35611
+   },
+   {
+    "type": "FuelStation",
+    "name": "CNG",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 2.8,
+    "lat": 34.76741,
+    "lon": 72.33031
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 0.3,
+    "lat": 34.7714,
+    "lon": 72.36412
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 34.7709,
+    "lon": 72.35777
+   },
+   {
+    "type": "GuestHouse",
+    "name": "SWAT WONDER WORLD PARK",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 3.5,
+    "lat": 34.79185,
+    "lon": 72.39158
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Kkhan Yaseen Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 3.8,
+    "lat": 34.80588,
+    "lon": 72.35362
+   },
+   {
+    "type": "Eatery",
+    "name": "Swat Garden Cafe & Bar",
+    "phone": null,
+    "address": "Ghwarimasta Fizagat, mINGORA",
+    "detail": "Steak, burger, coffee shop, sandwich",
+    "km": 4.2,
+    "lat": 34.79357,
+    "lon": 72.39857
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Army guest house Fizagut",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 4.4,
+    "lat": 34.79495,
+    "lon": 72.40062
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.4,
+    "lat": 34.77108,
+    "lon": 72.34505
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Swat View Hotel",
+    "phone": "0946 885166-77",
+    "address": "N-95 highway, Fizagat Sangota, Swat",
+    "detail": "Hotel",
+    "km": 4.8,
+    "lat": 34.79724,
+    "lon": 72.40366
+   },
+   {
+    "type": "FuelStation",
+    "name": "Askar Filling Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 4.8,
+    "lat": 34.81572,
+    "lon": 72.36078
+   },
+   {
+    "type": "Bank",
+    "name": "The Bank Of Khyber",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 5.2,
+    "lat": 34.81788,
+    "lon": 72.37534
+   },
+   {
+    "type": "FuelStation",
+    "name": "Go Filling Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 5.6,
+    "lat": 34.81931,
+    "lon": 72.38251
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 6.1,
+    "lat": 34.82147,
+    "lon": 72.3905
+   },
+   {
+    "type": "Mechanic",
+    "name": "Ziad Khan Tires Center",
+    "phone": null,
+    "address": null,
+    "detail": "Tyre shop",
+    "km": 9.6,
+    "lat": 34.82937,
+    "lon": 72.4401
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel De Swat & Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 10.1,
+    "lat": 34.85032,
+    "lon": 72.41757
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Metro Bank",
+    "phone": null,
+    "address": "N-95 National Highway",
+    "detail": "Bank",
+    "km": 20.9,
+    "lat": 34.93693,
+    "lon": 72.47083
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Manzoor Ahmad Yousufzai",
+    "phone": "+923007940423",
+    "address": null,
+    "detail": "Guest house",
+    "km": 33.2,
+    "lat": 34.95727,
+    "lon": 72.64647
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 35.8,
+    "lat": 34.93667,
+    "lon": 72.02325
+   },
+   {
+    "type": "Eatery",
+    "name": "Swat Taj Mahal Restaurant",
+    "phone": null,
+    "address": "Qandeel Road",
+    "detail": "Restaurant",
+    "km": 38.2,
+    "lat": 35.09715,
+    "lon": 72.49765
+   },
+   {
+    "type": "Eatery",
+    "name": "Market",
+    "phone": null,
+    "address": null,
+    "detail": "Cafe",
+    "km": 38.4,
+    "lat": 35.09879,
+    "lon": 72.50033
+   },
+   {
+    "type": "Mechanic",
+    "name": "New shoba market",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 41.8,
+    "lat": 34.60553,
+    "lon": 71.95175
+   },
+   {
+    "type": "Mechanic",
+    "name": "Ashraf Auto & Battery House, Kalam",
+    "phone": null,
+    "address": "N-95 National Highway",
+    "detail": "Car repair workshop",
+    "km": 43.7,
+    "lat": 35.13857,
+    "lon": 72.53663
+   },
+   {
+    "type": "Eatery",
+    "name": "Chapli Kabab",
+    "phone": null,
+    "address": "N-95 National Highway",
+    "detail": "Cafe",
+    "km": 44,
+    "lat": 35.14064,
+    "lon": 72.53844
+   },
+   {
+    "type": "Mechanic",
+    "name": "Mehboob Mechanic",
+    "phone": "03495446831",
+    "address": "N-95 National Highway",
+    "detail": "Car repair workshop",
+    "km": 44.2,
+    "lat": 35.14261,
+    "lon": 72.53782
+   },
+   {
+    "type": "Eatery",
+    "name": "Tea Shop",
+    "phone": null,
+    "address": null,
+    "detail": "Cafe",
+    "km": 44.2,
+    "lat": 35.14265,
+    "lon": 72.53784
+   },
+   {
+    "type": "Eatery",
+    "name": "Fish Hut",
+    "phone": null,
+    "address": "Chal Road",
+    "detail": "Restaurant",
+    "km": 44.5,
+    "lat": 35.142,
+    "lon": 72.54948
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car Workshop",
+    "phone": null,
+    "address": "Bakhshali road",
+    "detail": "Car repair workshop",
+    "km": 57.5,
+    "lat": 34.28493,
+    "lon": 72.15209
+   },
+   {
+    "type": "Mechanic",
+    "name": "Adil Ustad Denter",
+    "phone": null,
+    "address": "Mardan-Charsadda Road",
+    "detail": "Car repair workshop",
+    "km": 71.3,
+    "lat": 34.19765,
+    "lon": 72.01651
+   }
+  ]
+ },
+ "Neelum Valley": {
+  "key": "neelum",
+  "lat": 34.7932,
+  "lon": 74.1933,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Valley Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 0.5,
+    "lat": 34.79656,
+    "lon": 74.18979
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Tabia Guest House",
+    "phone": "03556196264",
+    "address": "Sharda Road",
+    "detail": "Guest house",
+    "km": 0.6,
+    "lat": 34.79539,
+    "lon": 74.18745
+   },
+   {
+    "type": "Eatery",
+    "name": "Karachi Hotel & Restaurant",
+    "phone": null,
+    "address": "Neelum Valley Road",
+    "detail": "Restaurant",
+    "km": 0.7,
+    "lat": 34.79415,
+    "lon": 74.18549
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Maa Ji Hotel & Restaurant",
+    "phone": "03556049160",
+    "address": "Neelum Valley Road",
+    "detail": "Guest house",
+    "km": 12.4,
+    "lat": 34.70516,
+    "lon": 74.11009
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Titanic Guest House",
+    "phone": null,
+    "address": "Arang Kel",
+    "detail": "Guest house",
+    "km": 14.5,
+    "lat": 34.8085,
+    "lon": 74.35083
+   },
+   {
+    "type": "GuestHouse",
+    "name": "orient hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 14.5,
+    "lat": 34.82333,
+    "lon": 74.34801
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Rest House",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 14.5,
+    "lat": 34.82119,
+    "lon": 74.34877
+   },
+   {
+    "type": "Medical",
+    "name": "Civil Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 15.2,
+    "lat": 34.82512,
+    "lon": 74.3555
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 12.8,
+    "lat": 34.70358,
+    "lon": 74.10613
+   },
+   {
+    "type": "Medical",
+    "name": "General Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 34.3,
+    "lat": 34.58741,
+    "lon": 73.9138
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 35.6,
+    "lat": 34.58431,
+    "lon": 73.89812
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 35.6,
+    "lat": 34.58429,
+    "lon": 73.89863
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 51.4,
+    "lat": 34.88883,
+    "lon": 73.64241
+   },
+   {
+    "type": "FuelStation",
+    "name": "pso",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 67.9,
+    "lat": 35.40351,
+    "lon": 74.20629
+   },
+   {
+    "type": "Medical",
+    "name": "CMH",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 81.3,
+    "lat": 34.37277,
+    "lon": 73.46612
+   },
+   {
+    "type": "Mechanic",
+    "name": "Tyre Shop",
+    "phone": null,
+    "address": null,
+    "detail": "Tyre shop",
+    "km": 82.6,
+    "lat": 34.53224,
+    "lon": 73.3481
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 81.2,
+    "lat": 34.37753,
+    "lon": 73.46405
+   },
+   {
+    "type": "Mechanic",
+    "name": "MaShaAllah auto workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 92,
+    "lat": 34.39885,
+    "lon": 73.30981
+   },
+   {
+    "type": "Mechanic",
+    "name": "Asad Auto Workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 109.7,
+    "lat": 34.20165,
+    "lon": 73.23478
+   }
+  ]
+ },
+ "Murree": {
+  "key": "murree",
+  "lat": 33.9062,
+  "lon": 73.3903,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "The Legacy - British Era Cottages",
+    "phone": "+923458502298",
+    "address": "Lockwood Estate, Imtiaz Shaheed Road, Murree",
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 33.90659,
+    "lon": 73.39111
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Marhaba Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 33.9045,
+    "lon": 73.39109
+   },
+   {
+    "type": "Eatery",
+    "name": "Usmania",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 33.90432,
+    "lon": 73.39082
+   },
+   {
+    "type": "Eatery",
+    "name": "Lintott's",
+    "phone": "0513413323",
+    "address": "Jinnah Road",
+    "detail": "Chinese, local, fish",
+    "km": 0.2,
+    "lat": 33.9057,
+    "lon": 73.39256
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Grand Taj",
+    "phone": "+92 304 1552466",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 33.90564,
+    "lon": 73.38795
+   },
+   {
+    "type": "Eatery",
+    "name": "Pizza Hut",
+    "phone": null,
+    "address": null,
+    "detail": "Pizza",
+    "km": 0.2,
+    "lat": 33.9042,
+    "lon": 73.39116
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Holiday Resort",
+    "phone": null,
+    "address": "Murree",
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 33.90472,
+    "lon": 73.38793
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Red Rock Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 33.90372,
+    "lon": 73.38918
+   },
+   {
+    "type": "Bank",
+    "name": "HBL murree",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.4,
+    "lat": 33.90691,
+    "lon": 73.39414
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Sea Rose Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.4,
+    "lat": 33.90676,
+    "lon": 73.39444
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Lala Zar",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.4,
+    "lat": 33.90649,
+    "lon": 73.39467
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Green Veiw Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 33.90957,
+    "lon": 73.39636
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Rest-Inn Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 0.7,
+    "lat": 33.90756,
+    "lon": 73.39802
+   },
+   {
+    "type": "Medical",
+    "name": "Combined Military Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1,
+    "lat": 33.89816,
+    "lon": 73.38513
+   },
+   {
+    "type": "GuestHouse",
+    "name": "pasha guest house",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 1.1,
+    "lat": 33.91463,
+    "lon": 73.3968
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Red Himalayan Murree",
+    "phone": "051-3410379",
+    "address": "Upper Jhika Road, Murree",
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 33.90807,
+    "lon": 73.40235
+   },
+   {
+    "type": "Medical",
+    "name": "Abbasi Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.2,
+    "lat": 33.91691,
+    "lon": 73.39249
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.2,
+    "lat": 33.9169,
+    "lon": 73.39383
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Breeze",
+    "phone": "+92 51 3411088",
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 33.89502,
+    "lon": 73.38157
+   },
+   {
+    "type": "Bank",
+    "name": "HBL Bank",
+    "phone": null,
+    "address": null,
+    "detail": "ATM",
+    "km": 4.1,
+    "lat": 33.89581,
+    "lon": 73.43274
+   },
+   {
+    "type": "Eatery",
+    "name": "McDonald's",
+    "phone": null,
+    "address": null,
+    "detail": "Burger",
+    "km": 4.1,
+    "lat": 33.8956,
+    "lon": 73.433
+   },
+   {
+    "type": "Eatery",
+    "name": "Pimiento Grill Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 4.9,
+    "lat": 33.87987,
+    "lon": 73.43251
+   },
+   {
+    "type": "Eatery",
+    "name": "Monal Murree",
+    "phone": "+92 325 0000662",
+    "address": "Park Ridge Apartment, Lower Topa",
+    "detail": "Regional",
+    "km": 4.9,
+    "lat": 33.87885,
+    "lon": 73.43186
+   },
+   {
+    "type": "Eatery",
+    "name": "Hotel Falcon Inn Bhurban Appartments Murree",
+    "phone": null,
+    "address": "Bhurban-Kohala Road",
+    "detail": "Coffee shop, asian, chicken",
+    "km": 8.9,
+    "lat": 33.96484,
+    "lon": 73.4558
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 8.5,
+    "lat": 33.95666,
+    "lon": 73.4596
+   },
+   {
+    "type": "Eatery",
+    "name": "Hill top",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 13.7,
+    "lat": 34.02944,
+    "lon": 73.39459
+   },
+   {
+    "type": "Police",
+    "name": "Donga Gali Police Station",
+    "phone": null,
+    "address": "Galiyat-Murree Road",
+    "detail": null,
+    "km": 16.3,
+    "lat": 34.05185,
+    "lon": 73.40489
+   },
+   {
+    "type": "Medical",
+    "name": "Dr. Akbar Niazi Teaching Hospital",
+    "phone": null,
+    "address": "Phulgran Road, islamabad",
+    "detail": "Hospital",
+    "km": 23.6,
+    "lat": 33.75591,
+    "lon": 73.20991
+   },
+   {
+    "type": "FuelStation",
+    "name": "Bhara Koh CNG",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 25.5,
+    "lat": 33.74624,
+    "lon": 73.19178
+   },
+   {
+    "type": "FuelStation",
+    "name": "Abbasi CNG Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 27.8,
+    "lat": 33.73554,
+    "lon": 73.17006
+   },
+   {
+    "type": "Medical",
+    "name": "Zarbat Medical Complex",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 31.2,
+    "lat": 34.14614,
+    "lon": 73.21555
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car Repair Market",
+    "phone": null,
+    "address": "Lathrar  Road",
+    "detail": "Car repair workshop",
+    "km": 31.4,
+    "lat": 33.65364,
+    "lon": 73.23858
+   },
+   {
+    "type": "Mechanic",
+    "name": "Daunting and Gas Welding Shop",
+    "phone": null,
+    "address": "Thanda Pani Islamabad",
+    "detail": "Car repair workshop",
+    "km": 31.9,
+    "lat": 33.65164,
+    "lon": 73.23185
+   },
+   {
+    "type": "Mechanic",
+    "name": "Tanoli oil change",
+    "phone": "00923018106356",
+    "address": "PMA Link road",
+    "detail": "Car repair workshop",
+    "km": 34.3,
+    "lat": 34.18786,
+    "lon": 73.23884
+   },
+   {
+    "type": "Mechanic",
+    "name": "Jab Pul Auto Mechanic Complex",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 34.3,
+    "lat": 34.18568,
+    "lon": 73.23161
+   }
+  ]
+ },
+ "Fairy Meadows": {
+  "key": "fairy-meadows",
+  "lat": 35.3872,
+  "lon": 74.5789,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Raees Lodge",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 35.38652,
+    "lon": 74.57864
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Shambala Resorts",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 35.38794,
+    "lon": 74.57845
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Ibex Lodges",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 35.38747,
+    "lon": 74.57786
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Di Ambre",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.1,
+    "lat": 35.38782,
+    "lon": 74.57785
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Monarch resort fairy meadows",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 35.38585,
+    "lon": 74.57858
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Caravan Sarai and Camping site",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 35.38576,
+    "lon": 74.57918
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Raikot Serai",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 0.2,
+    "lat": 35.3858,
+    "lon": 74.58052
+   },
+   {
+    "type": "GuestHouse",
+    "name": "BROAD VIEW Hotel & Camping Site",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 35.38735,
+    "lon": 74.58147
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Fairy Meadows GuestHouse & Campsite",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 35.38512,
+    "lon": 74.57962
+   },
+   {
+    "type": "GuestHouse",
+    "name": "The public house",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 0.2,
+    "lat": 35.38509,
+    "lon": 74.57984
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Nangaparbat View Camping & Resort",
+    "phone": "+92 581248119",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 35.38629,
+    "lon": 74.58164
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Greenland Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 35.38449,
+    "lon": 74.57987
+   },
+   {
+    "type": "Eatery",
+    "name": "Midway Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.6,
+    "lat": 35.38719,
+    "lon": 74.58573
+   },
+   {
+    "type": "Eatery",
+    "name": "Basic teahouse",
+    "phone": null,
+    "address": null,
+    "detail": "Cafe",
+    "km": 1.9,
+    "lat": 35.37004,
+    "lon": 74.58013
+   },
+   {
+    "type": "Eatery",
+    "name": "Fairy Point",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 2.8,
+    "lat": 35.41078,
+    "lon": 74.58952
+   },
+   {
+    "type": "Eatery",
+    "name": "Caravan sarai hotel and restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 3,
+    "lat": 35.41252,
+    "lon": 74.58968
+   },
+   {
+    "type": "Eatery",
+    "name": "Fairy Meadows Wateway",
+    "phone": null,
+    "address": "Karakoram Highway",
+    "detail": "Restaurant",
+    "km": 11.7,
+    "lat": 35.4917,
+    "lon": 74.59174
+   },
+   {
+    "type": "Police",
+    "name": "Police Office (registration for Fairy Meadows)",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 12,
+    "lat": 35.49413,
+    "lon": 74.59239
+   },
+   {
+    "type": "Medical",
+    "name": "Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 19,
+    "lat": 35.52366,
+    "lon": 74.70491
+   },
+   {
+    "type": "Police",
+    "name": "Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 20,
+    "lat": 35.53651,
+    "lon": 74.70164
+   },
+   {
+    "type": "Eatery",
+    "name": "Turn here",
+    "phone": null,
+    "address": null,
+    "detail": "Cafe",
+    "km": 20.6,
+    "lat": 35.56855,
+    "lon": 74.62559
+   },
+   {
+    "type": "Police",
+    "name": "check post",
+    "phone": null,
+    "address": "Astore - Minimarg Road",
+    "detail": null,
+    "km": 20.8,
+    "lat": 35.54453,
+    "lon": 74.70374
+   },
+   {
+    "type": "Eatery",
+    "name": "Nanga Parabat",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 21.4,
+    "lat": 35.57509,
+    "lon": 74.62955
+   },
+   {
+    "type": "FuelStation",
+    "name": "PSO",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 21.9,
+    "lat": 35.58026,
+    "lon": 74.62891
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 25.6,
+    "lat": 35.35425,
+    "lon": 74.85779
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 26.6,
+    "lat": 35.29295,
+    "lon": 74.84787
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 36.6,
+    "lat": 35.7136,
+    "lon": 74.62918
+   },
+   {
+    "type": "Mechanic",
+    "name": "repair shop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 49.1,
+    "lat": 35.63345,
+    "lon": 75.02977
+   },
+   {
+    "type": "Mechanic",
+    "name": "Al Rehman Autos",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 59.7,
+    "lat": 35.8967,
+    "lon": 74.36973
+   },
+   {
+    "type": "Mechanic",
+    "name": "Safe Riders Auto",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 59.8,
+    "lat": 35.89723,
+    "lon": 74.36961
+   },
+   {
+    "type": "Medical",
+    "name": "Combined Military Hospital (CMH)",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 62.4,
+    "lat": 35.91451,
+    "lon": 74.34412
+   },
+   {
+    "type": "Medical",
+    "name": "Civil Hospital Thowar",
+    "phone": null,
+    "address": "Roundu",
+    "detail": "Hospital",
+    "km": 63,
+    "lat": 35.5976,
+    "lon": 75.22482
+   },
+   {
+    "type": "Medical",
+    "name": "Shaheed Saif Ur Rehman Govt Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 63.5,
+    "lat": 35.9251,
+    "lon": 74.3426
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car repair workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 62.4,
+    "lat": 35.91697,
+    "lon": 74.35027
+   }
+  ]
+ },
+ "Lahore": {
+  "key": "lahore",
+  "lat": 31.572,
+  "lon": 74.32,
+  "services": [
+   {
+    "type": "Police",
+    "name": "Gawalmandi Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0,
+    "lat": 31.57224,
+    "lon": 74.32004
+   },
+   {
+    "type": "Eatery",
+    "name": "Gawal Mandi Food Street",
+    "phone": null,
+    "address": null,
+    "detail": "Regional",
+    "km": 0.1,
+    "lat": 31.57215,
+    "lon": 74.31881
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 31.57107,
+    "lon": 74.31874
+   },
+   {
+    "type": "Bank",
+    "name": "Meezan Bank Limited",
+    "phone": null,
+    "address": "Circular Road, Lahore",
+    "detail": "Bank",
+    "km": 0.4,
+    "lat": 31.57512,
+    "lon": 74.31734
+   },
+   {
+    "type": "Medical",
+    "name": "Mayo Hospital",
+    "phone": null,
+    "address": "Hospital Road, Lahore",
+    "detail": "Hospital",
+    "km": 0.4,
+    "lat": 31.57137,
+    "lon": 74.31538
+   },
+   {
+    "type": "Medical",
+    "name": "Lady Aitchison Hospital",
+    "phone": null,
+    "address": "Mayo Hospital Rd, Anarkali Bazaar Lahore, Lahore",
+    "detail": "Hospital",
+    "km": 0.5,
+    "lat": 31.57407,
+    "lon": 74.31564
+   },
+   {
+    "type": "Bank",
+    "name": "Faysal Bank",
+    "phone": null,
+    "address": "Circular Road, Lahore",
+    "detail": "Bank",
+    "km": 0.5,
+    "lat": 31.57595,
+    "lon": 74.31659
+   },
+   {
+    "type": "Bank",
+    "name": "National Bank - NBP",
+    "phone": null,
+    "address": "Shah Alami Road, Lahore",
+    "detail": "Bank",
+    "km": 0.6,
+    "lat": 31.57686,
+    "lon": 74.31757
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.6,
+    "lat": 31.56691,
+    "lon": 74.32171
+   },
+   {
+    "type": "Eatery",
+    "name": "Butt Karachi",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.6,
+    "lat": 31.5672,
+    "lon": 74.32358
+   },
+   {
+    "type": "Eatery",
+    "name": "shahbaz tikka house",
+    "phone": "03114352540",
+    "address": "McLeod Road, Lahore",
+    "detail": "Regional",
+    "km": 0.7,
+    "lat": 31.56754,
+    "lon": 74.32494
+   },
+   {
+    "type": "Eatery",
+    "name": "Tabaq",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.7,
+    "lat": 31.56667,
+    "lon": 74.32484
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Sanai",
+    "phone": null,
+    "address": "Abbot Road, Lahore",
+    "detail": "Hotel",
+    "km": 0.8,
+    "lat": 31.56688,
+    "lon": 74.3257
+   },
+   {
+    "type": "GuestHouse",
+    "name": "King Edward's Medical University Hostel",
+    "phone": null,
+    "address": "Hall Road",
+    "detail": "Hostel",
+    "km": 0.8,
+    "lat": 31.56489,
+    "lon": 74.31931
+   },
+   {
+    "type": "GuestHouse",
+    "name": "National Hotel",
+    "phone": "+923004670685",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.8,
+    "lat": 31.567,
+    "lon": 74.32636
+   },
+   {
+    "type": "Eatery",
+    "name": "Bundu Khan",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.8,
+    "lat": 31.56546,
+    "lon": 74.31552
+   },
+   {
+    "type": "Eatery",
+    "name": "Restaurant Lahore City",
+    "phone": null,
+    "address": "Lahore",
+    "detail": "Restaurant",
+    "km": 0.8,
+    "lat": 31.56666,
+    "lon": 74.32636
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Lahore Hotel",
+    "phone": "+923126981987",
+    "address": "lahore",
+    "detail": "Hotel",
+    "km": 0.9,
+    "lat": 31.57009,
+    "lon": 74.32875
+   },
+   {
+    "type": "Eatery",
+    "name": "Waqas Biryani",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.9,
+    "lat": 31.5643,
+    "lon": 74.32072
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Shifa Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.9,
+    "lat": 31.56934,
+    "lon": 74.3286
+   },
+   {
+    "type": "Mechanic",
+    "name": "Salman Tyres Shop",
+    "phone": "+924237223904",
+    "address": null,
+    "detail": "Tyre shop",
+    "km": 0.9,
+    "lat": 31.5719,
+    "lon": 74.32919
+   },
+   {
+    "type": "Eatery",
+    "name": "Pak Tea House",
+    "phone": null,
+    "address": "MacLagan Road, Lahore",
+    "detail": "Cafe",
+    "km": 0.9,
+    "lat": 31.5675,
+    "lon": 74.31184
+   },
+   {
+    "type": "Medical",
+    "name": "Government Nawaz Sharif Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.9,
+    "lat": 31.57394,
+    "lon": 74.32962
+   },
+   {
+    "type": "Medical",
+    "name": "Malik Jalal Din Hospital",
+    "phone": null,
+    "address": "Lohari Gate Bazaar",
+    "detail": "Hospital",
+    "km": 0.9,
+    "lat": 31.57887,
+    "lon": 74.31404
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Khalid Bin Waleed Hall",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 1,
+    "lat": 31.57311,
+    "lon": 74.30981
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1,
+    "lat": 31.56614,
+    "lon": 74.32768
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al Safina",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1,
+    "lat": 31.56562,
+    "lon": 74.32724
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Gcu Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 1,
+    "lat": 31.57285,
+    "lon": 74.30959
+   },
+   {
+    "type": "GuestHouse",
+    "name": "atiq room",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 1,
+    "lat": 31.57631,
+    "lon": 74.32971
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Fazal Din & Sons",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.1,
+    "lat": 31.56299,
+    "lon": 74.31668
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Khyber Hotel/Afridi Younas",
+    "phone": null,
+    "address": "Circular Road, Lahore",
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 31.57986,
+    "lon": 74.32636
+   },
+   {
+    "type": "Mechanic",
+    "name": "Yamaha Motorcycle",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.1,
+    "lat": 31.57157,
+    "lon": 74.33142
+   },
+   {
+    "type": "GuestHouse",
+    "name": "sunny house",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 1.1,
+    "lat": 31.56224,
+    "lon": 74.31927
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel One",
+    "phone": null,
+    "address": "Chatterjee Rd, Lahore",
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 31.57436,
+    "lon": 74.30884
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.3,
+    "lat": 31.57507,
+    "lon": 74.33276
+   },
+   {
+    "type": "Mechanic",
+    "name": "New Sharif Autos",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 1.3,
+    "lat": 31.57376,
+    "lon": 74.33323
+   },
+   {
+    "type": "Police",
+    "name": "Lower Mall Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.3,
+    "lat": 31.57611,
+    "lon": 74.30742
+   },
+   {
+    "type": "Police",
+    "name": "Police Station Bhatti Gate",
+    "phone": null,
+    "address": "Lahore",
+    "detail": null,
+    "km": 1.3,
+    "lat": 31.57904,
+    "lon": 74.309
+   },
+   {
+    "type": "Medical",
+    "name": "Family Hospital",
+    "phone": null,
+    "address": "Farid Court Road, Lahore",
+    "detail": "Hospital",
+    "km": 1.4,
+    "lat": 31.561,
+    "lon": 74.31262
+   },
+   {
+    "type": "Mechanic",
+    "name": "M Yousaf Auto Repairing Works",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 1.5,
+    "lat": 31.56304,
+    "lon": 74.30806
+   },
+   {
+    "type": "Mechanic",
+    "name": "M Ashiq Auto Service & Spare Parts",
+    "phone": "0322-6749490",
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 1.5,
+    "lat": 31.56303,
+    "lon": 74.30808
+   },
+   {
+    "type": "Mechanic",
+    "name": "Auto Spare Parts",
+    "phone": "0322-4525067",
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 1.5,
+    "lat": 31.56299,
+    "lon": 74.3081
+   },
+   {
+    "type": "Medical",
+    "name": "Kazi Hospital",
+    "phone": null,
+    "address": "Temple Rd, Lahore",
+    "detail": "Hospital",
+    "km": 1.5,
+    "lat": 31.5586,
+    "lon": 74.31742
+   },
+   {
+    "type": "FuelStation",
+    "name": "Caltex",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.6,
+    "lat": 31.56655,
+    "lon": 74.33588
+   },
+   {
+    "type": "Mechanic",
+    "name": "Shahid Honda Service",
+    "phone": "0300-4427533",
+    "address": "Lytton Road, Lahore",
+    "detail": "Motorcycle repair",
+    "km": 1.7,
+    "lat": 31.55965,
+    "lon": 74.3087
+   },
+   {
+    "type": "Mechanic",
+    "name": "Sherazi Motors",
+    "phone": "0300-0277640",
+    "address": "Main Litton Road, Lahore",
+    "detail": "Car repair workshop",
+    "km": 1.9,
+    "lat": 31.55791,
+    "lon": 74.30892
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Matab ul Imran",
+    "phone": null,
+    "address": "Data Darbar Road, Lahore",
+    "detail": null,
+    "km": 1.9,
+    "lat": 31.58524,
+    "lon": 74.30656
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Linx Pharmacy",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 2,
+    "lat": 31.55691,
+    "lon": 74.30947
+   },
+   {
+    "type": "Pharmacy",
+    "name": "PAK Dawakhana",
+    "phone": null,
+    "address": "Data Darbar Road, Lahore",
+    "detail": null,
+    "km": 2,
+    "lat": 31.5856,
+    "lon": 74.30658
+   },
+   {
+    "type": "FuelStation",
+    "name": "Zoom",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 2.1,
+    "lat": 31.55485,
+    "lon": 74.31025
+   },
+   {
+    "type": "FuelStation",
+    "name": "Attock Petrol Pump",
+    "phone": null,
+    "address": "Davis Road",
+    "detail": null,
+    "km": 2.6,
+    "lat": 31.556,
+    "lon": 74.34013
+   }
+  ]
+ },
+ "Islamabad": {
+  "key": "islamabad",
+  "lat": 33.71,
+  "lon": 73.057,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Crown Plaza",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0,
+    "lat": 33.70991,
+    "lon": 73.05709
+   },
+   {
+    "type": "Eatery",
+    "name": "Kitchen Care",
+    "phone": null,
+    "address": null,
+    "detail": "Fast food",
+    "km": 0,
+    "lat": 33.70997,
+    "lon": 73.05719
+   },
+   {
+    "type": "Bank",
+    "name": "MCB Bank Limited",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0,
+    "lat": 33.70976,
+    "lon": 73.05729
+   },
+   {
+    "type": "Eatery",
+    "name": "Haleem Ghar",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.1,
+    "lat": 33.71017,
+    "lon": 73.05757
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Citi Lab",
+    "phone": null,
+    "address": "AKM Fazul Haq Road",
+    "detail": null,
+    "km": 0.1,
+    "lat": 33.70925,
+    "lon": 73.05679
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Shaukat Khanum Laboratory Collection Centre",
+    "phone": null,
+    "address": "AKM Fazul Haq Road",
+    "detail": null,
+    "km": 0.1,
+    "lat": 33.70984,
+    "lon": 73.05791
+   },
+   {
+    "type": "Mechanic",
+    "name": "Pirelli Boutique",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 0.1,
+    "lat": 33.70941,
+    "lon": 73.05637
+   },
+   {
+    "type": "Bank",
+    "name": "BankIslami",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Bank",
+    "km": 0.1,
+    "lat": 33.71034,
+    "lon": 73.0579
+   },
+   {
+    "type": "Eatery",
+    "name": "Wrap Lab Food",
+    "phone": null,
+    "address": "80, Block - E, Shop # 3A, Ground Floor, Blue Area",
+    "detail": "Fast food",
+    "km": 0.1,
+    "lat": 33.71038,
+    "lon": 73.05801
+   },
+   {
+    "type": "Bank",
+    "name": "Standard Chartered",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Bank",
+    "km": 0.1,
+    "lat": 33.71043,
+    "lon": 73.05808
+   },
+   {
+    "type": "Medical",
+    "name": "Beewell Hospital",
+    "phone": null,
+    "address": "AKM Fazul Haq Road",
+    "detail": "Hospital",
+    "km": 0.1,
+    "lat": 33.71003,
+    "lon": 73.05826
+   },
+   {
+    "type": "Eatery",
+    "name": "Dragon City Chinese",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 33.71065,
+    "lon": 73.05851
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Shaheen Chemist",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.2,
+    "lat": 33.70897,
+    "lon": 73.05547
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank Limited",
+    "phone": null,
+    "address": "Faisal Avenue",
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 33.70905,
+    "lon": 73.05539
+   },
+   {
+    "type": "Eatery",
+    "name": "Shawarma stand",
+    "phone": null,
+    "address": "Faisal Avenue",
+    "detail": "Fast food",
+    "km": 0.2,
+    "lat": 33.70892,
+    "lon": 73.0555
+   },
+   {
+    "type": "Pharmacy",
+    "name": "D.Watson Chemist",
+    "phone": null,
+    "address": "Faisal Avenue",
+    "detail": null,
+    "km": 0.2,
+    "lat": 33.70888,
+    "lon": 73.05553
+   },
+   {
+    "type": "Eatery",
+    "name": "Domino's Pizza",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 33.71108,
+    "lon": 73.05931
+   },
+   {
+    "type": "Eatery",
+    "name": "Wang Fu",
+    "phone": null,
+    "address": "AKM Fazul Haq Road",
+    "detail": "Restaurant",
+    "km": 0.3,
+    "lat": 33.71092,
+    "lon": 73.0595
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Envoy Continental Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 33.71072,
+    "lon": 73.05963
+   },
+   {
+    "type": "Eatery",
+    "name": "Subway",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Fast food",
+    "km": 0.4,
+    "lat": 33.71183,
+    "lon": 73.06061
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Bilawal Lodge Guest House",
+    "phone": null,
+    "address": "Street 32",
+    "detail": "Guest house",
+    "km": 0.4,
+    "lat": 33.71178,
+    "lon": 73.05314
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Margalla Inn",
+    "phone": null,
+    "address": "Parveen Shakir Road",
+    "detail": "Guest house",
+    "km": 0.5,
+    "lat": 33.712,
+    "lon": 73.05265
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Federal Government Teachers Hostel",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 0.5,
+    "lat": 33.70701,
+    "lon": 73.06065
+   },
+   {
+    "type": "Medical",
+    "name": "Agha Khan Laboratory Blue Area",
+    "phone": null,
+    "address": "AKM Fazul Haq Road",
+    "detail": "Clinic",
+    "km": 0.5,
+    "lat": 33.71174,
+    "lon": 73.06204
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Continental House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 0.5,
+    "lat": 33.70973,
+    "lon": 73.05145
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Belle Cottage",
+    "phone": null,
+    "address": "Street 31",
+    "detail": "Guest house",
+    "km": 0.5,
+    "lat": 33.71367,
+    "lon": 73.05323
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Capri Guest House",
+    "phone": null,
+    "address": "Street 36",
+    "detail": "Guest house",
+    "km": 0.6,
+    "lat": 33.71533,
+    "lon": 73.0564
+   },
+   {
+    "type": "Medical",
+    "name": "Chohan Eye Hospital",
+    "phone": null,
+    "address": "Street 63",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 33.70907,
+    "lon": 73.05038
+   },
+   {
+    "type": "Medical",
+    "name": "Testing Hospital Ismail",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.7,
+    "lat": 33.70409,
+    "lon": 73.05692
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Movenpick Hotel Centaurus Islamabad",
+    "phone": "+92 51 111 227 667",
+    "address": "Jinnah Avenue Secror F-8/4 Beside Centaurus Mall",
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 33.70812,
+    "lon": 73.05017
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Royal Manor",
+    "phone": null,
+    "address": "Street 30",
+    "detail": "Guest house",
+    "km": 0.7,
+    "lat": 33.71415,
+    "lon": 73.05169
+   },
+   {
+    "type": "GuestHouse",
+    "name": "CHN hotel",
+    "phone": null,
+    "address": "Street 42",
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 33.71564,
+    "lon": 73.06092
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Chateau Royale",
+    "phone": "+92512260845",
+    "address": "Street 64",
+    "detail": "Guest house",
+    "km": 0.7,
+    "lat": 33.71285,
+    "lon": 73.0499
+   },
+   {
+    "type": "Medical",
+    "name": "MEDICSi",
+    "phone": null,
+    "address": "Jinnah Avenue",
+    "detail": "Hospital",
+    "km": 0.8,
+    "lat": 33.71446,
+    "lon": 73.06356
+   },
+   {
+    "type": "Medical",
+    "name": "Pakistan Institute for Medical Sciences (PIMS)",
+    "phone": null,
+    "address": "Ibn-e-Sina Road",
+    "detail": "Hospital",
+    "km": 1.1,
+    "lat": 33.70158,
+    "lon": 73.05111
+   },
+   {
+    "type": "FuelStation",
+    "name": "Caltex",
+    "phone": null,
+    "address": "College Road",
+    "detail": null,
+    "km": 1.2,
+    "lat": 33.7205,
+    "lon": 73.05455
+   },
+   {
+    "type": "Police",
+    "name": "Rescue 15",
+    "phone": null,
+    "address": "Service Road East G8",
+    "detail": null,
+    "km": 1.2,
+    "lat": 33.6995,
+    "lon": 73.05974
+   },
+   {
+    "type": "Police",
+    "name": "Women Police Station",
+    "phone": null,
+    "address": "Rehman Baba Road",
+    "detail": null,
+    "km": 1.3,
+    "lat": 33.70523,
+    "lon": 73.06961
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": "Bhitai Road",
+    "detail": null,
+    "km": 1.3,
+    "lat": 33.72147,
+    "lon": 73.05971
+   },
+   {
+    "type": "Police",
+    "name": "Police Station Special Branch",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.3,
+    "lat": 33.70392,
+    "lon": 73.06918
+   },
+   {
+    "type": "Mechanic",
+    "name": "Pak Car AC",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.4,
+    "lat": 33.69925,
+    "lon": 73.06524
+   },
+   {
+    "type": "Mechanic",
+    "name": "Bilal Car Electrician",
+    "phone": "03345143779",
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.5,
+    "lat": 33.69964,
+    "lon": 73.06741
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total Station",
+    "phone": null,
+    "address": "Kohistan Road",
+    "detail": null,
+    "km": 1.6,
+    "lat": 33.71326,
+    "lon": 73.04026
+   },
+   {
+    "type": "Mechanic",
+    "name": "Japan Auto Workshop",
+    "phone": null,
+    "address": "Street 28",
+    "detail": "Car repair workshop",
+    "km": 1.7,
+    "lat": 33.69783,
+    "lon": 73.06866
+   },
+   {
+    "type": "Mechanic",
+    "name": "Al Madina Diesel Laboratory",
+    "phone": "03005566893",
+    "address": "Khayaban-e-Suhrwardy",
+    "detail": "Car repair workshop",
+    "km": 1.8,
+    "lat": 33.69742,
+    "lon": 73.06841
+   },
+   {
+    "type": "Mechanic",
+    "name": "Baig Autos",
+    "phone": null,
+    "address": "Street 28",
+    "detail": "Car repair workshop",
+    "km": 1.8,
+    "lat": 33.69864,
+    "lon": 73.07021
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motor Clean",
+    "phone": null,
+    "address": "Street 22",
+    "detail": "Car repair workshop",
+    "km": 2,
+    "lat": 33.69164,
+    "lon": 73.05658
+   },
+   {
+    "type": "Mechanic",
+    "name": "Nazir Automobiles",
+    "phone": null,
+    "address": "Street 14",
+    "detail": "Car repair workshop",
+    "km": 2.3,
+    "lat": 33.68947,
+    "lon": 73.05185
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": "Agha Khan Road",
+    "detail": null,
+    "km": 2.6,
+    "lat": 33.72833,
+    "lon": 73.07494
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": "School Road",
+    "detail": null,
+    "km": 3.1,
+    "lat": 33.7315,
+    "lon": 73.07854
+   },
+   {
+    "type": "FuelStation",
+    "name": "Attock Gas Station",
+    "phone": null,
+    "address": "Faiz Ahmed Faiz Road",
+    "detail": null,
+    "km": 3.3,
+    "lat": 33.68068,
+    "lon": 73.06055
+   }
+  ]
+ },
+ "Karachi": {
+  "key": "karachi",
+  "lat": 24.855,
+  "lon": 67.02,
+  "services": [
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.1,
+    "lat": 24.85599,
+    "lon": 67.01973
+   },
+   {
+    "type": "FuelStation",
+    "name": "PSO Petrol Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.1,
+    "lat": 24.85599,
+    "lon": 67.0197
+   },
+   {
+    "type": "Bank",
+    "name": "MCB Bank",
+    "phone": "021 111 000 622",
+    "address": "Preedy Street, Karachi",
+    "detail": "Bank",
+    "km": 0.1,
+    "lat": 24.85493,
+    "lon": 67.01855
+   },
+   {
+    "type": "Eatery",
+    "name": "Marhaba Foods",
+    "phone": null,
+    "address": "Court Rd, Burns Road,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 24.85674,
+    "lon": 67.01937
+   },
+   {
+    "type": "Mechanic",
+    "name": "Tawakal Motor Workshop",
+    "phone": "02132219580",
+    "address": "Burns Road, AM 4 Cheif Court Road,, Karachi",
+    "detail": "Car repair workshop",
+    "km": 0.2,
+    "lat": 24.85674,
+    "lon": 67.0192
+   },
+   {
+    "type": "Eatery",
+    "name": "Al-Hameed Restaurant",
+    "phone": null,
+    "address": "Court Rd, Burns Road,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 24.85686,
+    "lon": 67.01941
+   },
+   {
+    "type": "Eatery",
+    "name": "Abdullah Restaurant",
+    "phone": null,
+    "address": ", Court Rd, Burns Road,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 24.85684,
+    "lon": 67.01926
+   },
+   {
+    "type": "Eatery",
+    "name": "New Quetta Five Star Hotel",
+    "phone": null,
+    "address": "Court Rd, Saddar Town,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 24.85693,
+    "lon": 67.0193
+   },
+   {
+    "type": "Bank",
+    "name": "Sindh Bank",
+    "phone": null,
+    "address": "Sarwar Shaheed Rd, Karachi",
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 24.85372,
+    "lon": 67.0218
+   },
+   {
+    "type": "Mechanic",
+    "name": "Hussaini Autos and Spare Parts",
+    "phone": "03158493217",
+    "address": "AM 4, near Madina Masjid, Burns Road,, Karachi",
+    "detail": "Motorcycle repair",
+    "km": 0.2,
+    "lat": 24.85633,
+    "lon": 67.01822
+   },
+   {
+    "type": "Mechanic",
+    "name": "Wheel Care Centre",
+    "phone": "03009238519",
+    "address": "Burns Road,, Karachi",
+    "detail": "Car repair workshop",
+    "km": 0.2,
+    "lat": 24.85704,
+    "lon": 67.01914
+   },
+   {
+    "type": "Mechanic",
+    "name": "Shalimar Car Diagnostic Centre",
+    "phone": "03213825216",
+    "address": "chief, Crossing frear road, Court Rd, near masjid ahle sunnat and ahle hadees,, Karachi",
+    "detail": "Car repair workshop",
+    "km": 0.3,
+    "lat": 24.85713,
+    "lon": 67.0191
+   },
+   {
+    "type": "Eatery",
+    "name": "Abbasi Hotel",
+    "phone": null,
+    "address": "Burns Road,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.3,
+    "lat": 24.85728,
+    "lon": 67.01897
+   },
+   {
+    "type": "Eatery",
+    "name": "Chapati House",
+    "phone": "03062030280",
+    "address": ", Muhammad Bin Qasim Rd, Burns Road,, Karachi",
+    "detail": "Restaurant",
+    "km": 0.3,
+    "lat": 24.85582,
+    "lon": 67.01733
+   },
+   {
+    "type": "Eatery",
+    "name": "Al Madina cafe",
+    "phone": null,
+    "address": "Burns Road,, Karachi",
+    "detail": "Cafe",
+    "km": 0.3,
+    "lat": 24.85615,
+    "lon": 67.01746
+   },
+   {
+    "type": "Bank",
+    "name": "Habib Bank Limited",
+    "phone": "021 111-111-425",
+    "address": "Sir Ghulam Hussain Hidayat Allah Road, Karachi",
+    "detail": "Bank",
+    "km": 0.3,
+    "lat": 24.85564,
+    "lon": 67.02288
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Al Fatah clinic",
+    "phone": null,
+    "address": "Shop-06,plot-1, B-56 street no,2, near waheed nihari, Burns Road,, Karachi",
+    "detail": null,
+    "km": 0.3,
+    "lat": 24.85598,
+    "lon": 67.01722
+   },
+   {
+    "type": "Bank",
+    "name": "National Bank Of Pakistan SHC Branch",
+    "phone": null,
+    "address": "Sir Ghulam Hussain Hidayat Allah Road, Karachi",
+    "detail": "Bank",
+    "km": 0.3,
+    "lat": 24.85612,
+    "lon": 67.02288
+   },
+   {
+    "type": "Eatery",
+    "name": "Dhuwan Karahi BBQ & Fast food",
+    "phone": null,
+    "address": "56 B Zafar St, Burns Road,, Karachi",
+    "detail": "Fast food",
+    "km": 0.3,
+    "lat": 24.85625,
+    "lon": 67.01702
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": "Din Muhammad Wafai Road, Karachi",
+    "detail": null,
+    "km": 0.3,
+    "lat": 24.85308,
+    "lon": 67.02254
+   },
+   {
+    "type": "Mechanic",
+    "name": "Arif CNG",
+    "phone": null,
+    "address": "V25C+JFJ, Rambagh Quarter Rambagh Quarters,, Karachi",
+    "detail": "Car repair workshop",
+    "km": 0.5,
+    "lat": 24.85906,
+    "lon": 67.02118
+   },
+   {
+    "type": "GuestHouse",
+    "name": "KMC flat",
+    "phone": null,
+    "address": "V25C+P5G, Rambagh Quarter Rambagh Quarters,, Karachi",
+    "detail": "Hotel",
+    "km": 0.5,
+    "lat": 24.85931,
+    "lon": 67.02043
+   },
+   {
+    "type": "Medical",
+    "name": "Sobhraj Hospital KKF Service",
+    "phone": null,
+    "address": "Robson Rd, Aram Bagh,, Karachi",
+    "detail": "Hospital",
+    "km": 0.5,
+    "lat": 24.85781,
+    "lon": 67.01629
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Noor Medical",
+    "phone": null,
+    "address": "Gari Khata,, Karachi",
+    "detail": null,
+    "km": 0.5,
+    "lat": 24.85667,
+    "lon": 67.01552
+   },
+   {
+    "type": "Medical",
+    "name": "Sobraj Maternity Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.5,
+    "lat": 24.85811,
+    "lon": 67.01649
+   },
+   {
+    "type": "Medical",
+    "name": "Sobhraj Maternity Hospital",
+    "phone": null,
+    "address": "Robson Rd, Aram Bagh,, Karachi",
+    "detail": "Hospital",
+    "km": 0.5,
+    "lat": 24.85802,
+    "lon": 67.01631
+   },
+   {
+    "type": "Medical",
+    "name": "Dental store feroze",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 0.5,
+    "lat": 24.85931,
+    "lon": 67.01757
+   },
+   {
+    "type": "Mechanic",
+    "name": "M.S INTERNATIONAL",
+    "phone": null,
+    "address": "Summit Bank, Bahadur Shah Center, Rambagh Quarter Gari Khata,, Karachi",
+    "detail": "Tyre shop",
+    "km": 0.5,
+    "lat": 24.85944,
+    "lon": 67.01763
+   },
+   {
+    "type": "Mechanic",
+    "name": "Imran tyre",
+    "phone": "03002171658",
+    "address": "sardar, New Urdu Bazar, Rambagh Quarter Gari Khata,, Karachi",
+    "detail": "Tyre shop",
+    "km": 0.6,
+    "lat": 24.85939,
+    "lon": 67.01747
+   },
+   {
+    "type": "Medical",
+    "name": "Pakistan Medical & Dental Council",
+    "phone": null,
+    "address": "Clarke Street, Karachi",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 24.85722,
+    "lon": 67.02491
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Crown Inn Karachi",
+    "phone": null,
+    "address": "Clarke Street, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85832,
+    "lon": 67.02413
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Almas",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85849,
+    "lon": 67.02403
+   },
+   {
+    "type": "Mechanic",
+    "name": "Zia Spray",
+    "phone": null,
+    "address": "St No, Plot No 302 A, Am 19 Akbar Road, Saddar, Karachi",
+    "detail": "Car repair workshop",
+    "km": 0.6,
+    "lat": 24.85964,
+    "lon": 67.02237
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al Zakriya Hotel",
+    "phone": null,
+    "address": "Frere Road, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.8586,
+    "lon": 67.02402
+   },
+   {
+    "type": "GuestHouse",
+    "name": "HOTEL AL RAYYAN",
+    "phone": "02135681004",
+    "address": "Frere Road, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85849,
+    "lon": 67.02421
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al Rayyan Hotel",
+    "phone": "02135682742",
+    "address": "Sarmad Road, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85863,
+    "lon": 67.02409
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Sadar",
+    "phone": null,
+    "address": "V25F+FMR, Artillery Maidan,, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85843,
+    "lon": 67.02434
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Pak International",
+    "phone": null,
+    "address": "St Am 21, Saddar Town, Artillery Maidan,, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85856,
+    "lon": 67.02424
+   },
+   {
+    "type": "Pharmacy",
+    "name": "BestChem International",
+    "phone": null,
+    "address": "Fakhri Trade Centre, Sr-6/10 Shahrah-e-Liaquat, Aram Bagh, Karachi",
+    "detail": null,
+    "km": 0.6,
+    "lat": 24.85634,
+    "lon": 67.01437
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Allah Wala Hall",
+    "phone": null,
+    "address": "Artillery Maidan,, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85919,
+    "lon": 67.02372
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel Al Emarat",
+    "phone": null,
+    "address": "Frere Road, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85893,
+    "lon": 67.02407
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al Amarat Hotel",
+    "phone": null,
+    "address": "Frere Road, Karachi",
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85901,
+    "lon": 67.02398
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Baba-e-Homeopathy Dr. Hamid's National Homeo Stores (since 1918)",
+    "phone": null,
+    "address": "Masjid, Shahrah-e-Liaquat, opposite Arambagh Road, Aram Bagh, Karachi",
+    "detail": null,
+    "km": 0.6,
+    "lat": 24.85594,
+    "lon": 67.01414
+   },
+   {
+    "type": "GuestHouse",
+    "name": "New Palace Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 24.85931,
+    "lon": 67.02361
+   },
+   {
+    "type": "Medical",
+    "name": "MALC Headquarters - Marie Adelaide Leprosy Centre",
+    "phone": null,
+    "address": "AM-21 Marium Manzil, off Shahrah-e-Liaquat, Saddar, Karachi",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 24.85892,
+    "lon": 67.02425
+   },
+   {
+    "type": "FuelStation",
+    "name": "CNG Complex",
+    "phone": null,
+    "address": "Muhammad Ali Jinnah Rd, Rambagh Quarter Rambagh Quarters,, Karachi",
+    "detail": null,
+    "km": 0.7,
+    "lat": 24.86086,
+    "lon": 67.01797
+   },
+   {
+    "type": "FuelStation",
+    "name": "Libra CNG Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.7,
+    "lat": 24.85393,
+    "lon": 67.02686
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell Petrol Pump & Service Station",
+    "phone": "+92 (21) 111-888-222",
+    "address": "Dr. Ziauddin Road, Karachi",
+    "detail": null,
+    "km": 0.8,
+    "lat": 24.84849,
+    "lon": 67.022
+   },
+   {
+    "type": "Police",
+    "name": "Aram Bagh Traffic Police karachi",
+    "phone": null,
+    "address": ", Muhammad Ali Jinnah Rd, Nanak Wara Nanakwara,, Karachi",
+    "detail": null,
+    "km": 0.8,
+    "lat": 24.85812,
+    "lon": 67.01317
+   },
+   {
+    "type": "Police",
+    "name": "Preedy Police Station",
+    "phone": null,
+    "address": "Rambagh Quarter Rambagh Quarters,, Karachi",
+    "detail": null,
+    "km": 0.8,
+    "lat": 24.86188,
+    "lon": 67.02161
+   },
+   {
+    "type": "Police",
+    "name": "CPLC - Citizen Police",
+    "phone": null,
+    "address": "Abdullah Haroon Road, Saddar Town",
+    "detail": null,
+    "km": 0.8,
+    "lat": 24.85235,
+    "lon": 67.02775
+   }
+  ]
+ },
+ "Mohenjo-daro": {
+  "key": "mohenjo-daro",
+  "lat": 27.3252,
+  "lon": 68.1326,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Archeological Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 0.4,
+    "lat": 27.32903,
+    "lon": 68.13169
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.5,
+    "lat": 27.33801,
+    "lon": 68.1267
+   },
+   {
+    "type": "FuelStation",
+    "name": "Petrol station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 3.3,
+    "lat": 27.32201,
+    "lon": 68.0995
+   },
+   {
+    "type": "Medical",
+    "name": "BHU MARO DERA",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 14.6,
+    "lat": 27.38627,
+    "lon": 68.00223
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 14,
+    "lat": 27.44285,
+    "lon": 68.18228
+   },
+   {
+    "type": "Medical",
+    "name": "BHU Wadho Kalhoro",
+    "phone": null,
+    "address": "Qambar",
+    "detail": "Hospital",
+    "km": 19.4,
+    "lat": 27.39611,
+    "lon": 67.95271
+   },
+   {
+    "type": "Medical",
+    "name": "Gogharo",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 20.7,
+    "lat": 27.47236,
+    "lon": 68.00409
+   },
+   {
+    "type": "Medical",
+    "name": "BHU Mian Dad Chinjni",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 22.1,
+    "lat": 27.35331,
+    "lon": 67.91069
+   },
+   {
+    "type": "Medical",
+    "name": "MCHC Nasirabad",
+    "phone": null,
+    "address": "Kamber",
+    "detail": "Hospital",
+    "km": 22.4,
+    "lat": 27.38674,
+    "lon": 67.9168
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 24.4,
+    "lat": 27.1802,
+    "lon": 67.9469
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Khahawar Hotel",
+    "phone": null,
+    "address": "Station Road, Larkana",
+    "detail": "Hotel",
+    "km": 26,
+    "lat": 27.54862,
+    "lon": 68.21047
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 23,
+    "lat": 27.51757,
+    "lon": 68.04681
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Sambara Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 26,
+    "lat": 27.55042,
+    "lon": 68.2046
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Lakarna Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 26.3,
+    "lat": 27.55087,
+    "lon": 68.21186
+   },
+   {
+    "type": "FuelStation",
+    "name": "Askari CNG Station",
+    "phone": null,
+    "address": "Station Road, Larkana",
+    "detail": null,
+    "km": 26.3,
+    "lat": 27.55107,
+    "lon": 68.21173
+   },
+   {
+    "type": "Bank",
+    "name": "United Bank Limited",
+    "phone": null,
+    "address": "Station Road, Larkana",
+    "detail": "Bank",
+    "km": 26.3,
+    "lat": 27.55116,
+    "lon": 68.21185
+   },
+   {
+    "type": "Police",
+    "name": "Police Station",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": null,
+    "km": 26.4,
+    "lat": 27.54941,
+    "lon": 68.21972
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Husnain Hotel Larakna",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": "Hotel",
+    "km": 26.4,
+    "lat": 27.55025,
+    "lon": 68.21823
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Paris Inn",
+    "phone": null,
+    "address": "Station Road, Larkana",
+    "detail": "Hotel",
+    "km": 26.4,
+    "lat": 27.55197,
+    "lon": 68.21271
+   },
+   {
+    "type": "Eatery",
+    "name": "Cafe Al Abbas",
+    "phone": null,
+    "address": "Larkana - Nasirabad Road, Larkana",
+    "detail": "Cafe",
+    "km": 26.4,
+    "lat": 27.55211,
+    "lon": 68.21257
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Green Palace Hotel",
+    "phone": null,
+    "address": "Station Road, Larkana",
+    "detail": "Hotel",
+    "km": 26.5,
+    "lat": 27.55214,
+    "lon": 68.21342
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Royal City",
+    "phone": "+923313400802",
+    "address": null,
+    "detail": "Hotel",
+    "km": 26.5,
+    "lat": 27.55291,
+    "lon": 68.21285
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Samo Outaq",
+    "phone": "03003299383",
+    "address": "Samma Muhalla road Sobhodero, Sobhodero",
+    "detail": "Guest house",
+    "km": 26.6,
+    "lat": 27.30272,
+    "lon": 68.40047
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al Rahim Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 26.6,
+    "lat": 27.55325,
+    "lon": 68.21382
+   },
+   {
+    "type": "Bank",
+    "name": "MCB Bank",
+    "phone": null,
+    "address": "Bunder Road, Larkana",
+    "detail": "Bank",
+    "km": 26.6,
+    "lat": 27.55271,
+    "lon": 68.21573
+   },
+   {
+    "type": "Bank",
+    "name": "Silk Bank",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": "Bank",
+    "km": 26.6,
+    "lat": 27.55265,
+    "lon": 68.21607
+   },
+   {
+    "type": "Bank",
+    "name": "Summit Bank",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": "Bank",
+    "km": 26.6,
+    "lat": 27.5526,
+    "lon": 68.21626
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Maryam House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 26.7,
+    "lat": 27.55554,
+    "lon": 68.20874
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Bughio House Larkana",
+    "phone": null,
+    "address": "Bunder Road",
+    "detail": "Guest house",
+    "km": 26.7,
+    "lat": 27.55351,
+    "lon": 68.2165
+   },
+   {
+    "type": "Eatery",
+    "name": "Royal Taj Restaurant",
+    "phone": null,
+    "address": "Chandka Bridge, Larkana",
+    "detail": "Restaurant",
+    "km": 26.8,
+    "lat": 27.55875,
+    "lon": 68.20003
+   },
+   {
+    "type": "Eatery",
+    "name": "Marvi Restaurant and BBQ",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": "Restaurant",
+    "km": 26.9,
+    "lat": 27.55431,
+    "lon": 68.21989
+   },
+   {
+    "type": "Eatery",
+    "name": "Mehfil Tonight Larkana",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 26.9,
+    "lat": 27.55931,
+    "lon": 68.2015
+   },
+   {
+    "type": "Eatery",
+    "name": "Imran Tea Shop",
+    "phone": null,
+    "address": "Larkana Naudero Lakhi Highway, Larkana",
+    "detail": "Cafe",
+    "km": 26.9,
+    "lat": 27.55471,
+    "lon": 68.22017
+   },
+   {
+    "type": "FuelStation",
+    "name": "Rustam Ali Petroliem Service Larkana",
+    "phone": null,
+    "address": "Naudero Road, Larkana",
+    "detail": null,
+    "km": 27.4,
+    "lat": 27.55907,
+    "lon": 68.22126
+   },
+   {
+    "type": "Eatery",
+    "name": "Premi Cafe",
+    "phone": null,
+    "address": "Akil Road, Larkana",
+    "detail": "Cafe",
+    "km": 27.5,
+    "lat": 27.56037,
+    "lon": 68.21867
+   },
+   {
+    "type": "Mechanic",
+    "name": "MUGHAL CNG WORK SHOP",
+    "phone": null,
+    "address": "National Highway 5, Halani",
+    "detail": "Car repair workshop",
+    "km": 32.3,
+    "lat": 27.08874,
+    "lon": 68.32192
+   },
+   {
+    "type": "Police",
+    "name": "Police Station - kambar",
+    "phone": null,
+    "address": "Kamber",
+    "detail": null,
+    "km": 32.4,
+    "lat": 27.59263,
+    "lon": 68.00231
+   },
+   {
+    "type": "Mechanic",
+    "name": "Rizwan Motor Workshop",
+    "phone": null,
+    "address": "Sukkur Bypass link road, sukkur",
+    "detail": "Car repair workshop",
+    "km": 81.5,
+    "lat": 27.73593,
+    "lon": 68.81772
+   },
+   {
+    "type": "Mechanic",
+    "name": "Hanif Autos Oil Lubricant",
+    "phone": null,
+    "address": "Sukkur Bypass, Sukkur",
+    "detail": "Car repair workshop",
+    "km": 81.6,
+    "lat": 27.73534,
+    "lon": 68.8183
+   },
+   {
+    "type": "Mechanic",
+    "name": "Al Hyderi Autos Sukkur",
+    "phone": null,
+    "address": "Military Road, Sukkur",
+    "detail": "Car repair workshop",
+    "km": 82.2,
+    "lat": 27.70481,
+    "lon": 68.84804
+   }
+  ]
+ },
+ "Chitral & Kalash Valleys": {
+  "key": "chitral",
+  "lat": 35.8509,
+  "lon": 71.7902,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Chinar Inn",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.3,
+    "lat": 35.85145,
+    "lon": 71.78734
+   },
+   {
+    "type": "Bank",
+    "name": "MCB Bank & ATM",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.3,
+    "lat": 35.85264,
+    "lon": 71.78743
+   },
+   {
+    "type": "Police",
+    "name": "Foreigners Registration Office",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 35.85373,
+    "lon": 71.78932
+   },
+   {
+    "type": "Police",
+    "name": "Chitral Police station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.4,
+    "lat": 35.85429,
+    "lon": 71.78999
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Riverside hotel&camp",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 0.5,
+    "lat": 35.85469,
+    "lon": 71.7939
+   },
+   {
+    "type": "Bank",
+    "name": "The FIrst Microfinance Bank Ltd",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.6,
+    "lat": 35.856,
+    "lon": 71.78854
+   },
+   {
+    "type": "Eatery",
+    "name": "Kashif Fast Food",
+    "phone": null,
+    "address": null,
+    "detail": "Fast food",
+    "km": 0.6,
+    "lat": 35.84634,
+    "lon": 71.78674
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Al-farooq hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 35.85568,
+    "lon": 71.78721
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Terichmir",
+    "phone": "0943 414545",
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.6,
+    "lat": 35.85615,
+    "lon": 71.78846
+   },
+   {
+    "type": "FuelStation",
+    "name": "Attock",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.6,
+    "lat": 35.85569,
+    "lon": 71.78636
+   },
+   {
+    "type": "Mechanic",
+    "name": "Baboo Morocycle Repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 0.8,
+    "lat": 35.85696,
+    "lon": 71.78637
+   },
+   {
+    "type": "Bank",
+    "name": "ABL",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.8,
+    "lat": 35.85715,
+    "lon": 71.78666
+   },
+   {
+    "type": "Eatery",
+    "name": "Rihan Restaurant (Pitragemyan Hotel)",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.8,
+    "lat": 35.85715,
+    "lon": 71.78659
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Dreamland hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.8,
+    "lat": 35.85753,
+    "lon": 71.78652
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1,
+    "lat": 35.8596,
+    "lon": 71.78822
+   },
+   {
+    "type": "GuestHouse",
+    "name": "PTDC Motel",
+    "phone": null,
+    "address": null,
+    "detail": "Motel",
+    "km": 1,
+    "lat": 35.85959,
+    "lon": 71.78766
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Chitral Inn",
+    "phone": "+92943413299",
+    "address": "Polo Ground Road, Chitral",
+    "detail": "Hotel",
+    "km": 1.2,
+    "lat": 35.84214,
+    "lon": 71.78311
+   },
+   {
+    "type": "Medical",
+    "name": "Dr. Tamara Kamal Clinic",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 2.4,
+    "lat": 35.82955,
+    "lon": 71.78772
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.2,
+    "lat": 35.85177,
+    "lon": 71.78862
+   },
+   {
+    "type": "Police",
+    "name": "Police",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 3.9,
+    "lat": 35.88542,
+    "lon": 71.79752
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.6,
+    "lat": 35.86566,
+    "lon": 71.78849
+   },
+   {
+    "type": "FuelStation",
+    "name": "PSO",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 8.2,
+    "lat": 35.77782,
+    "lon": 71.77626
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Camp site no water",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 9,
+    "lat": 35.9058,
+    "lon": 71.71726
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Camp site, small",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 9,
+    "lat": 35.91531,
+    "lon": 71.73012
+   },
+   {
+    "type": "Medical",
+    "name": "BHU Broze",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 11.4,
+    "lat": 35.74885,
+    "lon": 71.78542
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Saifullah Jan Guesthouse",
+    "phone": "00923475652230",
+    "address": null,
+    "detail": "Hotel",
+    "km": 12.2,
+    "lat": 35.77575,
+    "lon": 71.69088
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Yasir guest house",
+    "phone": "+923475652230",
+    "address": null,
+    "detail": "Hotel",
+    "km": 12.3,
+    "lat": 35.7759,
+    "lon": 71.69002
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Kalash Home Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 12.4,
+    "lat": 35.77159,
+    "lon": 71.69409
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": "Domoon",
+    "detail": "Clinic",
+    "km": 11.7,
+    "lat": 35.74576,
+    "lon": 71.79499
+   },
+   {
+    "type": "Eatery",
+    "name": "Arizon Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 18.4,
+    "lat": 35.70309,
+    "lon": 71.69764
+   },
+   {
+    "type": "Eatery",
+    "name": "PTDC Hotel",
+    "phone": null,
+    "address": "Bamburait Valley Road",
+    "detail": "Restaurant",
+    "km": 19.1,
+    "lat": 35.6992,
+    "lon": 71.6903
+   },
+   {
+    "type": "Eatery",
+    "name": "Benazir Hotel",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 19.2,
+    "lat": 35.6994,
+    "lon": 71.68912
+   },
+   {
+    "type": "Eatery",
+    "name": "Zahid Kalash Hotel",
+    "phone": null,
+    "address": "Bamburait Valley Road, Bamburait",
+    "detail": "Restaurant",
+    "km": 19.2,
+    "lat": 35.6992,
+    "lon": 71.68934
+   },
+   {
+    "type": "Eatery",
+    "name": "Alexander Hotel",
+    "phone": null,
+    "address": "Bamburait Valley Road, Chitral",
+    "detail": "Restaurant",
+    "km": 19.2,
+    "lat": 35.69912,
+    "lon": 71.68761
+   },
+   {
+    "type": "Eatery",
+    "name": "Hotel",
+    "phone": null,
+    "address": "Bamburait Valley, Chitral",
+    "detail": "Regional",
+    "km": 19.4,
+    "lat": 35.69945,
+    "lon": 71.68418
+   },
+   {
+    "type": "Mechanic",
+    "name": "Mian Bike Repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 23.2,
+    "lat": 36.05852,
+    "lon": 71.81809
+   },
+   {
+    "type": "Mechanic",
+    "name": "Imran Bike Repair",
+    "phone": null,
+    "address": null,
+    "detail": "Motorcycle repair",
+    "km": 24,
+    "lat": 36.06576,
+    "lon": 71.82079
+   },
+   {
+    "type": "Medical",
+    "name": "Basic Health Unit Kesu",
+    "phone": null,
+    "address": "Kesu Deh",
+    "detail": "Clinic",
+    "km": 24.7,
+    "lat": 35.62871,
+    "lon": 71.79327
+   },
+   {
+    "type": "Medical",
+    "name": "Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 25.1,
+    "lat": 35.99694,
+    "lon": 71.57757
+   },
+   {
+    "type": "Mechanic",
+    "name": "Mehboob Mechanic",
+    "phone": "03495446831",
+    "address": "N-95 National Highway",
+    "detail": "Car repair workshop",
+    "km": 103.8,
+    "lat": 35.14261,
+    "lon": 72.53782
+   }
+  ]
+ },
+ "Gwadar": {
+  "key": "gwadar",
+  "lat": 25.1216,
+  "lon": 62.3254,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Sadaf Resorts",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.7,
+    "lat": 25.1259,
+    "lon": 62.31991
+   },
+   {
+    "type": "Eatery",
+    "name": "Dhaka Food Point",
+    "phone": null,
+    "address": null,
+    "detail": "Burger, friture",
+    "km": 0.8,
+    "lat": 25.12398,
+    "lon": 62.31835
+   },
+   {
+    "type": "Medical",
+    "name": "Civil Hospital Gwadar",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.5,
+    "lat": 25.1347,
+    "lon": 62.322
+   },
+   {
+    "type": "Medical",
+    "name": "Shifa-Jah Pakistan Navy-GPA Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.8,
+    "lat": 25.10515,
+    "lon": 62.32775
+   },
+   {
+    "type": "Eatery",
+    "name": "Hotel Marjan",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 2,
+    "lat": 25.10337,
+    "lon": 62.32535
+   },
+   {
+    "type": "Eatery",
+    "name": "Ameer Hamza Dhaba",
+    "phone": "03403060328",
+    "address": null,
+    "detail": "Restaurant",
+    "km": 2.1,
+    "lat": 25.14021,
+    "lon": 62.32595
+   },
+   {
+    "type": "Eatery",
+    "name": "Gwader Restaurant",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 3,
+    "lat": 25.14787,
+    "lon": 62.31896
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car repair workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1,
+    "lat": 25.11333,
+    "lon": 62.32791
+   },
+   {
+    "type": "Police",
+    "name": "Gwadar Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 7.4,
+    "lat": 25.18751,
+    "lon": 62.33803
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Royal Resort",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 8.9,
+    "lat": 25.20067,
+    "lon": 62.34169
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 107,
+    "lat": 25.29644,
+    "lon": 63.37118
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 116.3,
+    "lat": 25.27269,
+    "lon": 63.46877
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 121.8,
+    "lat": 25.99332,
+    "lon": 63.05995
+   }
+  ]
+ },
+ "Hingol National Park": {
+  "key": "hingol",
+  "lat": 25.4454,
+  "lon": 65.5455,
+  "services": [
+   {
+    "type": "GuestHouse",
+    "name": "Baloch Beach Resort",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 10.1,
+    "lat": 25.39135,
+    "lon": 65.46409
+   },
+   {
+    "type": "Eatery",
+    "name": "Kund Malir Hotel For Breakfast and Lunch",
+    "phone": null,
+    "address": "9FR6+WC4, Kund Malir, Las Bela, Balochistan,",
+    "detail": "Kebab, fish",
+    "km": 10.3,
+    "lat": 25.39207,
+    "lon": 65.46133
+   },
+   {
+    "type": "GuestHouse",
+    "name": "SAPAT BEACH",
+    "phone": null,
+    "address": null,
+    "detail": "Camp site",
+    "km": 13.8,
+    "lat": 25.35608,
+    "lon": 65.64138
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 23.8,
+    "lat": 25.51434,
+    "lon": 65.76988
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 97.4,
+    "lat": 25.25327,
+    "lon": 64.59951
+   },
+   {
+    "type": "Medical",
+    "name": "Mohammad Maternity Home",
+    "phone": null,
+    "address": "RCD Highway, Balochistan",
+    "detail": "Hospital",
+    "km": 112.6,
+    "lat": 25.38858,
+    "lon": 66.66453
+   },
+   {
+    "type": "FuelStation",
+    "name": "Rind Winder Petroleum Services",
+    "phone": null,
+    "address": "RCD Highway, Balochistan",
+    "detail": null,
+    "km": 112.8,
+    "lat": 25.36834,
+    "lon": 66.66503
+   },
+   {
+    "type": "FuelStation",
+    "name": "Petrol-Diesel",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 116.9,
+    "lat": 25.95283,
+    "lon": 66.56734
+   },
+   {
+    "type": "Medical",
+    "name": "Pathri Wala Peer MOHAMMAD RAHEEM",
+    "phone": null,
+    "address": "RCD Highway, Balochistan",
+    "detail": "Hospital",
+    "km": 127.7,
+    "lat": 25.15392,
+    "lon": 66.77443
+   }
+  ]
+ },
+ "Cholistan Desert": {
+  "key": "cholistan",
+  "lat": 29.395,
+  "lon": 71.683,
+  "services": [
+   {
+    "type": "Bank",
+    "name": "Allied Bank",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": "Bank",
+    "km": 0.1,
+    "lat": 29.39392,
+    "lon": 71.68297
+   },
+   {
+    "type": "Bank",
+    "name": "First Women Bank Ltd",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 29.39364,
+    "lon": 71.6829
+   },
+   {
+    "type": "Bank",
+    "name": "Askari Bank",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 29.39327,
+    "lon": 71.68283
+   },
+   {
+    "type": "Bank",
+    "name": "MCB Bank",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 29.39671,
+    "lon": 71.68343
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Pak Continental Hotel",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": "Hotel",
+    "km": 0.2,
+    "lat": 29.39308,
+    "lon": 71.68282
+   },
+   {
+    "type": "Pharmacy",
+    "name": "New National Medical Store",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": null,
+    "km": 0.4,
+    "lat": 29.39156,
+    "lon": 71.68251
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Asif Medical Store",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": null,
+    "km": 0.4,
+    "lat": 29.39148,
+    "lon": 71.68251
+   },
+   {
+    "type": "Eatery",
+    "name": "Khans",
+    "phone": null,
+    "address": "Circular Rd, Bahawalpur",
+    "detail": "Restaurant",
+    "km": 0.4,
+    "lat": 29.39112,
+    "lon": 71.68228
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Citi Pharmacy",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": null,
+    "km": 0.5,
+    "lat": 29.39083,
+    "lon": 71.68003
+   },
+   {
+    "type": "Medical",
+    "name": "Women Hospital",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 29.39422,
+    "lon": 71.67725
+   },
+   {
+    "type": "Medical",
+    "name": "Bahawal Victoria Hospital",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 29.38983,
+    "lon": 71.68189
+   },
+   {
+    "type": "Medical",
+    "name": "Department Of Accidents And Emergency BVH",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 29.38977,
+    "lon": 71.68073
+   },
+   {
+    "type": "Medical",
+    "name": "Gyane ward 1",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.6,
+    "lat": 29.38955,
+    "lon": 71.68475
+   },
+   {
+    "type": "Police",
+    "name": "Police Club",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.7,
+    "lat": 29.40099,
+    "lon": 71.68417
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Captain  Paye",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 0.7,
+    "lat": 29.4003,
+    "lon": 71.67888
+   },
+   {
+    "type": "Eatery",
+    "name": "Doner Fast Food",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 0.8,
+    "lat": 29.39066,
+    "lon": 71.67643
+   },
+   {
+    "type": "Eatery",
+    "name": "Burger House",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 0.8,
+    "lat": 29.39067,
+    "lon": 71.67634
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Legends House",
+    "phone": null,
+    "address": null,
+    "detail": "Hostel",
+    "km": 0.8,
+    "lat": 29.39114,
+    "lon": 71.67576
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Malik Hotel",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 0.8,
+    "lat": 29.39066,
+    "lon": 71.67596
+   },
+   {
+    "type": "GuestHouse",
+    "name": "PTDC Motel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 0.8,
+    "lat": 29.39115,
+    "lon": 71.69055
+   },
+   {
+    "type": "Eatery",
+    "name": "Baba Nasir Chawal",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 0.9,
+    "lat": 29.38787,
+    "lon": 71.68738
+   },
+   {
+    "type": "Police",
+    "name": "Kotwali Police Station",
+    "phone": null,
+    "address": "Bund Road (AAM-O-Khas), Bahawalpur",
+    "detail": null,
+    "km": 1,
+    "lat": 29.40128,
+    "lon": 71.67559
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Fatima Jinnah Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1,
+    "lat": 29.38684,
+    "lon": 71.67828
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Iqbal Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 29.3865,
+    "lon": 71.67695
+   },
+   {
+    "type": "Eatery",
+    "name": "Luxury Hotel & Restaurant",
+    "phone": null,
+    "address": "Circular Rd, BAHAWALPUR",
+    "detail": "Restaurant",
+    "km": 1.1,
+    "lat": 29.39121,
+    "lon": 71.672
+   },
+   {
+    "type": "Eatery",
+    "name": "Al Maida",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 1.2,
+    "lat": 29.39072,
+    "lon": 71.67212
+   },
+   {
+    "type": "Eatery",
+    "name": "Mashallah Milk Shake & Fruit Chat",
+    "phone": null,
+    "address": "Ahmedpur Road, BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 1.2,
+    "lat": 29.39131,
+    "lon": 71.67146
+   },
+   {
+    "type": "FuelStation",
+    "name": "Rehman CNG",
+    "phone": null,
+    "address": "Bahawalpur",
+    "detail": null,
+    "km": 1.2,
+    "lat": 29.38683,
+    "lon": 71.69122
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": "Ahmedpur Road, BAHAWALPUR",
+    "detail": null,
+    "km": 1.2,
+    "lat": 29.39139,
+    "lon": 71.67115
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Faisal Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1.2,
+    "lat": 29.38534,
+    "lon": 71.67678
+   },
+   {
+    "type": "Eatery",
+    "name": "Madina Juice Corner",
+    "phone": null,
+    "address": "Ahmedpur Road, BAHAWALPUR",
+    "detail": "Fast food",
+    "km": 1.3,
+    "lat": 29.39098,
+    "lon": 71.6708
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Ateeq Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1.3,
+    "lat": 29.38482,
+    "lon": 71.67682
+   },
+   {
+    "type": "FuelStation",
+    "name": "Army",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": null,
+    "km": 1.3,
+    "lat": 29.40611,
+    "lon": 71.67871
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Johar Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1.3,
+    "lat": 29.38444,
+    "lon": 71.67665
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Neelam Medical Hall",
+    "phone": null,
+    "address": "Fauji Basti Chowk Yazman Road Bahawalpur",
+    "detail": null,
+    "km": 1.4,
+    "lat": 29.38487,
+    "lon": 71.69073
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Ghazal Hall",
+    "phone": null,
+    "address": "BAHAWALPUR",
+    "detail": "Hotel",
+    "km": 1.4,
+    "lat": 29.38362,
+    "lon": 71.67682
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Eden Hotel",
+    "phone": null,
+    "address": "Model Town Rd, Bahawalpur",
+    "detail": "Hotel",
+    "km": 1.6,
+    "lat": 29.40709,
+    "lon": 71.67331
+   },
+   {
+    "type": "Medical",
+    "name": "Sadia Tariq Clinic",
+    "phone": null,
+    "address": "Model Town Rd, Bahawalpur",
+    "detail": "Clinic",
+    "km": 1.7,
+    "lat": 29.40728,
+    "lon": 71.67265
+   },
+   {
+    "type": "Medical",
+    "name": "Bahawalpur Hospital",
+    "phone": null,
+    "address": "Model Town Rd, Bahawalpur",
+    "detail": "Hospital",
+    "km": 1.7,
+    "lat": 29.4062,
+    "lon": 71.67084
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": "Gulzar Sadiq Rd, BAHAWALPUR",
+    "detail": null,
+    "km": 1.7,
+    "lat": 29.39426,
+    "lon": 71.66515
+   },
+   {
+    "type": "Mechanic",
+    "name": "Ishaq motor work shop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.7,
+    "lat": 29.39493,
+    "lon": 71.66511
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total",
+    "phone": null,
+    "address": "Multan Rd, Bahawalpur",
+    "detail": null,
+    "km": 1.7,
+    "lat": 29.40874,
+    "lon": 71.67426
+   },
+   {
+    "type": "Mechanic",
+    "name": "Bukhari tyre shop",
+    "phone": null,
+    "address": null,
+    "detail": "Tyre shop",
+    "km": 1.7,
+    "lat": 29.39427,
+    "lon": 71.66497
+   },
+   {
+    "type": "FuelStation",
+    "name": "TOTAL PARCO",
+    "phone": null,
+    "address": "Ghaznavi Road, BAHAWALPUR",
+    "detail": null,
+    "km": 1.8,
+    "lat": 29.39439,
+    "lon": 71.66463
+   },
+   {
+    "type": "Police",
+    "name": "Cantt Police Station",
+    "phone": null,
+    "address": "Ghaznavi Road, BAHAWALPUR",
+    "detail": null,
+    "km": 2,
+    "lat": 29.39473,
+    "lon": 71.6628
+   },
+   {
+    "type": "Mechanic",
+    "name": "Balouch Tractor House",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 34.3,
+    "lat": 29.63536,
+    "lon": 71.90454
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car repair workshop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 51.5,
+    "lat": 29.14503,
+    "lon": 71.23655
+   }
+  ]
+ },
+ "Multan": {
+  "key": "multan",
+  "lat": 30.1988,
+  "lon": 71.4679,
+  "services": [
+   {
+    "type": "Bank",
+    "name": "Bank of Punjab",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.2,
+    "lat": 30.19923,
+    "lon": 71.46971
+   },
+   {
+    "type": "Medical",
+    "name": "Civil Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.2,
+    "lat": 30.1972,
+    "lon": 71.4672
+   },
+   {
+    "type": "Eatery",
+    "name": "Naveed Biryani House",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 0.2,
+    "lat": 30.19944,
+    "lon": 71.47003
+   },
+   {
+    "type": "Police",
+    "name": "Kotwali Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 30.20061,
+    "lon": 71.46957
+   },
+   {
+    "type": "Eatery",
+    "name": "DomEno Pizza",
+    "phone": null,
+    "address": null,
+    "detail": "Pizza",
+    "km": 0.3,
+    "lat": 30.19704,
+    "lon": 71.46615
+   },
+   {
+    "type": "FuelStation",
+    "name": "Al Rehman CNG Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 30.19995,
+    "lon": 71.47079
+   },
+   {
+    "type": "FuelStation",
+    "name": "CNG",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 30.19996,
+    "lon": 71.47079
+   },
+   {
+    "type": "Police",
+    "name": "Fatima Jinnah Hospital",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.3,
+    "lat": 30.19659,
+    "lon": 71.46549
+   },
+   {
+    "type": "Police",
+    "name": "Chahelek Police Station",
+    "phone": null,
+    "address": "Kacheri Rd",
+    "detail": null,
+    "km": 0.5,
+    "lat": 30.20084,
+    "lon": 71.46379
+   },
+   {
+    "type": "Medical",
+    "name": "Ansari Clinic",
+    "phone": null,
+    "address": null,
+    "detail": "Clinic",
+    "km": 0.6,
+    "lat": 30.19544,
+    "lon": 71.46365
+   },
+   {
+    "type": "Medical",
+    "name": "Mashallah Clinic",
+    "phone": null,
+    "address": "Babar chowk",
+    "detail": "Clinic",
+    "km": 0.6,
+    "lat": 30.19982,
+    "lon": 71.46189
+   },
+   {
+    "type": "Bank",
+    "name": "Meezan Bank",
+    "phone": null,
+    "address": null,
+    "detail": "Bank",
+    "km": 0.6,
+    "lat": 30.19584,
+    "lon": 71.4736
+   },
+   {
+    "type": "Medical",
+    "name": "Children Health Complax",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 0.7,
+    "lat": 30.1961,
+    "lon": 71.46186
+   },
+   {
+    "type": "Medical",
+    "name": "Akhter Sultana Memorial Hospital",
+    "phone": null,
+    "address": "Kacheri Rd",
+    "detail": "Hospital",
+    "km": 0.7,
+    "lat": 30.2024,
+    "lon": 71.46162
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle Plaza",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 0.8,
+    "lat": 30.19665,
+    "lon": 71.47587
+   },
+   {
+    "type": "Bank",
+    "name": "United Bank Limited",
+    "phone": null,
+    "address": "Bakkar Mandi Road",
+    "detail": "Bank",
+    "km": 0.9,
+    "lat": 30.2067,
+    "lon": 71.47048
+   },
+   {
+    "type": "Eatery",
+    "name": "Daulat Gate Ice Cream",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1,
+    "lat": 30.19788,
+    "lon": 71.47866
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Shezan Hotel",
+    "phone": null,
+    "address": "Kacheri Rd",
+    "detail": "Hotel",
+    "km": 1.1,
+    "lat": 30.20431,
+    "lon": 71.45894
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.1,
+    "lat": 30.208,
+    "lon": 71.4634
+   },
+   {
+    "type": "Eatery",
+    "name": "Pizza Track",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.1,
+    "lat": 30.20442,
+    "lon": 71.45813
+   },
+   {
+    "type": "Eatery",
+    "name": "Lasani Fried Chicken",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.1,
+    "lat": 30.208,
+    "lon": 71.46248
+   },
+   {
+    "type": "Bank",
+    "name": "Standard Chartered",
+    "phone": null,
+    "address": "LMQ Rd",
+    "detail": "Bank",
+    "km": 1.2,
+    "lat": 30.2086,
+    "lon": 71.47189
+   },
+   {
+    "type": "Eatery",
+    "name": "Chaman Ice Cream Parlor",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.2,
+    "lat": 30.19751,
+    "lon": 71.48014
+   },
+   {
+    "type": "Medical",
+    "name": "clinic of Hakim furqan dorani",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 1.2,
+    "lat": 30.20761,
+    "lon": 71.475
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.2,
+    "lat": 30.19799,
+    "lon": 71.48046
+   },
+   {
+    "type": "FuelStation",
+    "name": "Petrol Pump",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.2,
+    "lat": 30.20983,
+    "lon": 71.46596
+   },
+   {
+    "type": "FuelStation",
+    "name": "Total CNG",
+    "phone": null,
+    "address": "Bosan Rd",
+    "detail": null,
+    "km": 1.3,
+    "lat": 30.20987,
+    "lon": 71.47182
+   },
+   {
+    "type": "Mechanic",
+    "name": "Toyota City Motors",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.3,
+    "lat": 30.19459,
+    "lon": 71.45521
+   },
+   {
+    "type": "Eatery",
+    "name": "Shangrilla Cuisine",
+    "phone": null,
+    "address": null,
+    "detail": "Restaurant",
+    "km": 1.4,
+    "lat": 30.21058,
+    "lon": 71.4719
+   },
+   {
+    "type": "Eatery",
+    "name": "Taj Hotel",
+    "phone": null,
+    "address": "Abdali Rd",
+    "detail": "Restaurant",
+    "km": 1.4,
+    "lat": 30.19404,
+    "lon": 71.45439
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Sindbad",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 30.20113,
+    "lon": 71.4527
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Ramada Hotel",
+    "phone": null,
+    "address": "Abdali Rd",
+    "detail": "Hotel",
+    "km": 1.5,
+    "lat": 30.1938,
+    "lon": 71.45321
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Agha Khan Lab",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.8,
+    "lat": 30.20249,
+    "lon": 71.44999
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Doctors Hostel",
+    "phone": null,
+    "address": "Abdali Rd",
+    "detail": "Hotel",
+    "km": 1.8,
+    "lat": 30.19322,
+    "lon": 71.45064
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Ghauri Labs",
+    "phone": null,
+    "address": "Old BWP Rd",
+    "detail": null,
+    "km": 1.8,
+    "lat": 30.19952,
+    "lon": 71.44924
+   },
+   {
+    "type": "Mechanic",
+    "name": "Auto Plaza",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 1.8,
+    "lat": 30.19019,
+    "lon": 71.4519
+   },
+   {
+    "type": "Pharmacy",
+    "name": "Shahab Labs",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 1.9,
+    "lat": 30.20303,
+    "lon": 71.44853
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Hotel LA Flora Multan",
+    "phone": "0614584703",
+    "address": "Khanewal Road",
+    "detail": "Hotel",
+    "km": 2,
+    "lat": 30.21084,
+    "lon": 71.4827
+   },
+   {
+    "type": "Mechanic",
+    "name": "Nissan Showroom",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 2.2,
+    "lat": 30.18788,
+    "lon": 71.44877
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Tariq Hall",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.2,
+    "lat": 30.20489,
+    "lon": 71.44568
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Bhutta Hall",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.2,
+    "lat": 30.2053,
+    "lon": 71.44583
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Executive Guest House",
+    "phone": null,
+    "address": null,
+    "detail": "Guest house",
+    "km": 2.3,
+    "lat": 30.19741,
+    "lon": 71.44446
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Ibn Sina",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.3,
+    "lat": 30.20545,
+    "lon": 71.44519
+   },
+   {
+    "type": "Mechanic",
+    "name": "Honda Breez",
+    "phone": null,
+    "address": "Abdali Rd",
+    "detail": "Car repair workshop",
+    "km": 2.3,
+    "lat": 30.1918,
+    "lon": 71.44529
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Nursing Hostel",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.3,
+    "lat": 30.20064,
+    "lon": 71.44375
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Iqbal Hall",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.4,
+    "lat": 30.20573,
+    "lon": 71.44439
+   },
+   {
+    "type": "GuestHouse",
+    "name": "Executive Lodges",
+    "phone": null,
+    "address": null,
+    "detail": "Hotel",
+    "km": 2.5,
+    "lat": 30.21631,
+    "lon": 71.48353
+   },
+   {
+    "type": "Mechanic",
+    "name": "Hyundai",
+    "phone": null,
+    "address": "Khanewal Rd",
+    "detail": "Car repair workshop",
+    "km": 3,
+    "lat": 30.2094,
+    "lon": 71.49675
+   },
+   {
+    "type": "Mechanic",
+    "name": "Toyota Multan",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 5.1,
+    "lat": 30.24214,
+    "lon": 71.48407
+   },
+   {
+    "type": "Mechanic",
+    "name": "Changan Multan Motors",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 8.6,
+    "lat": 30.22632,
+    "lon": 71.55162
+   }
+  ]
+ },
+ "Ziarat": {
+  "key": "ziarat",
+  "lat": 30.3827,
+  "lon": 67.7252,
+  "services": [
+   {
+    "type": "Police",
+    "name": "Police Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 0.2,
+    "lat": 30.38374,
+    "lon": 67.72313
+   },
+   {
+    "type": "Medical",
+    "name": "Labour Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 36.6,
+    "lat": 30.10625,
+    "lon": 67.93233
+   },
+   {
+    "type": "Medical",
+    "name": "Medical centre",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 59.5,
+    "lat": 30.34458,
+    "lon": 68.34367
+   },
+   {
+    "type": "FuelStation",
+    "name": "PSO Patrol Pump",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 68.9,
+    "lat": 30.21061,
+    "lon": 67.03596
+   },
+   {
+    "type": "Medical",
+    "name": "Civil Hospital",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 69.2,
+    "lat": 29.86237,
+    "lon": 67.33125
+   },
+   {
+    "type": "Medical",
+    "name": "CMH Quetta",
+    "phone": null,
+    "address": null,
+    "detail": "Hospital",
+    "km": 69.3,
+    "lat": 30.21472,
+    "lon": 67.03022
+   },
+   {
+    "type": "FuelStation",
+    "name": "Pakistan State Oil",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 70.3,
+    "lat": 30.69478,
+    "lon": 68.36335
+   },
+   {
+    "type": "FuelStation",
+    "name": "Fuel Station",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 70.4,
+    "lat": 29.85863,
+    "lon": 67.31524
+   },
+   {
+    "type": "FuelStation",
+    "name": "Shell",
+    "phone": null,
+    "address": null,
+    "detail": null,
+    "km": 70.9,
+    "lat": 30.69063,
+    "lon": 68.37339
+   },
+   {
+    "type": "Mechanic",
+    "name": "Autos",
+    "phone": null,
+    "address": "Quetta",
+    "detail": "Motorcycle repair",
+    "km": 72.6,
+    "lat": 30.21239,
+    "lon": 66.99548
+   },
+   {
+    "type": "Mechanic",
+    "name": "Car Garages",
+    "phone": null,
+    "address": "Jan Muhammad Road, Quetta",
+    "detail": "Car repair workshop",
+    "km": 73.2,
+    "lat": 30.17958,
+    "lon": 66.9997
+   },
+   {
+    "type": "Mechanic",
+    "name": "Zarghoon Market",
+    "phone": null,
+    "address": "Double Road, Quetta",
+    "detail": "Car repair workshop",
+    "km": 73.3,
+    "lat": 30.18028,
+    "lon": 66.99882
+   },
+   {
+    "type": "Mechanic",
+    "name": "Motorcycle repairer shop",
+    "phone": null,
+    "address": null,
+    "detail": "Car repair workshop",
+    "km": 75.9,
+    "lat": 30.18331,
+    "lon": 66.96879
+   }
+  ]
+ }
+}

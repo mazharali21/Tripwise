@@ -1,27 +1,94 @@
-﻿@page "/admin/dashboard"
+@page "/"
+@using TripWise.Domain
 @using TripWise.Web.Components.Admin.Layout
 @layout AdminLayout
+@inject AdminCatalogService Admin
 
 <PageTitle>Admin Dashboard | TripWise</PageTitle>
 
-<div class="dashboard-container">
+<h1 class="mb-1">Platform overview</h1>
+<p class="tw-small mb-4">What travelers can see on TripWise right now.</p>
 
-    <div class="dashboard-header">
-        <div>
-            <h1>Dashboard</h1>
-            <p>Welcome back to TripWise administration.</p>
+<div class="row g-3 mb-4">
+    @foreach (var stat in Statistics)
+    {
+        <div class="col-6 col-xl-3">
+            <a href="/@stat.Module" class="tw-panel d-block text-decoration-none text-reset">
+                <span class="tw-stat-icon"><i class="bi @stat.Icon"></i></span>
+                <div class="tw-stat-value">@counts.GetValueOrDefault(stat.Module)</div>
+                <div class="tw-small">@stat.Label</div>
+            </a>
         </div>
-    </div>
-
-    <div class="dashboard-content">
-
-        <h3>Overview</h3>
-
-        <p>
-            Manage destinations, hotels, restaurants,
-            attractions and TripWise users from here.
-        </p>
-
-    </div>
-
+    }
 </div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <section class="tw-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 fw-semibold mb-0">Newest destinations</h2><a href="/destinations" class="small text-decoration-none">Manage</a></div>
+            @if (destinations.Count == 0) { <p class="tw-small mb-0">No destinations have been added.</p> }
+            @foreach (var destination in destinations)
+            {
+                <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                    <PlaceImage Url="@destination.ImageUrl" Class="tw-thumb" Icon="bi-geo-alt" />
+                    <div><strong class="d-block small">@destination.Name</strong><span class="tw-small">@destination.Region</span></div>
+                </div>
+            }
+        </section>
+    </div>
+    <div class="col-xl-6">
+        <section class="tw-panel">
+            <h2 class="h6 fw-semibold mb-3">Newest listings</h2>
+            @if (items.Count == 0) { <p class="tw-small mb-0">No listings have been added.</p> }
+            @foreach (var item in items)
+            {
+                <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                    <PlaceImage Url="@item.ImageUrl" Class="tw-thumb" />
+                    <div class="flex-grow-1"><strong class="d-block small">@item.Name</strong><span class="tw-small">@item.Destination.Name</span></div>
+                    <span class="tw-category-badge">@(item is Transportation ? "Transport" : item.GetType().Name)</span>
+                </div>
+            }
+        </section>
+    </div>
+    <div class="col-12">
+        <section class="tw-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 fw-semibold mb-0">Recent registrations</h2><a href="/users" class="small text-decoration-none">Manage</a></div>
+            @foreach (var user in users)
+            {
+                var name = $"{user.FirstName} {user.LastName}".Trim();
+                <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                    <span class="tw-avatar">@ClaimsPrincipalExtensions.InitialsOf(name)</span>
+                    <div class="flex-grow-1"><strong class="d-block small">@name</strong><span class="tw-small">@user.Email</span></div>
+                    <span class="tw-small">@user.CreatedAt.ToString("dd MMM yyyy")</span>
+                </div>
+            }
+        </section>
+    </div>
+</div>
+
+@code {
+    private static readonly (string Module, string Label, string Icon)[] Statistics =
+    [
+        ("destinations", "Destinations", "bi-geo-alt"),
+        ("hotels", "Hotels", "bi-building"),
+        ("restaurants", "Restaurants", "bi-cup-hot"),
+        ("attractions", "Attractions", "bi-camera"),
+        ("transportation", "Transport options", "bi-bus-front"),
+        ("activities", "Activities", "bi-compass"),
+        ("categories", "Categories", "bi-tags"),
+        ("users", "Registered users", "bi-people")
+    ];
+
+    private Dictionary<string, int> counts = [];
+    private List<Destination> destinations = [];
+    private List<TravelCatalogItem> items = [];
+    private List<ApplicationUser> users = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        counts = await Admin.GetCountsAsync();
+        destinations = await Admin.GetRecentDestinationsAsync(5);
+        items = await Admin.GetRecentItemsAsync(5);
+        users = await Admin.GetRecentUsersAsync(5);
+    }
+}

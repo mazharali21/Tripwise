@@ -1,0 +1,62 @@
+@page "/about"
+
+<PageTitle>About - TripWise</PageTitle>
+
+<div class="tw-public-page container pb-5">
+    <PageBanner Title="Travel planning made personal" Subtitle="Helping travellers discover Pakistan confidently and affordably." Image="skardu" />
+
+    <section class="py-5">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="tw-category-badge mb-3">Our mission</span>
+                <h2 class="h2 fw-semibold mb-3">Make every Pakistan journey simple, memorable and achievable.</h2>
+                <p class="text-secondary">TripWise brings destination discovery, budget planning and trip organization into one modern platform designed for local travellers.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    @foreach (var feature in features)
+                    {
+                        <div class="col-sm-6">
+                            <div class="tw-content-card p-4 h-100">
+                                <i class="bi @feature.Icon text-primary fs-4"></i>
+                                <h3 class="h6 fw-semibold mt-3">@feature.Title</h3>
+                                <p class="small text-secondary mb-0">@feature.Text</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tw-content-card p-4 p-md-5 mb-4">
+        <h2 class="h3 fw-semibold text-center mb-4">How TripWise works</h2>
+        <div class="row g-4 text-center">
+            @foreach (var step in steps)
+            {
+                <div class="col-md-4">
+                    <span class="tw-rating-badge">@step.Number</span>
+                    <h3 class="h6 fw-semibold mt-3">@step.Title</h3>
+                    <p class="small text-secondary mb-0">@step.Text</p>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+@code {
+    private readonly (string Icon, string Title, string Text)[] features =
+    {
+        ("bi-compass", "Smart discovery", "Explore Pakistan's destinations, stays and experiences."),
+        ("bi-wallet2", "Budget planning", "Estimate costs and keep your trip within budget."),
+        ("bi-calendar-check", "Trip organization", "Build day-wise plans and stay organized."),
+        ("bi-shield-check", "Travel confidence", "Access practical guide and essential service information.")
+    };
+
+    private readonly (string Number, string Title, string Text)[] steps =
+    {
+        ("1", "Discover", "Search destinations and compare places that match your interests."),
+        ("2", "Plan", "Choose dates, travellers and estimate your complete trip budget."),
+        ("3", "Travel", "Organize activities and keep important travel information with you.")
+    };
+}

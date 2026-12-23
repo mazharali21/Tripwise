@@ -1,0 +1,10 @@
+@switch (Item.Price)
+{
+    case null: <span class="tw-small">No price listed</span> break;
+    case 0: <strong>Free</strong> break;
+    default: <span><strong>PKR @Item.Price.Value.ToString("N0")</strong> <span class="tw-small">@Item.PriceUnit</span></span> break;
+}
+
+@code {
+    [Parameter, EditorRequired] public PlaceItem Item { get; set; } = default!;
+}

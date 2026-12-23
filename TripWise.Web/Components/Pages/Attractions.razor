@@ -1,0 +1,17 @@
+@page "/attractions"
+@rendermode InteractiveServer
+@inject CatalogQueries Catalog
+
+<PageTitle>Attractions - TripWise</PageTitle>
+
+<div class="tw-public-page container pb-5">
+    <PageBanner Title="Explore remarkable places" Subtitle="Forts, lakes, mosques and mountains worth the trip." Image="passu-cones" />
+    <PlaceListing Items="Items" Noun="attractions" Icon="bi-camera" LabelTitle="Category" InitialSearch="@Query" />
+</div>
+
+@code {
+    [PersistentState] public IReadOnlyList<PlaceItem>? Items { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] private string? Query { get; set; }
+
+    protected override async Task OnInitializedAsync() => Items ??= await Catalog.GetAttractionsAsync();
+}
