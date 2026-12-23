@@ -25,3 +25,7 @@ wwwroot/lib/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local notes
+/DATABASE.md
+/HOSTING.md
