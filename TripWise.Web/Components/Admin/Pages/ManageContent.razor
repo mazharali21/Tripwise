@@ -35,20 +35,17 @@
 {
     <div class="alert alert-success alert-dismissible small" role="status">@notice<button type="button" class="btn-close" aria-label="Dismiss" @onclick="() => notice = null"></button></div>
 }
-@if (error is not null)
+@if (error is not null && editing is null && deleting is null)
 {
     <div class="alert alert-danger alert-dismissible small" role="alert">@error<button type="button" class="btn-close" aria-label="Dismiss" @onclick="() => error = null"></button></div>
 }
 
 @if (editing is not null)
 {
-    <div class="tw-panel h-auto p-4 mb-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="h5 fw-semibold mb-0">@(editing.Key.Length == 0 ? $"Add {Info.Singular}" : $"Edit {editing.Name}")</h2>
-            <button type="button" class="btn-close" aria-label="Close form" @onclick="CloseForm"></button>
-        </div>
+    <Modal @key="editing" Title="@editingTitle" Wide OnClose="CloseForm">
         <EditForm @key="editing" Model="editing" OnValidSubmit="Save" FormName="admin-entry">
             <DataAnnotationsValidator />
+            <div class="tw-modal-body">
             <div class="row g-3">
                 @if (module != AdminModules.Pricing)
                 {
@@ -296,23 +293,26 @@
                     <div class="col-12"><div class="form-check"><InputCheckbox id="active" class="form-check-input" @bind-Value="editing.IsActive" /><label class="form-check-label" for="active">Active</label></div></div>
                 }
             </div>
-            <div class="d-flex gap-2 mt-4">
+            </div>
+            @if (error is not null) { <div class="alert alert-danger small mx-4 mb-0" role="alert">@error</div> }
+            <div class="tw-modal-footer">
                 <button type="submit" class="btn tw-primary-btn px-4 py-2" disabled="@busy">Save @Info.Singular</button>
                 <button type="button" class="btn tw-secondary-btn px-4 py-2" @onclick="CloseForm">Cancel</button>
             </div>
         </EditForm>
-    </div>
+    </Modal>
 }
 
 @if (deleting is not null)
 {
-    <div class="alert alert-warning d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3" role="alert">
-        <span>Delete <strong>@deleting.Name</strong>? This cannot be undone.</span>
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-danger btn-sm rounded-pill px-3" disabled="@busy" @onclick="Delete">Delete</button>
-            <button type="button" class="btn tw-secondary-btn btn-sm px-3" @onclick="() => deleting = null">Cancel</button>
+    <Modal @key="deleting" Title="@($"Delete {Info.Singular}?")" OnClose="CloseDelete">
+        <div class="tw-modal-body"><p class="mb-0"><strong>@deleting.Name</strong> will be deleted. This cannot be undone.</p></div>
+        @if (error is not null) { <div class="alert alert-danger small mx-4 mb-0" role="alert">@error</div> }
+        <div class="tw-modal-footer">
+            <button type="button" class="btn btn-danger rounded-pill px-4 py-2" disabled="@busy" @onclick="Delete">Delete</button>
+            <button type="button" class="btn tw-secondary-btn px-4 py-2" autofocus @onclick="CloseDelete">Cancel</button>
         </div>
-    </div>
+    </Modal>
 }
 
 <div class="tw-panel h-auto">
@@ -423,6 +423,7 @@
     private List<LookupItem> destinationOptions = [];
     private List<LookupItem> categoryOptions = [];
     private AdminEntry? editing;
+    private string editingTitle = "";
     private AdminEntry? deleting;
     private string search = "";
     private string labelFilter = "";
@@ -554,12 +555,14 @@
     private void StartCreate()
     {
         editing = new AdminEntry { Module = module, Name = module == AdminModules.Pricing ? "Estimate" : "" };
+        editingTitle = $"Add {Info.Singular}";
         ResetMessages();
     }
 
     private void StartEdit(AdminEntry entry)
     {
         editing = entry.Copy();
+        editingTitle = $"Edit {entry.Name}";
         ResetMessages();
     }
 
@@ -576,7 +579,9 @@
         notice = error = null;
     }
 
-    private void CloseForm() => editing = null;
+    private void CloseForm() => (editing, error) = (null, null);
+
+    private void CloseDelete() => (deleting, error) = (null, null);
 
     private Task Save() => RunAsync(async () =>
     {
@@ -589,8 +594,8 @@
     private Task Delete() => RunAsync(async () =>
     {
         var entry = deleting!;
-        deleting = null;
         await Admin.DeleteAsync(module, entry.Key);
+        deleting = null;
         return $"{entry.Name} was deleted.";
     });
 

@@ -483,6 +483,55 @@ a, .btn-link {
     z-index: 1;
 }
 
+.tw-modal {
+    width: min(460px, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--tw-radius-md);
+    background: #fff;
+    color: var(--tw-ink);
+}
+
+.tw-modal.wide {
+    width: min(820px, calc(100% - 2rem));
+}
+
+/* The heading and buttons stay in view while a long form scrolls. */
+.tw-modal[open], .tw-modal form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.tw-modal::backdrop {
+    background: rgba(15, 27, 45, .6);
+}
+
+.tw-modal > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--tw-line);
+}
+
+.tw-modal-body {
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+}
+
+.tw-modal-footer {
+    display: flex;
+    gap: .5rem;
+    padding: 1rem 1.5rem 1.25rem;
+}
+
+body:has(.tw-modal[open]) {
+    overflow: hidden;
+}
+
 /* ---------- Signed-in shell (user area and admin panel) ---------- */
 .tw-shell {
     min-height: 100vh;

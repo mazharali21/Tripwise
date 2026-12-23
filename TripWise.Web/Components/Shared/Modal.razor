@@ -1,0 +1,25 @@
+@inject IJSRuntime JS
+
+@* A native dialog: the browser keeps keyboard focus inside it and closes it with Escape. *@
+<dialog class="tw-modal @(Wide ? "wide" : "")" aria-labelledby="modalTitle" @ref="dialog">
+    <header>
+        <h2 id="modalTitle" class="h5 fw-semibold mb-0">@Title</h2>
+        <button type="button" class="btn-close" aria-label="Close" data-tw-close @onclick="OnClose"></button>
+    </header>
+    @ChildContent
+</dialog>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public bool Wide { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private ElementReference dialog;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JS.InvokeVoidAsync("tripWiseOpenModal", dialog);
+    }
+}

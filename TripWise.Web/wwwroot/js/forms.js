@@ -1,3 +1,12 @@
+// Opens a dialog rendered by Components/Shared/Modal.razor.
+// Escape closes a dialog in the browser only, so pass it on to the Close button to keep the page in step.
+window.tripWiseOpenModal = dialog => {
+    if (!dialog?.isConnected || dialog.open)
+        return;
+    dialog.addEventListener("close", () => dialog.querySelector("[data-tw-close]").click());
+    dialog.showModal();
+};
+
 // Inline validation for server-rendered forms marked with data-tw-validate.
 // The server applies the same rules (see Models/AccountForms.cs); this only gives faster feedback.
 (() => {
